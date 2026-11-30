@@ -21,6 +21,7 @@ import { useBalance } from '@renderer/hooks/useBalances'
 import { useConfirmAction } from '@renderer/hooks/useConfirmAction'
 import { useModalNavigate } from '@renderer/hooks/useModalRouter'
 import { usePressOnce } from '@renderer/hooks/usePressOnce'
+import { setSwapOrderExecutionError } from '@renderer/hooks/useSwapOrder'
 
 import MdRestartAlt from '@renderer/assets/images/md-restart-alt.svg?react'
 import TbReplace from '@renderer/assets/images/tb-replace.svg?react'
@@ -117,19 +118,18 @@ export const SwapPageContent = ({ account }: TProps) => {
       const { swapId: orderId } = await swapOrchestrator.createOrder()
 
       // Not awaited, as executing can take a while (e.g. waiting for an approval to be confirmed) and the order can be tracked by its ID
+      const handleExecuteOrderError = (error: unknown) => {
+        LoggerHelper.sentry(error, { where: 'SwapPageContent', operation: 'executeOrder' })
+        setSwapOrderExecutionError(orderId, AppError.wrap(error).displayMessage)
+      }
+
       swapOrchestrator
         .executeOrder()
         .then(swapResult => {
-          if (swapResult.status === 'failed') {
-            LoggerHelper.sentry(new Error(swapResult.log), { where: 'SwapPageContent', operation: 'executeOrder' })
-            ToastHelper.error({ message: AppError.wrap(new Error(swapResult.log)).displayMessage })
-            return
-          }
+          // The orchestrator catches execution errors and returns them as a failed result
+          if (swapResult.status === 'failed') throw new AppError(t('errors.executionFailed'))
         })
-        .catch(error => {
-          LoggerHelper.sentry(error, { where: 'SwapPageContent', operation: 'executeOrder' })
-          ToastHelper.error({ message: AppError.wrap(error).displayMessage })
-        })
+        .catch(handleExecuteOrderError)
 
       modalNavigate('swap-details', { state: { orderId } })
 

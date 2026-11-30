@@ -536,6 +536,7 @@
       "amountMax": "金额太高，最大金额为{{amount}}",
       "amountMin": "金额太低，最小金额为{{amount}}",
       "amountZero": "金额必须大于零",
+      "executionFailed": "无法完成兑换。请重试，如问题仍然存在，请联系支持团队。",
       "generic": "无法准备此兑换。请尝试增加金额、选择其他代币，或稍后重试",
       "insufficientFunds": "余额不足",
       "insufficientFundsFee": "余额不足以支付手续费",
