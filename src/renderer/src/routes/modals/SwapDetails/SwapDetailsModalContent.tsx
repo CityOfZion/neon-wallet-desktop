@@ -16,7 +16,7 @@ import { CrispHelper } from '@renderer/helpers/CrispHelper'
 import { StringHelper } from '@renderer/helpers/StringHelper'
 
 import { useModalNavigate } from '@renderer/hooks/useModalRouter'
-import { PENDING_SWAP_STATUSES } from '@renderer/hooks/useSwapOrder'
+import { PENDING_SWAP_STATUSES, type TSwapOrderResult } from '@renderer/hooks/useSwapOrder'
 
 import MdRefresh from '@renderer/assets/images/md-refresh.svg?react'
 import TbCircleX from '@renderer/assets/images/tb-circle-x.svg?react'
@@ -36,7 +36,7 @@ const stepsByStatus: Record<TSwapResult['status'], number> = {
 
 type TProps = {
   orderId: string
-  swapResult: TSwapResult
+  swapResult: TSwapOrderResult
 }
 
 export const SwapDetailsModalContent = ({ orderId, swapResult }: TProps) => {
@@ -68,6 +68,10 @@ export const SwapDetailsModalContent = ({ orderId, swapResult }: TProps) => {
           </p>
         )}
 
+        {swapResult.executionError && (
+          <p className="text-pink max-w-md text-center text-xs wrap-break-word">{swapResult.executionError}</p>
+        )}
+
         <p className="text-xl text-white">{swapResult.status === 'refunded' ? t('refundedSubtitle') : t('subtitle')}</p>
       </div>
 
@@ -92,10 +96,7 @@ export const SwapDetailsModalContent = ({ orderId, swapResult }: TProps) => {
               value={stepsByStatus[swapResult.status]}
               colorSchema="neon"
               state={
-                ['failed', 'refunded'].includes(swapResult.status) ||
-                (!PENDING_SWAP_STATUSES.includes(swapResult.status) && !swapResult.txIdFrom)
-                  ? 'error'
-                  : 'success'
+                ['failed', 'refunded'].includes(swapResult.status) || swapResult.executionError ? 'error' : 'success'
               }
             >
               <Stepper.List>
