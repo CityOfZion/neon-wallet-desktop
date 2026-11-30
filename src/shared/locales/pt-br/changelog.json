@@ -241,9 +241,9 @@
     },
     {
       "changes": [],
-      "date": "2026-11-27",
-      "url": "https://github.com/CityOfZion/neon-wallet-desktop/releases/tag/v3.12.0-rc.4",
-      "version": "3.12.0-rc.4"
+      "date": "2026-11-30",
+      "url": "https://github.com/CityOfZion/neon-wallet-desktop/releases/tag/v3.12.0-rc.5",
+      "version": "3.12.0-rc.5"
     }
   ],
   "versionLabel": "Versão v{{version}}"
