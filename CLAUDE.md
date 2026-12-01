@@ -105,6 +105,10 @@ Husky runs `lint-staged` on every commit, which:
 
 If a commit fails due to typecheck or lint errors, fix the underlying issue — do not use `--no-verify`.
 
+## Code Review
+
+The `Code review` GitHub Actions workflow (`.github/workflows/code-review.yml`) runs the `code-review` skill (`.claude/skills/code-review/SKILL.md`) with Claude Code on every push to a non-draft PR from this repository, comparing it against the PR base branch. It keeps a single PR comment by `github-actions[bot]` (found by the `<!-- neon-wallet-code-review -->` marker) with a checklist of findings by severity: new findings are added, fixed ones are checked and crossed off, and items checked by hand (dismissed after discussion) are kept and never raised again. It runs on a Claude subscription, not the API: it needs the `CLAUDE_CODE_OAUTH_TOKEN` repository secret, generated with `claude setup-token` (valid for one year).
+
 ## Releases
 
 `dev` is the development branch; `main` holds what is released to production.

@@ -1,0 +1,95 @@
+name: Code review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: code-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  COMMENT_MARKER: '<!-- neon-wallet-code-review -->'
+
+jobs:
+  code-review:
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      REPOSITORY: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      BASE_REF: ${{ github.event.pull_request.base.ref }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.352
+
+      - name: Find previous review comment
+        id: previous
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/$REPOSITORY/issues/$PR_NUMBER/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | contains(env.COMMENT_MARKER))) | {id, body}' \
+            | jq -s 'first // empty' > "$RUNNER_TEMP/previous-review.json"
+
+          if [ -s "$RUNNER_TEMP/previous-review.json" ]; then
+            jq -r .body "$RUNNER_TEMP/previous-review.json" > "$RUNNER_TEMP/previous-review.md"
+            echo "id=$(jq -r .id "$RUNNER_TEMP/previous-review.json")" >> "$GITHUB_OUTPUT"
+          else
+            : > "$RUNNER_TEMP/previous-review.md"
+          fi
+
+      - name: Review
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          claude -p "/code-review base=origin/$BASE_REF head=$HEAD_SHA repository=$REPOSITORY previous=$RUNNER_TEMP/previous-review.md output=$RUNNER_TEMP/review.md" \
+            --model opus \
+            --allowedTools "Read,Glob,Grep,Write,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git merge-base:*),Bash(git rev-parse:*),Bash(git ls-files:*)"
+
+      - name: Validate review
+        run: |
+          REVIEW="$RUNNER_TEMP/review.md"
+
+          if [ ! -s "$REVIEW" ]; then
+            echo "The review was not written to $REVIEW."
+            exit 1
+          fi
+
+          if ! grep -qF "$COMMENT_MARKER" "$REVIEW"; then
+            echo "The review does not contain the marker $COMMENT_MARKER."
+            exit 1
+          fi
+
+          if [ "$(wc -c < "$REVIEW")" -gt 65000 ]; then
+            echo "The review is bigger than the GitHub comment limit."
+            exit 1
+          fi
+
+      - name: Publish review comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMENT_ID: ${{ steps.previous.outputs.id }}
+        run: |
+          PAYLOAD=$(jq -n --rawfile body "$RUNNER_TEMP/review.md" '{body: $body}')
+
+          if [ -n "$COMMENT_ID" ]; then
+            echo "$PAYLOAD" | gh api -X PATCH "repos/$REPOSITORY/issues/comments/$COMMENT_ID" --input - > /dev/null
+          else
+            echo "$PAYLOAD" | gh api -X POST "repos/$REPOSITORY/issues/$PR_NUMBER/comments" --input - > /dev/null
+          fi
