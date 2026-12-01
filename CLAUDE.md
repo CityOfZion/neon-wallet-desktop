@@ -16,6 +16,7 @@ npm run lint             # ESLint with auto-fix
 npm run typecheck        # Check types for both main and renderer
 npm run typecheck:node   # Check main/preload only
 npm run typecheck:web    # Check renderer only
+npm run code-review      # Interactive code review of the branch (code-review skill)
 
 # E2E Tests (Playwright only — no unit test framework)
 npm run playwright           # Build + run all e2e tests
@@ -105,6 +106,10 @@ Husky runs `lint-staged` on every commit, which:
 
 If a commit fails due to typecheck or lint errors, fix the underlying issue — do not use `--no-verify`.
 
+## Code Review
+
+`npm run code-review` opens an interactive Claude Code session running the `code-review` skill (`.claude/skills/code-review/SKILL.md`), which reviews the branch changes against `origin/dev`. It is run by hand only (no Git hook).
+
 ## E2E Tests
 
 - Tests are in `tests/e2e/`
@@ -122,6 +127,10 @@ Defined via Vite (`VITE_` prefix). Key ones:
 - `VITE_WALLET_CONNECT_PROJECT_ID` — Reown/WalletConnect project id (**required**)
 
 All others are optional and validated in `src/shared/helpers/SharedEnvHelper.ts`.
+
+## Dependency Patches
+
+`postinstall` applies `patch-package` patches from `patches/` (e.g. `dmg-builder+<version>.patch`). The file name pins the patched package version, so when bumping that package (or `electron-builder`, which ships `dmg-builder`), rename the patch to the new version and check it still applies.
 
 ## Node Version
 

@@ -75,3 +75,20 @@ The skill detects changed keys via `git diff`, then translates additions, update
 **Important**
 - Only modify files in the `en/` locale directory — other language files are managed automatically
 - Commit your English changes before running the script (it will refuse to run if non-English locales have uncommitted changes)
+
+## Code review
+
+This project uses a [Claude Code](https://claude.ai/code) skill to review the branch changes following the team review patterns.
+
+**Prerequisites**
+- Claude Code CLI installed and authenticated
+
+**Running the review**
+
+```bash
+npm run code-review
+```
+
+It opens an interactive session that shows every finding with the problem and the proposed solution.
+
+The review fetches and compares the branch against `origin/dev` and runs `npm run build`, so it can take a few minutes. Code is only changed when you ask for it in the session, except for the ESLint/Prettier style fixes applied by `npm run build`.
