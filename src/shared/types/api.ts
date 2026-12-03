@@ -7,7 +7,7 @@ import {
   type IpcRendererEvent,
   OpenDialogOptions,
 } from 'electron'
-import type { createCredential, CreateCredentialResult } from 'electron-webauthn'
+import type { CreateCredentialResult, GetCredentialResult } from 'electron-webauthn'
 
 import type { TLastIndexesByWallet } from './store'
 
@@ -37,7 +37,42 @@ export type TIpcRendererSendArgs<T> =
 export type TIpcRendererSendResponse<T> =
   T extends TIpcMainAsyncListener<any, infer U> ? U : T extends TIpcMainSyncListener<any, infer A> ? A : never
 
-export type TWebAuthCreateCredentialParams = Parameters<typeof createCredential>[0]
+export type TWebAuthBufferSource = ArrayBuffer | ArrayBufferView
+
+export type TWebAuthCredentialDescriptor = {
+  id: TWebAuthBufferSource
+  type: 'public-key'
+  transports?: string[]
+}
+
+export type TWebAuthUserVerification = 'required' | 'preferred' | 'discouraged'
+
+// Subset of the DOM's PublicKeyCredentialCreationOptions that the native backends support
+export type TWebAuthCreateCredentialParams = {
+  rp: { id?: string; name: string }
+  user: { id: TWebAuthBufferSource; name: string; displayName: string }
+  challenge: TWebAuthBufferSource
+  pubKeyCredParams: { type: 'public-key'; alg: number }[]
+  timeout?: number
+  excludeCredentials?: TWebAuthCredentialDescriptor[]
+  authenticatorSelection?: {
+    authenticatorAttachment?: 'platform' | 'cross-platform'
+    residentKey?: 'discouraged' | 'preferred' | 'required'
+    requireResidentKey?: boolean
+    userVerification?: TWebAuthUserVerification
+  }
+  attestation?: 'none' | 'indirect' | 'direct' | 'enterprise'
+  extensions?: { credProps?: boolean }
+}
+
+// Subset of the DOM's PublicKeyCredentialRequestOptions that the native backends support
+export type TWebAuthGetCredentialParams = {
+  rpId?: string
+  challenge: TWebAuthBufferSource
+  timeout?: number
+  allowCredentials?: TWebAuthCredentialDescriptor[]
+  userVerification?: TWebAuthUserVerification
+}
 
 export type TConnectHardwareWalletParams = {
   lastIndexesByWallet: TLastIndexesByWallet
@@ -124,6 +159,7 @@ export type TMainApiListenersAsync = {
   'hardwareWallet:getAccount': TIpcMainAsyncListener<TGetAccountHardwareWalletGenericParams, TBSAccount<TBSServiceName>>
   'hardwareWallet:connectByUsb': TIpcMainAsyncListener<TConnectHardwareWalletParams, TBSAccount<TBSServiceName>[]>
   'webAuth:createCredential': TIpcMainAsyncListener<TWebAuthCreateCredentialParams, CreateCredentialResult>
+  'webAuth:getCredential': TIpcMainAsyncListener<TWebAuthGetCredentialParams, GetCredentialResult>
 }
 
 export type TMainApiSend = {
