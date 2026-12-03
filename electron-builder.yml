@@ -49,7 +49,7 @@ mac:
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.inherit.plist
   provisioningProfile: build/neon.provisionprofile
-  x64ArchFiles: '**/{tiny-secp256k1/build/Release/secp256k1,keccak/prebuilds/darwin-x64/node.napi,objc-js/prebuilds/darwin-x64/node.napi}.node'
+  x64ArchFiles: '**/{tiny-secp256k1/build/Release/secp256k1,keccak/prebuilds/darwin-x64/node.napi,objc-js/prebuilds/darwin-*/node.napi*}.node'
   type: distribution
   target:
     target: default
