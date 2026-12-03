@@ -7,6 +7,7 @@ import {
   type IpcRendererEvent,
   OpenDialogOptions,
 } from 'electron'
+import type { createCredential, CreateCredentialResult } from 'electron-webauthn'
 
 import type { TLastIndexesByWallet } from './store'
 
@@ -35,6 +36,8 @@ export type TIpcRendererSendArgs<T> =
 
 export type TIpcRendererSendResponse<T> =
   T extends TIpcMainAsyncListener<any, infer U> ? U : T extends TIpcMainSyncListener<any, infer A> ? A : never
+
+export type TWebAuthCreateCredentialParams = Parameters<typeof createCredential>[0]
 
 export type TConnectHardwareWalletParams = {
   lastIndexesByWallet: TLastIndexesByWallet
@@ -120,6 +123,7 @@ export type TMainApiListenersAsync = {
   'hardwareWallet:disconnect': TIpcMainAsyncListener<undefined, void>
   'hardwareWallet:getAccount': TIpcMainAsyncListener<TGetAccountHardwareWalletGenericParams, TBSAccount<TBSServiceName>>
   'hardwareWallet:connectByUsb': TIpcMainAsyncListener<TConnectHardwareWalletParams, TBSAccount<TBSServiceName>[]>
+  'webAuth:createCredential': TIpcMainAsyncListener<TWebAuthCreateCredentialParams, CreateCredentialResult>
 }
 
 export type TMainApiSend = {
