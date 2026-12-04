@@ -221,10 +221,18 @@
       "version": "3.11.0"
     },
     {
-      "changes": [],
-      "date": "2026-11-30",
-      "url": "https://github.com/CityOfZion/neon-wallet-desktop/releases/tag/v3.12.0-rc.5",
-      "version": "3.12.0-rc.5"
+      "changes": [
+        "整合 SwapKit，支援 DeFi 跨鏈兌換",
+        "支援 24 個單字的助記詞",
+        "透過 Mercuryo 購買和出售加密貨幣",
+        "Stellar 改進",
+        "WalletConnect 升級",
+        "更多安全自訂選項",
+        "穩定性提升及安全修復"
+      ],
+      "date": "2026-12-04",
+      "url": "https://github.com/CityOfZion/neon-wallet-desktop/releases/tag/v3.12.0",
+      "version": "3.12.0"
     }
   ],
   "versionLabel": "版本 v{{version}}"
