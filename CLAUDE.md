@@ -105,6 +105,17 @@ Husky runs `lint-staged` on every commit, which:
 
 If a commit fails due to typecheck or lint errors, fix the underlying issue — do not use `--no-verify`.
 
+## Releases
+
+`dev` is the development branch; `main` holds what is released to production.
+
+```bash
+npm run create-release:candidate  # From dev: bump version (first RC only), update changelog, merge main, push `<version>-rc` branch and (optionally) tag `v<version>-rc`
+npm run create-release            # From dev: open PR `<version>-rc` → main (requires gh CLI) and push tag `v<version>`
+```
+
+CircleCI (`.circleci/config.yml`) runs lint + typecheck on every commit and builds (mac, Windows, Linux) only on tags, never on branch pushes. Builds always use `--publish never`. The `v<version>-rc` tag builds for QA (CircleCI artifacts only). The `v<version>` tag also runs `draft_release`, which creates a **draft** GitHub release with all installers + auto-update files (`latest*.yml`, blockmaps) and a description holding the checksums and the version's entry from `src/shared/locales/en/changelog.json` (written by `scripts/generate-release-notes.ts`). The draft is published manually. Re-running `create-release` moves the tag and recreates the draft; published releases are never touched.
+
 ## E2E Tests
 
 - Tests are in `tests/e2e/`
@@ -125,7 +136,7 @@ All others are optional and validated in `src/shared/helpers/SharedEnvHelper.ts`
 
 ## Node Version
 
-22.14.0 (see `.github/workflows/` for CI reference)
+Node 26.14 / npm 11, enforced by `engines` in `package.json` + `engine-strict` in `.npmrc`: run `nvm use` (`.nvmrc`) before `npm install`. CircleCI uses the same versions. A lockfile written by a different npm major can make `npm ci` fail in CI (npm 10 and 11 resolve optional peer dependencies differently).
 
 ## ClickUp Tasks
 
