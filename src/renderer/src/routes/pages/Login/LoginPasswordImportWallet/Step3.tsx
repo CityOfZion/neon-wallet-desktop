@@ -212,6 +212,7 @@ export const LoginPasswordImportWalletStep3Content = () => {
             placeholder={t('inputPlaceholder')}
             containerClassName="mb-3"
             value={importActions.actionData.text}
+            maxLength={1000}
             onChange={importActions.handleChange}
             pastable
             clearable

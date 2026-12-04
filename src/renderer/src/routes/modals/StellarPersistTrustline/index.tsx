@@ -117,6 +117,7 @@ const StellarPersistTrustlines = () => {
           type="text"
           inputMode="decimal"
           value={actionData.limit}
+          maxLength={20}
           errorMessage={actionState.errors.limit}
           compacted
           loading={actionData.isLimitFormatting}

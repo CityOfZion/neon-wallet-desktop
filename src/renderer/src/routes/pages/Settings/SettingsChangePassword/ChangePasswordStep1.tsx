@@ -97,6 +97,7 @@ const ChangePasswordStep1 = () => {
                 placeholder={t('inputNewPasswordPlaceholder')}
                 onChange={handlePassword}
                 value={actionData.newPassword}
+                maxLength={PasswordHelper.maximumPasswordLength}
                 compacted
               />
               <PasswordStrength password={actionData.newPassword} />
@@ -114,6 +115,7 @@ const ChangePasswordStep1 = () => {
                 placeholder={t('inputCurrentPasswordPlaceholder')}
                 onChange={setDataFromEventWrapper('currentPassword')}
                 value={actionData.currentPassword}
+                maxLength={PasswordHelper.maximumPasswordLength}
                 compacted
               />
               <div className="mt-3 w-full">

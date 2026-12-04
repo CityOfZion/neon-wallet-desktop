@@ -21,7 +21,7 @@ import WalletConnectLogo from '@renderer/assets/images/wallet-connect.svg?react'
 import { AppError } from '@shared/helpers/SharedErrorHelper'
 import type { TModalState } from '@shared/types/modal'
 
-type TFormData = {
+type TActionsData = {
   url: string
 }
 
@@ -30,7 +30,7 @@ const DappConnectionModal = () => {
   const { t } = useTranslation('modals', { keyPrefix: 'dappConnection' })
   const { account, uri } = useModalState<TModalState<'dapp-connection'>>()
 
-  const { actionData, setData, actionState, setError, handleAct, reset } = useActions<TFormData>({
+  const { actionData, setData, actionState, setError, handleAct, reset } = useActions<TActionsData>({
     url: uri || '',
   })
 
@@ -63,7 +63,7 @@ const DappConnectionModal = () => {
     })
   }
 
-  const handleSubmit = async (data: TFormData) => {
+  const handleSubmit = async (data: TActionsData) => {
     if (!WalletKitHelper.isValidURI(data.url)) {
       setError('url', 'Invalid URI')
       return
@@ -105,12 +105,13 @@ const DappConnectionModal = () => {
           clearable
           pastable
           value={actionData.url}
+          maxLength={500}
           onChange={handleChange}
           errorMessage={actionState.errors.url}
         />
         <Button
           label={t('buttonConnectLabel')}
-          leftIcon={<TbLink />}
+          leftIcon={<TbLink aria-hidden />}
           className="w-full max-w-62.5"
           loading={actionState.isActing}
         />

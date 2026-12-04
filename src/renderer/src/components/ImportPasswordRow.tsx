@@ -4,6 +4,7 @@ import { AlertErrorBanner } from '@renderer/components/AlertErrorBanner'
 import { Input } from '@renderer/components/Input'
 
 import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
 
 import { useActions } from '@renderer/hooks/useActions'
 
@@ -55,6 +56,7 @@ export const ImportPasswordRow = ({ account, inputLabel, inputPlaceholder, error
           placeholder={inputPlaceholder}
           type="password"
           value={actionData.password}
+          maxLength={PasswordHelper.maximumPasswordLength}
           onChange={setDataFromEventWrapper('password')}
           onBlur={handleAct(handleSubmit)}
           error={!!actionState.errors.password}
