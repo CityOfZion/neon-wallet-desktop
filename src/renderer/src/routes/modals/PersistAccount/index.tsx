@@ -33,7 +33,7 @@ type TFormData = {
   skin: TSkin
 }
 
-const MAX_NAME_LENGTH = 50
+const MAX_NAME_LENGTH = 30
 
 const PersistAccountModal = () => {
   const { t } = useTranslation('modals', { keyPrefix: 'persistAccount' })
