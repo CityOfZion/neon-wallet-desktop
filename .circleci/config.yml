@@ -87,6 +87,23 @@ jobs:
           path: dist
           destination: build
 
+  build_mac:
+    macos:
+      xcode: '16.4.0'
+    resource_class: m4pro.medium
+    steps:
+      - checkout
+      - node/install:
+          node-version: '22.14.0'
+      - run: brew install python-setuptools
+      - run: npm ci --timeout 1500000
+      - run:
+          command: npm run build:mac
+          no_output_timeout: 30m
+      - store_artifacts:
+          path: dist
+          destination: build
+
 workflows:
   version: 2
   verify_commit:
@@ -103,6 +120,12 @@ workflows:
             tags:
               only: /v.*/
       - build_linux:
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /v.*/
+      - build_mac:
           filters:
             branches:
               ignore: /.*/
