@@ -684,6 +684,7 @@
     "enterAName": "输入姓名…",
     "invalidName": "名称无效",
     "name": "姓名",
+    "nameIsTooLong": "联系人名称最多为{{amount}}个字符",
     "noAddressesFound": "未找到地址",
     "saveContact": "保存联系人"
   },

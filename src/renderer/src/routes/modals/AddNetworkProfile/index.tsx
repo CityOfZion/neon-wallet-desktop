@@ -22,6 +22,8 @@ type TActionsData = {
   name: string
 }
 
+const NAME_MAX_LENGTH = 30
+
 const AddNetworkProfileModal = () => {
   const { t: tCommon } = useTranslation('common', { keyPrefix: 'general' })
   const { t } = useTranslation('modals', { keyPrefix: 'addNetworkProfile' })
@@ -44,7 +46,7 @@ const AddNetworkProfileModal = () => {
       return
     }
 
-    if (data.name.length >= 30) {
+    if (data.name.trim().length > NAME_MAX_LENGTH) {
       setError('name', t('errors.profileNameIsTooLong'))
       return
     }
@@ -73,6 +75,7 @@ const AddNetworkProfileModal = () => {
           label={t('inputLabel')}
           value={actionData.name}
           onChange={setDataFromEventWrapper('name')}
+          maxLength={NAME_MAX_LENGTH}
           clearable
           compacted
           errorMessage={actionState.errors.name}

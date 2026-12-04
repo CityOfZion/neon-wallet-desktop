@@ -684,6 +684,7 @@
     "enterAName": "Namen eingeben…",
     "invalidName": "Ungültiger Name",
     "name": "Name",
+    "nameIsTooLong": "Kontaktname darf maximal {{amount}} Zeichen lang sein",
     "noAddressesFound": "Keine Adressen gefunden",
     "saveContact": "Kontakt speichern"
   },
