@@ -83,6 +83,7 @@ export const TransactionMemoActionStep = ({ className, service, memo, disabled, 
         <Input
           aria-label={t('title')}
           value={value}
+          maxLength={500}
           placeholder={t('placeholder')}
           className="w-full"
           errorMessage={isInvalid ? t('invalidMemo') : errorMessage}

@@ -8,6 +8,7 @@ import { Input } from '@renderer/components/Input'
 import { Separator } from '@renderer/components/Separator'
 
 import { AnalyticsHelper } from '@renderer/helpers/AnalyticsHelper'
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 
 import { useActions } from '@renderer/hooks/useActions'
@@ -102,6 +103,7 @@ const ConfirmPasswordBackupModal = () => {
             placeholder={t('inputPlaceholder')}
             error={!!actionState.errors.password}
             value={actionData.password}
+            maxLength={PasswordHelper.maximumPasswordLength}
             onChange={setDataFromEventWrapper('password')}
             compacted
             type="password"

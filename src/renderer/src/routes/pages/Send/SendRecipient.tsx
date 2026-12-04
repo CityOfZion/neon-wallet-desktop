@@ -167,6 +167,7 @@ export const SendRecipient = ({
             aria-label={t('addressLabel')}
             testId={`send-recipient-address-input-${order}`}
             value={recipient.addressInput || ''}
+            maxLength={200}
             placeholder={t('addressPlaceholder')}
             className="w-full"
             errorMessage={isValidAddressOrDomainAddress === false ? t('errors.invalidAddress') : undefined}
@@ -241,6 +242,7 @@ export const SendRecipient = ({
         <GreyAmountInput
           aria-label={t('amountLabel')}
           value={recipient.amount || ''}
+          maxLength={18}
           disabled={isAmountDisabled}
           maxButtonProps={{
             loading: isLoadingMaxAmount,

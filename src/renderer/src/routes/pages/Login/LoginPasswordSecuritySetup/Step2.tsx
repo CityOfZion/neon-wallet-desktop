@@ -9,6 +9,7 @@ import { Button } from '@renderer/components/Button'
 import { Input } from '@renderer/components/Input'
 
 import { AnalyticsHelper } from '@renderer/helpers/AnalyticsHelper'
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
 import { TestHelper } from '@renderer/helpers/TestHelper'
 
 import { useCreateStandardAccount } from '@renderer/hooks/useAccountActions'
@@ -133,6 +134,7 @@ export const LoginPasswordSecuritySetupStep2Content = ({ onSubmit }: TProps) => 
           testId="security-setup-second-password"
           type="password"
           value={actionData.confirmPassword}
+          maxLength={PasswordHelper.maximumPasswordLength}
           onChange={handleChange}
           placeholder={t('confirmPasswordPlaceholder')}
           errorMessage={actionState.errors.confirmPassword}

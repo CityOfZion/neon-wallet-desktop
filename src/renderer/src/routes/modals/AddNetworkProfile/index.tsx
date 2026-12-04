@@ -22,6 +22,8 @@ type TActionsData = {
   name: string
 }
 
+const NAME_MAX_LENGTH = 30
+
 const AddNetworkProfileModal = () => {
   const { t: tCommon } = useTranslation('common', { keyPrefix: 'general' })
   const { t } = useTranslation('modals', { keyPrefix: 'addNetworkProfile' })
@@ -44,7 +46,9 @@ const AddNetworkProfileModal = () => {
       return
     }
 
-    if (data.name.length >= 30) {
+    const name = data.name.trim()
+
+    if (name.length > NAME_MAX_LENGTH) {
       setError('name', t('errors.profileNameIsTooLong'))
       return
     }
@@ -52,10 +56,11 @@ const AddNetworkProfileModal = () => {
     dispatch(
       settingsReducerActions.saveNetworkProfile({
         id: modalStateProfile?.id || UtilsHelper.uuid(),
-        name: data.name,
+        name,
         networkByBlockchain: modalStateProfile?.networkByBlockchain || networkByBlockchain,
       })
     )
+
     modalNavigate(-1)
   }
 
@@ -73,6 +78,7 @@ const AddNetworkProfileModal = () => {
           label={t('inputLabel')}
           value={actionData.name}
           onChange={setDataFromEventWrapper('name')}
+          maxLength={NAME_MAX_LENGTH}
           clearable
           compacted
           errorMessage={actionState.errors.name}
@@ -104,7 +110,7 @@ const AddNetworkProfileModal = () => {
         <Button
           label={t('deleteButtonLabel')}
           type="button"
-          leftIcon={<MdDeleteForever />}
+          leftIcon={<MdDeleteForever aria-hidden />}
           className="mt-7"
           variant="outlined"
           onClick={handleDelete}

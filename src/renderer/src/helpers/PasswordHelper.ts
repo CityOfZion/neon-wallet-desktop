@@ -3,6 +3,7 @@ import shuffle from 'lodash/shuffle'
 import { NumberHelper } from './NumberHelper'
 export class PasswordHelper {
   static readonly minimumPasswordLength = 4
+  static readonly maximumPasswordLength = 128
 
   static #hasMinimumGoodPasswordLength(password: string) {
     return password.length >= 24

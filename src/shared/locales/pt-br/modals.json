@@ -684,6 +684,7 @@
     "enterAName": "Digite um nome…",
     "invalidName": "Nome inválido",
     "name": "Nome",
+    "nameIsTooLong": "O nome do contato deve ter no máximo {{amount}} caracteres",
     "noAddressesFound": "Nenhum endereço encontrado",
     "saveContact": "Salvar contato"
   },

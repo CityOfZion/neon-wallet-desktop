@@ -10,6 +10,7 @@ import { Input } from '@renderer/components/Input'
 import { Separator } from '@renderer/components/Separator'
 import { Tooltip } from '@renderer/components/Tooltip'
 
+import { StringHelper } from '@renderer/helpers/StringHelper'
 import { TestHelper } from '@renderer/helpers/TestHelper'
 import { UtilsHelper } from '@renderer/helpers/UtilsHelper'
 
@@ -26,6 +27,8 @@ import TbPlus from '@renderer/assets/images/tb-plus.svg?react'
 import { contactReducerActions } from '@renderer/store/reducers/contact'
 import type { TModalState } from '@shared/types/modal'
 import { TContact, TContactAddress } from '@shared/types/store'
+
+const MAX_NAME_LENGTH = 30
 
 type TFormData = {
   name: string
@@ -84,16 +87,22 @@ const PersistContactModal = () => {
   }
 
   const handleSubmit = async (data: TFormData) => {
-    const nameTrimmed = data.name.trim()
+    const nameValidation = StringHelper.validateValue(data.name, MAX_NAME_LENGTH)
+    const nameTrimmed = nameValidation.trimmedValue
 
-    if (!nameTrimmed.length) {
+    if (nameValidation.isEmpty) {
       setError('name', t('invalidName'))
+      return
+    }
+
+    if (nameValidation.isTooLong) {
+      setError('name', t('nameIsTooLong', { amount: MAX_NAME_LENGTH }))
       return
     }
 
     if (modalStateContact) {
       dispatch(
-        contactReducerActions.saveContact({ name: data.name, addresses: data.addresses, id: modalStateContact.id })
+        contactReducerActions.saveContact({ name: nameTrimmed, addresses: data.addresses, id: modalStateContact.id })
       )
     } else {
       const newContact: TContact = { name: nameTrimmed, addresses: data.addresses, id: UtilsHelper.uuid() }
@@ -121,6 +130,7 @@ const PersistContactModal = () => {
               value={actionData.name}
               onChange={handleChangeName}
               errorMessage={actionState.errors.name}
+              maxLength={MAX_NAME_LENGTH}
               compacted
               clearable
             />
@@ -200,7 +210,7 @@ const PersistContactModal = () => {
               <div className="flex justify-center">
                 <Button
                   type="button"
-                  leftIcon={<TbPlus />}
+                  leftIcon={<TbPlus aria-hidden />}
                   label={t('addAddress')}
                   variant="outlined"
                   disabled={!actionData.name}
@@ -222,7 +232,7 @@ const PersistContactModal = () => {
               <Button
                 label={t('deleteContact.title')}
                 type="button"
-                leftIcon={<MdDeleteForever />}
+                leftIcon={<MdDeleteForever aria-hidden />}
                 variant="outlined"
                 onClick={modalNavigateWrapper('delete-contact', {
                   state: {

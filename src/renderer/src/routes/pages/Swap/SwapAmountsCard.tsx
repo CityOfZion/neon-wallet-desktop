@@ -57,6 +57,7 @@ export const SwapAmountsCard = ({ swapOrchestrator, state, balance, disabled }: 
           <GreyAmountInput
             ref={amountInputRef}
             value={state.amountToUse.value || ''}
+            maxLength={18}
             onChangeValue={handleChangeAmountToUse}
             disabled={isDisabled}
             loading={state.amountToUse.formatting || state.amountToUse.validating}

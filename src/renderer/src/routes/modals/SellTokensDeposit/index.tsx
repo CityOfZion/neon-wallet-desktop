@@ -405,6 +405,7 @@ const SellTokensDepositModal = () => {
                   compacted
                   pastable
                   value={actionData.address || ''}
+                  maxLength={200}
                   disabled={isRecipientDisabled}
                   errorMessage={actionState.errors.address}
                   onChange={handleChangeAddress}

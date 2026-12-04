@@ -33,7 +33,7 @@ type TFormData = {
   skin: TSkin
 }
 
-const MAX_NAME_LENGTH = 50
+const MAX_NAME_LENGTH = 30
 
 const PersistAccountModal = () => {
   const { t } = useTranslation('modals', { keyPrefix: 'persistAccount' })
@@ -165,7 +165,7 @@ const PersistAccountModal = () => {
             <Button
               label={t('deleteAccountTitle')}
               type="button"
-              leftIcon={<MdDeleteForever />}
+              leftIcon={<MdDeleteForever aria-hidden />}
               className="mt-7"
               variant="outlined"
               onClick={() => modalNavigate('delete-account', { state: { account: modalStateAccount } })}
