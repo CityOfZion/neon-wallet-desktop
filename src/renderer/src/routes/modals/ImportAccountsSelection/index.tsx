@@ -17,7 +17,7 @@ import { useImportAccounts } from '@renderer/hooks/useAccountActions'
 import { useAccountUtils } from '@renderer/hooks/useAccountSelector'
 import { useModalNavigate, useModalState } from '@renderer/hooks/useModalRouter'
 import { usePressOnce } from '@renderer/hooks/usePressOnce'
-import { useCreateWallet } from '@renderer/hooks/useWalletActions'
+import { useCreateWallet, useFindWalletByMnemonic } from '@renderer/hooks/useWalletActions'
 
 import { SideModalLayout } from '@renderer/layouts/SideModal'
 
@@ -29,6 +29,7 @@ import type { TModalState } from '@shared/types/modal'
 const ImportAccountsSelectionModal = () => {
   const { mnemonicOrKey, onImport } = useModalState<TModalState<'import-accounts-selection'>>()
   const { createWallet } = useCreateWallet()
+  const { findWalletByMnemonic } = useFindWalletByMnemonic()
   const { importAccounts } = useImportAccounts()
   const { t: tCommon } = useTranslation('common')
   const { modalErase } = useModalNavigate()
@@ -54,20 +55,28 @@ const ImportAccountsSelectionModal = () => {
 
     const isMnemonic = BSKeychainHelper.isValidMnemonic(mnemonicOrKey)
 
-    const wallet = createWallet({
-      name: isMnemonic ? tCommon('wallet.mnemonicWalletName') : tCommon('wallet.importedName'),
-      mnemonic: isMnemonic ? BSKeychainHelper.normalizeMnemonic(mnemonicOrKey) : undefined,
-    })
+    // If the mnemonic already belongs to a wallet, the accounts are added to it instead of creating a duplicated one
+    const existingWallet = isMnemonic ? await findWalletByMnemonic(mnemonicOrKey) : undefined
+
+    const wallet =
+      existingWallet ??
+      createWallet({
+        name: isMnemonic ? tCommon('wallet.mnemonicWalletName') : tCommon('wallet.importedName'),
+        mnemonic: isMnemonic ? BSKeychainHelper.normalizeMnemonic(mnemonicOrKey) : undefined,
+      })
 
     const accounts = await importAccounts({
       accounts: accountsToImport,
       wallet,
     })
 
+    // importAccounts returns every account of the wallet, so the imported ones come after the ones it already had
+    const [firstImportedAccount] = accounts.slice(wallet.accounts.length)
+
     AnalyticsHelper.logEvent('wallet_imported')
 
     modalErase()
-    navigate('/wallets/overview', { state: { account: accounts[0] } })
+    navigate('/wallets/overview', { state: { account: firstImportedAccount } })
   })
 
   return (
