@@ -22,11 +22,9 @@
     "dev": "electron-vite dev",
     "prebuild": "tsx scripts/check-env.ts",
     "build": "npm run typecheck && npm run lint && npm run prebuild && electron-vite build",
-    "build:win": "npm run build && electron-builder --win --config",
-    "build:mac": "npm run build && electron-builder --mac --config",
-    "build:linux": "npm run build && electron-builder --linux --config",
+    "create-release:candidate": "tsx scripts/create-release-candidate.ts",
     "create-release": "tsx scripts/create-release.ts",
-    "generate-checksums": "tsx scripts/generate-checksums.ts",
+    "generate-release-notes": "tsx scripts/generate-release-notes.ts",
     "playwright": "npm run build && npx playwright test",
     "playwright:headless": "npx playwright test",
     "playwright:ui": "npm run playwright -- --ui",
@@ -149,5 +147,9 @@
   "overrides": {
     "@cityofzion/neon-core@5": "5.9.0",
     "@cityofzion/neon-js@5": "5.9.0"
+  },
+  "engines": {
+    "node": ">=26.14.0 <27",
+    "npm": ">=11 <12"
   }
 }

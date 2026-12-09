@@ -13,3 +13,5 @@ yarn.lock
 /playwright/.cache/
 .env.test
 tests/e2e/files
+
+release-notes.md
