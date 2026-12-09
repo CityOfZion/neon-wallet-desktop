@@ -23,7 +23,7 @@ import { useAccountsSelector, useAccountUtils } from './useAccountSelector'
 import { useLoginSessionSelector } from './useAuthSelector'
 import { useContactsSelector } from './useContactSelector'
 import { useAppDispatch } from './useRedux'
-import { useCreateWallet, useEditWallet } from './useWalletActions'
+import { useCreateWallet, useEditWallet, useFindWalletByMnemonic } from './useWalletActions'
 import { useWalletsSelector } from './useWalletSelector'
 
 export const useNeonCreateBackup = () => {
@@ -150,6 +150,7 @@ export const useNeonBackupFile = () => {
   const dispatch = useAppDispatch()
   const { importAccounts } = useImportAccounts()
   const { createWallet } = useCreateWallet()
+  const { findWalletByMnemonic } = useFindWalletByMnemonic()
   const { doesAccountExist } = useAccountUtils()
 
   const validateAndParseBackupFile = async (
@@ -262,9 +263,10 @@ export const useNeonBackupFile = () => {
       })
 
       const promises = generatedData.wallets.map(async walletData => {
-        const newWallet = createWallet(walletData)
+        const existingWallet = walletData.mnemonic ? await findWalletByMnemonic(walletData.mnemonic) : null
+        const wallet = existingWallet || createWallet(walletData)
 
-        await importAccounts({ wallet: newWallet, accounts: walletData.accounts })
+        await importAccounts({ wallet, accounts: walletData.accounts })
       })
 
       await Promise.allSettled(promises)
