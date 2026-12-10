@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 
-import { hasWalletConnect } from '@cityofzion/blockchain-service'
+import { BSKeychainHelper, hasWalletConnect } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
@@ -14,6 +14,7 @@ import { TWallet } from '@shared/types/store'
 
 import { useLoginSessionSelector } from './useAuthSelector'
 import { useAppDispatch } from './useRedux'
+import { useWalletsSelector } from './useWalletSelector'
 
 export const useCreateWallet = () => {
   const dispatch = useAppDispatch()
@@ -122,4 +123,34 @@ export const useEditWallet = () => {
   )
 
   return { editWallet }
+}
+
+export const useFindWalletByMnemonic = () => {
+  const { loginSessionRef } = useLoginSessionSelector()
+  const { walletsRef } = useWalletsSelector()
+
+  // Returns the standard wallet that was created or imported with the given mnemonic, if there is one
+  const findWalletByMnemonic = useCallback(
+    async (mnemonic: string): Promise<TWallet | undefined> => {
+      if (!loginSessionRef.current) return undefined
+
+      const normalizedMnemonic = BSKeychainHelper.normalizeMnemonic(mnemonic)
+
+      for (const wallet of walletsRef.current) {
+        if (wallet.type !== 'standard' || !wallet.encryptedMnemonic) continue
+
+        const walletMnemonic = await window.api.sendAsync('encryption:decryptBasedEncryptedSecret', {
+          value: wallet.encryptedMnemonic,
+          encryptedSecret: loginSessionRef.current.encryptedPassword,
+        })
+
+        if (BSKeychainHelper.normalizeMnemonic(walletMnemonic) === normalizedMnemonic) return wallet
+      }
+
+      return undefined
+    },
+    [loginSessionRef, walletsRef]
+  )
+
+  return { findWalletByMnemonic }
 }
