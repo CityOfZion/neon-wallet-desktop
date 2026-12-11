@@ -6,6 +6,8 @@ import { Button } from '@renderer/components/Button'
 import { Input } from '@renderer/components/Input'
 import { Separator } from '@renderer/components/Separator'
 
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
+
 import { useActions } from '@renderer/hooks/useActions'
 import { useModalNavigate, useModalState } from '@renderer/hooks/useModalRouter'
 import { useNeonBackupFile } from '@renderer/hooks/useNeonBackupFile'
@@ -92,6 +94,7 @@ const ConfirmPasswordRecoverModal = () => {
             placeholder={t('inputPlaceholder')}
             error={!!actionState.errors.password}
             value={actionData.password}
+            maxLength={PasswordHelper.maximumPasswordLength}
             onChange={setDataFromEventWrapper('password')}
             compacted
             type="password"

@@ -55,6 +55,7 @@ export const LoginPasswordSecuritySetupStep1Content = ({ onSubmit }: TProps) => 
           testId="security-setup-first-password"
           type="password"
           value={actionData.password}
+          maxLength={PasswordHelper.maximumPasswordLength}
           onChange={handleChange}
           placeholder={t('passwordPlaceholder')}
           errorMessage={actionState.errors.password}

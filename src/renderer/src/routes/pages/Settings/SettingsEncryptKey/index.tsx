@@ -133,6 +133,7 @@ const SettingsEncryptKeyPage = () => {
               description={t('encryptKey.titleInput1')}
               placeholder={t('encryptKey.inputPrivateKeyPlaceholder')}
               value={actionData.privateKey}
+              maxLength={500}
               errorMessage={actionState.errors.privateKey}
               onChange={handlePrivateKeyChange}
             />
@@ -143,6 +144,7 @@ const SettingsEncryptKeyPage = () => {
               placeholder={t('encryptKey.inputPassphrasePlaceholder')}
               type="password"
               value={actionData.passphrase}
+              maxLength={PasswordHelper.maximumPasswordLength}
               errorMessage={actionState.errors.passphrase}
               onChange={handlePassphraseChange}
             />
@@ -153,6 +155,7 @@ const SettingsEncryptKeyPage = () => {
               placeholder={t('encryptKey.inputConfirmPassphrasePlaceholder')}
               type="password"
               value={actionData.confirmationPassphrase}
+              maxLength={PasswordHelper.maximumPasswordLength}
               errorMessage={actionState.errors.confirmationPassphrase}
               withLine={false}
               onChange={handleConfirmationPassphraseChange}

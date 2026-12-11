@@ -453,6 +453,7 @@ export const Neo3NeoXBridgeContent = ({ account }: TProps) => {
                   <Input
                     aria-label={t('form.addressToReceiveStepTitle')}
                     value={actionData.addressToReceive.value || ''}
+                    maxLength={200}
                     onChange={handleChangeAddressToReceive}
                     compacted
                     containerClassName="w-auto grow"
@@ -535,6 +536,7 @@ export const Neo3NeoXBridgeContent = ({ account }: TProps) => {
                   <GreyAmountInput
                     aria-label={t('form.amountToUseStepTitle')}
                     value={actionData.amountToUse.value || ''}
+                    maxLength={18}
                     onChangeValue={handleChangeAmountToUse}
                     disabled={isAmountsDisabled}
                     loading={actionData.amountToUse.loading}

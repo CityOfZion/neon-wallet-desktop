@@ -684,6 +684,7 @@
     "enterAName": "請輸入名稱…",
     "invalidName": "名稱無效",
     "name": "名稱",
+    "nameIsTooLong": "聯絡人名稱最多需 {{amount}} 個字元",
     "noAddressesFound": "找不到地址",
     "saveContact": "儲存聯絡人"
   },

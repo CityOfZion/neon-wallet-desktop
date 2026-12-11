@@ -169,7 +169,7 @@ const Input = (props: ComponentProps<typeof Command.Input>) => {
     onLoadingChange?.(true)
   }
 
-  return <Command.Input value={filter} onValueChange={handleValueChange} {...props} />
+  return <Command.Input value={filter} maxLength={200} onValueChange={handleValueChange} {...props} />
 }
 
 type TListProps = ComponentProps<typeof Command.List>

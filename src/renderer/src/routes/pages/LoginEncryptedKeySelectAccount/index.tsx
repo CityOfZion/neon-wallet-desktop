@@ -13,6 +13,7 @@ import {
 
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
 import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
 import { TestHelper } from '@renderer/helpers/TestHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 
@@ -121,6 +122,7 @@ const LoginEncryptedKeySelectAccountPage = () => {
             className="w-full"
             placeholder={t('passwordPlaceholder')}
             value={actionData.password}
+            maxLength={PasswordHelper.maximumPasswordLength}
             onChange={handlePasswordChange}
             type="password"
             disabled={isDecrypting}
