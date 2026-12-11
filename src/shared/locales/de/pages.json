@@ -505,6 +505,173 @@
     },
     "title": "Einstellungen"
   },
+  "stellarScheduledPayments": {
+    "agreements": {
+      "emptyMessage": "Sie haben noch keine geplanten Zahlungen.",
+      "endButtonLabel": "Beenden",
+      "errorMessage": "Ihre geplanten Zahlungen konnten nicht geladen werden.",
+      "pauseButtonLabel": "Pausieren",
+      "payButtonLabel": "Jetzt zahlen",
+      "progressValue": "{{paid}} von {{total}}",
+      "resumeButtonLabel": "Fortsetzen",
+      "statusColumn": "Status",
+      "statuses": {
+        "active": "Aktiv",
+        "completed": "Abgeschlossen",
+        "due": "Fällig",
+        "ended": "Beendet",
+        "paused": "Pausiert",
+        "processing": "Wird automatisch bezahlt"
+      },
+      "title": "Zeitpläne",
+      "unsupportedTypeTooltip": "Lizenzgebührenbasierte Zahlungen können von Neon noch nicht bezahlt werden."
+    },
+    "automaticExecution": {
+      "contractErrorMessage": "Automatische Zahlung von {{amount}} an {{receiver}} fehlgeschlagen: {{reason}}",
+      "errorMessage": "Automatische Zahlung von {{amount}} an {{receiver}} fehlgeschlagen. Sie wird in einigen Minuten erneut versucht.",
+      "executorBalanceErrorMessage": "Automatische Zahlung von {{amount}} an {{receiver}} fehlgeschlagen: Die Smart Wallet hat nicht genug XLM für Netzwerkgebühren. Fügen Sie in der Smart-Wallet-Karte XLM hinzu.",
+      "successMessage": "Automatische Zahlung von {{amount}} an {{receiver}} gesendet"
+    },
+    "automaticExecutionMessage": "Zahlungen aus dem Smart Wallet werden automatisch ausgeführt, während Neon geöffnet ist. Zahlungen, die fällig werden, während Neon geschlossen ist, werden beim nächsten Öffnen ausgeführt.",
+    "duePaymentsMessage_one": "{{count}} Zahlung ist fällig und wartet auf Ihre Genehmigung.",
+    "duePaymentsMessage_other": "{{count}} Zahlungen sind fällig und warten auf Ihre Genehmigung.",
+    "ethereum": {
+      "automaticExecution": {
+        "errorMessages": {
+          "executorBalance": "Automatische Zahlung von {{amount}} an {{receiver}} fehlgeschlagen: Der Safe hat nicht genug {{symbol}} für Netzwerkgebühren. Fügen Sie in der Safe-Karte {{symbol}} hinzu.",
+          "generic": "Automatische Zahlung von {{amount}} an {{receiver}} fehlgeschlagen. Sie wird in einigen Minuten erneut versucht.",
+          "periodLimit": "Automatische Zahlung von {{amount}} an {{receiver}} fehlgeschlagen: Eine Zahlung dieses Zeitplans wurde im aktuellen Zeitraum bereits ausgeführt. Sie erfolgt im nächsten Zeitraum.",
+          "safeBalance": "Automatische Zahlung von {{amount}} an {{receiver}} fehlgeschlagen: Das Guthaben des Safe reicht nicht aus. Zahlen Sie Guthaben in den Safe ein."
+        },
+        "successMessage": "Automatische Zahlung von {{amount}} an {{receiver}} gesendet"
+      },
+      "automaticExecutionMessage": "Zahlungen aus dem Safe werden automatisch ausgeführt, solange Neon geöffnet ist. Zahlungen, die fällig werden, während Neon geschlossen ist, werden beim nächsten Öffnen ausgeführt, eine pro Zeitraum.",
+      "form": {
+        "addressPlaceholder": "Geben Sie die {{blockchain}}-Adresse des Empfängers ein…",
+        "automaticExecutionMessage": "Die Zahlung wird bei Fälligkeit automatisch aus dem Safe ausgeführt, solange Neon geöffnet ist. Empfänger und Termine werden in dieser Neon-Installation gespeichert: On-Chain erlaubt der Safe nur eine Zahlung dieses Betrags pro Zeitraum.",
+        "insufficientSafeFundsMessage": "Unzureichendes Safe-Guthaben für diese Zahlung. Zahlen Sie zuerst Guthaben in den Safe ein."
+      },
+      "safe": {
+        "addressLabel": "Adresse",
+        "amountLabel": "Betrag",
+        "balanceLabel": "{{symbol}}-Guthaben",
+        "depositButtonLabel": "Einzahlen",
+        "enableButtonLabel": "Automatische Zahlungen aktivieren",
+        "executorBalanceLabel": "{{symbol}} für Netzwerkgebühren",
+        "executorBalanceLowMessage": "Das {{symbol}} für die Netzwerkgebühren automatischer Zahlungen wird knapp. Fügen Sie {{amount}} {{symbol}} hinzu, damit Zahlungen weiterhin ausgeführt werden.",
+        "setupDescription": "Ein Safe ist ein Smart Account, der nur diesem Konto gehört. Neon erstellt einen Schlüssel, der nur Ihre geplanten Zahlungen ausführen kann, jeweils begrenzt auf ihren Betrag einmal pro Zeitraum, und sendet {{amount}} {{symbol}} an ihn, um Netzwerkgebühren zu bezahlen. Sie signieren bis zu 2 Transaktionen, plus 2 weitere, wenn die Safe-Module in diesem Netzwerk noch nicht veröffentlicht sind.",
+        "statuses": {
+          "disabled": "Nicht aktiviert",
+          "enabled": "Automatische Zahlungen aktiv"
+        },
+        "title": "Safe",
+        "topUpButtonLabel": "{{amount}} {{symbol}} hinzufügen",
+        "transferTitle": "Guthaben verschieben",
+        "unsupportedLoginTypeMessage": "Automatische Zahlungen sind nur bei der Anmeldung mit Passwort verfügbar, da Anmeldungen per Schlüssel oder Hardware ihre Daten nach dem Schließen von Neon nicht behalten.",
+        "withdrawButtonLabel": "Abheben"
+      },
+      "unsupportedNetworkMessage": "Geplante Zahlungen auf {{blockchain}} sind im ausgewählten Netzwerk nicht verfügbar. Wechseln Sie das {{blockchain}}-Netzwerk in den Einstellungen, um sie zu nutzen."
+    },
+    "form": {
+      "addressLabel": "Empfängeradresse",
+      "addressPlaceholder": "Stellar-Adresse eingeben…",
+      "amountLabel": "Betrag pro Zahlung",
+      "automaticExecutionMessage": "Die Zahlung wird automatisch aus dem Smart Wallet ausgeführt, wenn sie fällig ist, solange Neon geöffnet ist. Das Erstellen des ersten Zeitplans für ein Token erlaubt dem Smart Wallet auch, es auszugeben, was eine weitere Signatur erfordert.",
+      "errors": {
+        "insufficientFunds": "Unzureichendes Guthaben für eine Zahlung",
+        "insufficientSmartWalletFunds": "Unzureichendes Smart Wallet-Guthaben für diese Zahlung. Zuerst Geld in das Smart Wallet einzahlen.",
+        "invalidNumberOfPayments": "Geben Sie eine Zahl zwischen 2 und {{max}} ein",
+        "invalidReceiver": "Geben Sie eine gültige Stellar-Adresse ein",
+        "pastFirstPayment": "Wählen Sie ein Datum und eine Uhrzeit in der Zukunft",
+        "sameAsPayer": "Der Empfänger muss sich vom zahlenden Konto unterscheiden"
+      },
+      "fail": {
+        "subtitle": "Bitte versuchen Sie es später erneut",
+        "title": "Hoppla! Wir konnten Ihre Zahlung nicht planen."
+      },
+      "fiatLabel": "Fiat-Wert pro Zahlung ({{currency}} geschätzt)",
+      "firstPaymentDateLabel": "Datum und Uhrzeit der ersten Zahlung",
+      "firstPaymentTimeLabel": "Uhrzeit der ersten Zahlung",
+      "frequencies": {
+        "monthly": "Monatlich",
+        "once": "Einmal",
+        "weekly": "Wöchentlich"
+      },
+      "frequencyLabel": "Häufigkeit",
+      "manualExecutionMessage": "Zahlungen werden nicht automatisch gesendet. Wenn eine Zahlung fällig ist, genehmigen Sie sie auf der Seite Geplante Zahlungen. Die Mittel verbleiben bis dahin auf Ihrem Konto.",
+      "myAccountsButtonLabel": "Meine Konten",
+      "myContactsButtonLabel": "Meine Kontakte",
+      "numberOfPaymentsLabel": "Anzahl der Zahlungen",
+      "recipientTitle": "Empfänger",
+      "scheduleTitle": "Zeitplan",
+      "sourceAccountLabel": "Quellkonto",
+      "success": {
+        "amountLabel": "Betrag pro Zahlung",
+        "detailsTitle": "Zeitplandetails",
+        "receiverLabel": "Empfänger",
+        "scheduleLabel": "Zeitplan",
+        "title": "Ihre Zahlung wurde geplant!",
+        "transactionHashLabel": "Transaktions-Hash",
+        "viewSchedulesButtonLabel": "Zeitpläne anzeigen"
+      },
+      "summaryOnce": "1 Zahlung von {{amount}} {{symbol}} am {{date}}.",
+      "summaryRecurring": "{{count}} Zahlungen von {{amount}} {{symbol}}, von {{firstDate}} bis {{lastDate}}.",
+      "tokenLabel": "Zu sendendes Token"
+    },
+    "history": {
+      "emptyMessage": "Es wurden noch keine Zahlungen durchgeführt.",
+      "title": "Zahlungsverlauf"
+    },
+    "manualExecutionMessage": "Zahlungen werden nicht automatisch gesendet. Jede muss von diesem Wallet genehmigt werden, sobald sie fällig ist.",
+    "newPaymentTabLabel": "Neue Zahlung",
+    "overview": {
+      "columns": {
+        "accountLabel": "Konto",
+        "amountLabel": "Betrag",
+        "paidFromLabel": "Bezahlt von",
+        "toLabel": "An",
+        "tokenLabel": "Token"
+      },
+      "finishedGroupLabel": "Beendet oder abgeschlossen",
+      "nextPaymentLabel": "Nächste Zahlung",
+      "payerTypes": {
+        "account": "Konto (manuell)",
+        "safe": "Safe",
+        "smartWallet": "Smart Wallet"
+      },
+      "progressLabel": "Geleistete Zahlungen"
+    },
+    "payer": {
+      "label": "Bezahlt von",
+      "options": {
+        "account": "Dieses Konto (manuell)",
+        "smartWallet": "Smart Wallet (automatisch)"
+      }
+    },
+    "schedulesTabLabel": "Ihre Zeitpläne",
+    "smartWallet": {
+      "accountNotFundedMessage": "Dieses Konto ist noch nicht im Netzwerk vorhanden. Laden Sie es mit XLM auf (mindestens 3 XLM für das Setup), bevor Sie automatische Zahlungen aktivieren.",
+      "addressLabel": "Adresse",
+      "amountLabel": "Betrag",
+      "balanceLabel": "{{symbol}}-Guthaben",
+      "depositButtonLabel": "Einzahlen",
+      "enableButtonLabel": "Automatische Zahlungen aktivieren",
+      "executorBalanceLabel": "XLM für Netzwerkgebühren",
+      "executorBalanceLowMessage": "Das XLM für die Netzwerkgebühren automatischer Zahlungen wird knapp. Fügen Sie {{amount}} XLM hinzu, damit Zahlungen weiterhin ausgeführt werden.",
+      "setupDescription": "Ein Smart Wallet ist ein Stellar-Vertragskonto, das von diesem Konto kontrolliert wird. Neon erstellt einen Schlüssel, der nur Ihre geplanten Zahlungen ausführen kann, begrenzt auf deren Beträge, und sendet {{amount}} XLM dorthin, um Netzwerkgebühren zu bezahlen. Sie unterschreiben bis zu 3 Transaktionen.",
+      "statuses": {
+        "disabled": "Nicht aktiviert",
+        "enabled": "Automatische Zahlungen an"
+      },
+      "title": "Smart Wallet",
+      "topUpButtonLabel": "{{amount}} XLM hinzufügen",
+      "transferTitle": "Mittel verschieben",
+      "unsupportedLoginTypeMessage": "Automatische Zahlungen sind nur bei der Anmeldung mit Passwort verfügbar, da Anmeldungen per Schlüssel oder Hardware ihre Daten nach dem Schließen von Neon nicht behalten.",
+      "withdrawButtonLabel": "Abheben"
+    },
+    "title": "Geplante Zahlungen",
+    "unsupportedNetworkMessage": "Geplante Zahlungen sind vorerst nur im Stellar-Testnetz verfügbar. Wechseln Sie in den Einstellungen das Stellar-Netzwerk, um sie zu nutzen."
+  },
   "swap": {
     "amountsCard": {
       "amountToReceiveTitle": "Betrag, den Sie erhalten",
