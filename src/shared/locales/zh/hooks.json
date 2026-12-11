@@ -60,6 +60,38 @@
     },
     "successToastMessage": "Trustline 已成功添加"
   },
+  "useStellarScheduledPaymentsMutation": {
+    "contractErrors": {
+      "afterEnd": "此计划的所有付款均已完成。",
+      "agreementNotFound": "此计划付款已不存在。",
+      "insufficientBalance": "您的余额不足以完成此付款。",
+      "invalidAmount": "金额必须大于零。",
+      "invalidBps": "版权税比例无效。",
+      "invalidWindow": "付款日期无效。最后一次付款必须在未来。",
+      "paymentNotDue": "此付款尚未到期。",
+      "wrongStatus": "此操作不适用于当前计划状态。"
+    },
+    "errorMessage": "交易失败，请重试。",
+    "successMessages": {
+      "create": "付款已计划",
+      "end": "计划付款已结束",
+      "execute": "付款已发送",
+      "pause": "计划付款已暂停",
+      "resume": "计划付款已恢复"
+    }
+  },
+  "useStellarSmartWalletSetupMutation": {
+    "accountNotFoundMessage": "此账户尚未存在于网络中。请充值 XLM 后再试。",
+    "errorMessage": "无法启用自动付款，请重试。",
+    "successMessage": "自动付款已启用"
+  },
+  "useStellarSmartWalletTransferMutation": {
+    "errorMessage": "无法移动资金，请重试。",
+    "successMessages": {
+      "deposit": "资金已存入智能钱包",
+      "withdraw": "资金已从智能钱包取出"
+    }
+  },
   "useUnclaimedMutation": {
     "errors": {
       "claimError": "领取时出错。请重试。"

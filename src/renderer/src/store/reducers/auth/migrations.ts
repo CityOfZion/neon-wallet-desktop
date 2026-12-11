@@ -215,5 +215,26 @@ export function getAuthMigrations() {
         },
       }
     },
+    9: (state: any) => {
+      const currentApplicationDataByLoginType = state.data.applicationDataByLoginType
+      const applicationDataByLoginType = Object.keys(currentApplicationDataByLoginType).reduce((accumulator, key) => {
+        const loginType = key as TLoginSessionType
+
+        accumulator[loginType] = {
+          ...currentApplicationDataByLoginType[loginType],
+          stellarSmartWallets: [],
+        }
+
+        return accumulator
+      }, {} as TApplicationDataByLoginType)
+
+      return {
+        ...state,
+        data: {
+          ...state.data,
+          applicationDataByLoginType,
+        },
+      }
+    },
   }
 }

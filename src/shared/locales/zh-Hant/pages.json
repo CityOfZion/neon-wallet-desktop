@@ -505,6 +505,128 @@
     },
     "title": "設定"
   },
+  "stellarScheduledPayments": {
+    "accountLabel": "帳戶",
+    "agreements": {
+      "actionsColumn": "操作",
+      "amountColumn": "金額",
+      "emptyMessage": "您還沒有任何排程付款。",
+      "endButtonLabel": "結束",
+      "errorMessage": "無法載入您的排程付款。",
+      "mixAmount": "{{amount}} + {{percentage}}%",
+      "nextPaymentColumn": "下次付款",
+      "pauseButtonLabel": "暫停",
+      "payButtonLabel": "立即付款",
+      "progressColumn": "已付款次數",
+      "progressValue": "{{paid}} / {{total}}",
+      "receiverColumn": "收款方",
+      "resumeButtonLabel": "恢復",
+      "royaltiesAmount": "{{percentage}}% 版稅",
+      "statusColumn": "狀態",
+      "statuses": {
+        "active": "活躍",
+        "completed": "已完成",
+        "due": "到期",
+        "ended": "已結束",
+        "paused": "已暫停",
+        "processing": "自動付款中"
+      },
+      "title": "排程",
+      "unsupportedTypeTooltip": "基於版稅的付款目前無法從 Neon 支付。"
+    },
+    "automaticExecution": {
+      "successMessage": "已向 {{receiver}} 自動付款 {{amount}}"
+    },
+    "automaticExecutionMessage": "智能錢包的付款在 Neon 開啟時自動執行。Neon 關閉期間到期的付款將在下次開啟時執行。",
+    "duePaymentsMessage_one": "{{count}} 筆付款已到期，等待您的批准。",
+    "duePaymentsMessage_other": "{{count}} 筆付款已到期，等待您的批准。",
+    "form": {
+      "addressLabel": "收款地址",
+      "addressPlaceholder": "輸入 Stellar 地址…",
+      "amountLabel": "每次付款金額",
+      "automaticExecutionMessage": "付款到期時將從智能錢包自動執行（Neon 開啟期間）。為某個代幣建立第一個排程還會允許智能錢包使用該代幣，這需要額外簽名。",
+      "errors": {
+        "insufficientFunds": "餘額不足以支付一次付款",
+        "insufficientSmartWalletFunds": "智能錢包餘額不足以支付此付款。請先向智能錢包存入資金。",
+        "invalidAmount": "請輸入大於零的金額",
+        "invalidNumberOfPayments": "請輸入 2 到 {{max}} 之間的數字",
+        "invalidReceiver": "請輸入有效的 Stellar 地址",
+        "pastFirstPayment": "請選擇未來的日期和時間",
+        "sameAsPayer": "收款方必須與付款帳戶不同"
+      },
+      "fail": {
+        "subtitle": "請稍後再試",
+        "title": "糟糕！無法安排您的付款。"
+      },
+      "fiatLabel": "每次付款的法幣價值（約 {{currency}}）",
+      "firstPaymentDateLabel": "首次付款日期和時間",
+      "firstPaymentTimeLabel": "首次付款時間",
+      "frequencies": {
+        "monthly": "每月",
+        "once": "一次",
+        "weekly": "每週"
+      },
+      "frequencyLabel": "頻率",
+      "manualExecutionMessage": "付款不會自動發送。付款到期時，請在排程付款頁面批准。在此之前，資金將留在您的帳戶中。",
+      "myAccountsButtonLabel": "我的帳戶",
+      "myContactsButtonLabel": "我的聯絡人",
+      "numberOfPaymentsLabel": "付款次數",
+      "recipientTitle": "收款方",
+      "scheduleTitle": "排程",
+      "sourceAccountLabel": "付款帳戶",
+      "success": {
+        "amountLabel": "每次付款金額",
+        "detailsTitle": "排程詳情",
+        "receiverLabel": "收款方",
+        "scheduleLabel": "排程",
+        "title": "您的付款已排程！",
+        "transactionHashLabel": "交易雜湊",
+        "viewSchedulesButtonLabel": "查看排程"
+      },
+      "summaryOnce": "1 筆 {{amount}} {{symbol}} 的付款，於 {{date}}。",
+      "summaryRecurring": "{{count}} 筆 {{amount}} {{symbol}} 的付款，從 {{firstDate}} 到 {{lastDate}}。",
+      "tokenLabel": "發送的代幣"
+    },
+    "history": {
+      "amountColumn": "金額",
+      "dateColumn": "日期",
+      "emptyMessage": "尚未進行任何付款。",
+      "errorMessage": "無法載入您的付款歷史。",
+      "receiverColumn": "收款方",
+      "scheduleColumn": "排程",
+      "scheduleValue": "#{{id}}",
+      "title": "付款歷史"
+    },
+    "manualExecutionMessage": "付款不會自動發送。每筆付款到期時，須在此錢包中批准。",
+    "newPaymentTabLabel": "新付款",
+    "payer": {
+      "label": "付款來源",
+      "options": {
+        "account": "此帳戶（手動）",
+        "smartWallet": "智能錢包（自動）"
+      }
+    },
+    "schedulesTabLabel": "您的排程",
+    "selectAccountMessage": "選擇一個 Stellar 帳戶以查看其排程付款。",
+    "smartWallet": {
+      "accountNotFundedMessage": "此帳戶尚未存在於網路中。請在啟用自動付款前向其充值 XLM（至少 3 XLM 以支付設定費用）。",
+      "addressLabel": "地址",
+      "amountLabel": "金額",
+      "balanceLabel": "{{symbol}} 餘額",
+      "depositButtonLabel": "存款",
+      "enableButtonLabel": "啟用自動付款",
+      "setupDescription": "智能錢包是由此帳戶控制的 Stellar 合約帳戶。Neon 建立一個只能執行您的排程付款（限定於其金額）的金鑰，並向其發送 {{amount}} XLM 以支付網路費用。您將簽署最多 3 筆交易。",
+      "statuses": {
+        "disabled": "未啟用",
+        "enabled": "自動付款已開啟"
+      },
+      "title": "智能錢包",
+      "transferTitle": "移動資金",
+      "withdrawButtonLabel": "取款"
+    },
+    "title": "排程付款",
+    "unsupportedNetworkMessage": "排程付款目前僅在 Stellar 測試網上可用。請在設定中切換 Stellar 網路以使用此功能。"
+  },
   "swap": {
     "amountsCard": {
       "amountToReceiveTitle": "您將收到的金額",

@@ -8,6 +8,7 @@ import { TestHelper } from '@renderer/helpers/TestHelper'
 import { useLogin } from '@renderer/hooks/useLogin'
 
 import NeonWalletCompactLogo from '@renderer/assets/images/neon-wallet-compact.svg?react'
+import TbClock from '@renderer/assets/images/tb-clock.svg?react'
 import TbDoorExit from '@renderer/assets/images/tb-door-exit.svg?react'
 import TbHome2 from '@renderer/assets/images/tb-home-2.svg?react'
 import TbReplace from '@renderer/assets/images/tb-replace.svg?react'
@@ -77,6 +78,14 @@ export const Sidebar = ({ className, ...props }: TProps) => {
             {...TestHelper.buildTestObject('sidebar-link-buy-and-sell-tokens')}
           >
             {t('buyAndSellTokens')}
+          </SidebarLink>
+
+          <SidebarLink
+            to="/stellar-scheduled-payments"
+            iconElement={<TbClock aria-hidden />}
+            {...TestHelper.buildTestObject('sidebar-link-stellar-scheduled-payments')}
+          >
+            {t('scheduledPayments')}
           </SidebarLink>
 
           <SidebarLink

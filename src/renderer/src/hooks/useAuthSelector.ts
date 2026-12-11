@@ -2,7 +2,7 @@ import orderBy from 'lodash/orderBy'
 
 import { SelectorHelper } from '@renderer/helpers/SelectorHelper'
 
-import { TLoginSessionType, TNotification, TNotificationPriority } from '@shared/types/store'
+import { TLoginSessionType, TNotification, TNotificationPriority, TStellarSmartWallet } from '@shared/types/store'
 
 import { createAppSelector, useAppSelector } from './useRedux'
 
@@ -67,6 +67,23 @@ const selectShouldConfirmAction = (loginType?: TLoginSessionType) => {
 export const useShouldConfirmActionSelector = (loginType?: TLoginSessionType) => {
   const { value, ref } = useAppSelector(selectShouldConfirmAction(loginType))
   return { shouldConfirmAction: value, shouldConfirmActionRef: ref }
+}
+
+const selectStellarSmartWallets = createAppSelector(
+  [state => state.auth.data.applicationDataByLoginType, state => state.auth.memoryData.loginSession],
+  (applicationDataByLoginType, loginSession) => {
+    if (!loginSession?.type) return SelectorHelper.fallbackToEmptyArray<TStellarSmartWallet>()
+
+    return SelectorHelper.fallbackToEmptyArray<TStellarSmartWallet>(
+      applicationDataByLoginType[loginSession.type].stellarSmartWallets
+    )
+  }
+)
+
+export const useStellarSmartWalletsSelector = () => {
+  const { value, ref } = useAppSelector(selectStellarSmartWallets)
+
+  return { stellarSmartWallets: value, stellarSmartWalletsRef: ref }
 }
 
 export const useLoginSessionSelector = () => {

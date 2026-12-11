@@ -505,6 +505,128 @@
     },
     "title": "Settings"
   },
+  "stellarScheduledPayments": {
+    "accountLabel": "Account",
+    "agreements": {
+      "actionsColumn": "Actions",
+      "amountColumn": "Amount",
+      "emptyMessage": "You don't have any scheduled payments yet.",
+      "endButtonLabel": "End",
+      "errorMessage": "Couldn't load your scheduled payments.",
+      "mixAmount": "{{amount}} + {{percentage}}%",
+      "nextPaymentColumn": "Next payment",
+      "pauseButtonLabel": "Pause",
+      "payButtonLabel": "Pay now",
+      "progressColumn": "Payments made",
+      "progressValue": "{{paid}} of {{total}}",
+      "receiverColumn": "Receiver",
+      "resumeButtonLabel": "Resume",
+      "royaltiesAmount": "{{percentage}}% royalties",
+      "statusColumn": "Status",
+      "statuses": {
+        "active": "Active",
+        "completed": "Completed",
+        "due": "Due",
+        "ended": "Ended",
+        "paused": "Paused",
+        "processing": "Paying automatically"
+      },
+      "title": "Schedules",
+      "unsupportedTypeTooltip": "Royalty-based payments can't be paid from Neon yet."
+    },
+    "automaticExecution": {
+      "successMessage": "Automatic payment of {{amount}} sent to {{receiver}}"
+    },
+    "automaticExecutionMessage": "Payments from the Smart Wallet are executed automatically while Neon is open. Payments due while Neon is closed are executed the next time it opens.",
+    "duePaymentsMessage_one": "{{count}} payment is due and waiting for your approval.",
+    "duePaymentsMessage_other": "{{count}} payments are due and waiting for your approval.",
+    "form": {
+      "addressLabel": "Recipient address",
+      "addressPlaceholder": "Enter a Stellar address…",
+      "amountLabel": "Amount per payment",
+      "automaticExecutionMessage": "The payment will be executed automatically from the Smart Wallet when due, while Neon is open. Creating the first schedule of a token also allows the Smart Wallet to spend it, which requires one more signature.",
+      "errors": {
+        "insufficientFunds": "Insufficient balance for one payment",
+        "insufficientSmartWalletFunds": "Insufficient Smart Wallet balance for this payment. Deposit funds in the Smart Wallet first.",
+        "invalidAmount": "Enter an amount greater than zero",
+        "invalidNumberOfPayments": "Enter a number between 2 and {{max}}",
+        "invalidReceiver": "Enter a valid Stellar address",
+        "pastFirstPayment": "Choose a date and time in the future",
+        "sameAsPayer": "The receiver must be different from the paying account"
+      },
+      "fail": {
+        "subtitle": "Please try again later",
+        "title": "Oops! We couldn't schedule your payment."
+      },
+      "fiatLabel": "Fiat value per payment ({{currency}} estimated)",
+      "firstPaymentDateLabel": "First payment date and time",
+      "firstPaymentTimeLabel": "First payment time",
+      "frequencies": {
+        "monthly": "Monthly",
+        "once": "Once",
+        "weekly": "Weekly"
+      },
+      "frequencyLabel": "Frequency",
+      "manualExecutionMessage": "Payments aren't sent automatically. When a payment is due, approve it on the Scheduled payments page. Funds stay in your account until then.",
+      "myAccountsButtonLabel": "My accounts",
+      "myContactsButtonLabel": "My contacts",
+      "numberOfPaymentsLabel": "Number of payments",
+      "recipientTitle": "Recipient",
+      "scheduleTitle": "Schedule",
+      "sourceAccountLabel": "Source account",
+      "success": {
+        "amountLabel": "Amount per payment",
+        "detailsTitle": "Schedule details",
+        "receiverLabel": "Recipient",
+        "scheduleLabel": "Schedule",
+        "title": "Your payment has been scheduled!",
+        "transactionHashLabel": "Transaction hash",
+        "viewSchedulesButtonLabel": "View schedules"
+      },
+      "summaryOnce": "1 payment of {{amount}} {{symbol}} on {{date}}.",
+      "summaryRecurring": "{{count}} payments of {{amount}} {{symbol}}, from {{firstDate}} to {{lastDate}}.",
+      "tokenLabel": "Token to send"
+    },
+    "history": {
+      "amountColumn": "Amount",
+      "dateColumn": "Date",
+      "emptyMessage": "No payments have been made yet.",
+      "errorMessage": "Couldn't load your payment history.",
+      "receiverColumn": "Receiver",
+      "scheduleColumn": "Schedule",
+      "scheduleValue": "#{{id}}",
+      "title": "Payment history"
+    },
+    "manualExecutionMessage": "Payments aren't sent automatically. Each one must be approved from this wallet once it's due.",
+    "newPaymentTabLabel": "New payment",
+    "payer": {
+      "label": "Paid from",
+      "options": {
+        "account": "This account (manual)",
+        "smartWallet": "Smart Wallet (automatic)"
+      }
+    },
+    "schedulesTabLabel": "Your schedules",
+    "selectAccountMessage": "Select a Stellar account to see its scheduled payments.",
+    "smartWallet": {
+      "accountNotFundedMessage": "This account does not exist on the network yet. Fund it with XLM (at least 3 XLM to cover the setup) before enabling automatic payments.",
+      "addressLabel": "Address",
+      "amountLabel": "Amount",
+      "balanceLabel": "{{symbol}} balance",
+      "depositButtonLabel": "Deposit",
+      "enableButtonLabel": "Enable automatic payments",
+      "setupDescription": "A Smart Wallet is a Stellar contract account controlled by this account. Neon creates a key that can only execute your scheduled payments, limited to their amounts, and sends {{amount}} XLM to it to pay network fees. You will sign up to 3 transactions.",
+      "statuses": {
+        "disabled": "Not enabled",
+        "enabled": "Automatic payments on"
+      },
+      "title": "Smart Wallet",
+      "transferTitle": "Move funds",
+      "withdrawButtonLabel": "Withdraw"
+    },
+    "title": "Scheduled payments",
+    "unsupportedNetworkMessage": "Scheduled payments are only available on Stellar testnet for now. Switch the Stellar network in Settings to use them."
+  },
   "swap": {
     "amountsCard": {
       "amountToReceiveTitle": "Amount you'll get",

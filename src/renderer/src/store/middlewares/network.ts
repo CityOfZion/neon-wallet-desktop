@@ -2,6 +2,7 @@ import { createListenerMiddleware } from '@reduxjs/toolkit'
 import { REHYDRATE } from 'redux-persist'
 
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
+import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
 
 import type { TRootState } from '@renderer/types/redux'
 
@@ -27,10 +28,24 @@ export function getNetworkMiddleware() {
       if (!selectedNetworkProfile) return
 
       services.forEach(service => {
+        const network = selectedNetworkProfile.networkByBlockchain[service.name]
+
         try {
-          service.setNetwork(selectedNetworkProfile.networkByBlockchain[service.name])
-        } catch {
-          // Do nothing, This catch is just to prevent the one service from breaking the others in case of an error.
+          service.setNetwork(network)
+        } catch (error) {
+          // A stored network can be rejected when its URL is outdated (e.g. a default network URL changed in a
+          // library update). Without a fallback the service would silently stay on its default network (mainnet)
+          // while the app shows the selected one, so the same network with its current URL is used instead.
+          LoggerHelper.error(error, { where: 'networkMiddleware', operation: `setNetwork:${service.name}` })
+
+          const fallbackNetwork = service.availableNetworks.find(({ id }) => id === network?.id)
+          if (!fallbackNetwork) return
+
+          try {
+            service.setNetwork(fallbackNetwork)
+          } catch (fallbackError) {
+            LoggerHelper.error(fallbackError, { where: 'networkMiddleware', operation: `fallback:${service.name}` })
+          }
         }
       })
     },

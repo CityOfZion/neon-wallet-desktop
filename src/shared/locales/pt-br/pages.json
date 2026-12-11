@@ -505,6 +505,128 @@
     },
     "title": "Configurações"
   },
+  "stellarScheduledPayments": {
+    "accountLabel": "Conta",
+    "agreements": {
+      "actionsColumn": "Ações",
+      "amountColumn": "Valor",
+      "emptyMessage": "Você ainda não tem pagamentos agendados.",
+      "endButtonLabel": "Encerrar",
+      "errorMessage": "Não foi possível carregar seus pagamentos agendados.",
+      "mixAmount": "{{amount}} + {{percentage}}%",
+      "nextPaymentColumn": "Próximo pagamento",
+      "pauseButtonLabel": "Pausar",
+      "payButtonLabel": "Pagar agora",
+      "progressColumn": "Pagamentos realizados",
+      "progressValue": "{{paid}} de {{total}}",
+      "receiverColumn": "Destinatário",
+      "resumeButtonLabel": "Retomar",
+      "royaltiesAmount": "{{percentage}}% royalties",
+      "statusColumn": "Status",
+      "statuses": {
+        "active": "Ativo",
+        "completed": "Concluído",
+        "due": "Vencido",
+        "ended": "Encerrado",
+        "paused": "Pausado",
+        "processing": "Pagando automaticamente"
+      },
+      "title": "Agendamentos",
+      "unsupportedTypeTooltip": "Pagamentos baseados em royalties ainda não podem ser pagos pela Neon."
+    },
+    "automaticExecution": {
+      "successMessage": "Pagamento automático de {{amount}} enviado para {{receiver}}"
+    },
+    "automaticExecutionMessage": "Pagamentos da Smart Wallet são executados automaticamente enquanto a Neon está aberta. Pagamentos vencidos enquanto a Neon estava fechada são executados na próxima vez que ela abrir.",
+    "duePaymentsMessage_one": "{{count}} pagamento está vencido e aguardando sua aprovação.",
+    "duePaymentsMessage_other": "{{count}} pagamentos estão vencidos e aguardando sua aprovação.",
+    "form": {
+      "addressLabel": "Endereço do destinatário",
+      "addressPlaceholder": "Digite um endereço Stellar…",
+      "amountLabel": "Valor por pagamento",
+      "automaticExecutionMessage": "O pagamento será executado automaticamente da Smart Wallet quando vencido, enquanto a Neon estiver aberta. Criar o primeiro agendamento de um token também permite que a Smart Wallet o gaste, o que requer mais uma assinatura.",
+      "errors": {
+        "insufficientFunds": "Saldo insuficiente para um pagamento",
+        "insufficientSmartWalletFunds": "Saldo insuficiente na Smart Wallet para este pagamento. Deposite fundos na Smart Wallet primeiro.",
+        "invalidAmount": "Digite um valor maior que zero",
+        "invalidNumberOfPayments": "Digite um número entre 2 e {{max}}",
+        "invalidReceiver": "Digite um endereço Stellar válido",
+        "pastFirstPayment": "Escolha uma data e hora no futuro",
+        "sameAsPayer": "O destinatário deve ser diferente da conta pagadora"
+      },
+      "fail": {
+        "subtitle": "Por favor, tente novamente mais tarde",
+        "title": "Ops! Não conseguimos agendar seu pagamento."
+      },
+      "fiatLabel": "Valor em fiat por pagamento ({{currency}} estimado)",
+      "firstPaymentDateLabel": "Data e hora do primeiro pagamento",
+      "firstPaymentTimeLabel": "Hora do primeiro pagamento",
+      "frequencies": {
+        "monthly": "Mensal",
+        "once": "Uma vez",
+        "weekly": "Semanal"
+      },
+      "frequencyLabel": "Frequência",
+      "manualExecutionMessage": "Pagamentos não são enviados automaticamente. Quando um pagamento vencer, aprove-o na página de Pagamentos agendados. Os fundos ficam na sua conta até então.",
+      "myAccountsButtonLabel": "Minhas contas",
+      "myContactsButtonLabel": "Meus contatos",
+      "numberOfPaymentsLabel": "Número de pagamentos",
+      "recipientTitle": "Destinatário",
+      "scheduleTitle": "Agendamento",
+      "sourceAccountLabel": "Conta de origem",
+      "success": {
+        "amountLabel": "Valor por pagamento",
+        "detailsTitle": "Detalhes do agendamento",
+        "receiverLabel": "Destinatário",
+        "scheduleLabel": "Agendamento",
+        "title": "Seu pagamento foi agendado!",
+        "transactionHashLabel": "Hash da transação",
+        "viewSchedulesButtonLabel": "Ver agendamentos"
+      },
+      "summaryOnce": "1 pagamento de {{amount}} {{symbol}} em {{date}}.",
+      "summaryRecurring": "{{count}} pagamentos de {{amount}} {{symbol}}, de {{firstDate}} a {{lastDate}}.",
+      "tokenLabel": "Token a enviar"
+    },
+    "history": {
+      "amountColumn": "Valor",
+      "dateColumn": "Data",
+      "emptyMessage": "Nenhum pagamento foi realizado ainda.",
+      "errorMessage": "Não foi possível carregar seu histórico de pagamentos.",
+      "receiverColumn": "Destinatário",
+      "scheduleColumn": "Agendamento",
+      "scheduleValue": "#{{id}}",
+      "title": "Histórico de pagamentos"
+    },
+    "manualExecutionMessage": "Pagamentos não são enviados automaticamente. Cada um deve ser aprovado nesta carteira quando vencer.",
+    "newPaymentTabLabel": "Novo pagamento",
+    "payer": {
+      "label": "Pago de",
+      "options": {
+        "account": "Esta conta (manual)",
+        "smartWallet": "Smart Wallet (automático)"
+      }
+    },
+    "schedulesTabLabel": "Seus agendamentos",
+    "selectAccountMessage": "Selecione uma conta Stellar para ver seus pagamentos agendados.",
+    "smartWallet": {
+      "accountNotFundedMessage": "Esta conta ainda não existe na rede. Deposite XLM nela (pelo menos 3 XLM para cobrir a configuração) antes de habilitar pagamentos automáticos.",
+      "addressLabel": "Endereço",
+      "amountLabel": "Valor",
+      "balanceLabel": "Saldo em {{symbol}}",
+      "depositButtonLabel": "Depositar",
+      "enableButtonLabel": "Habilitar pagamentos automáticos",
+      "setupDescription": "Uma Smart Wallet é uma conta de contrato Stellar controlada por esta conta. A Neon cria uma chave que pode apenas executar seus pagamentos agendados, limitada aos seus valores, e envia {{amount}} XLM para ela para pagar taxas de rede. Você assinará até 3 transações.",
+      "statuses": {
+        "disabled": "Não habilitado",
+        "enabled": "Pagamentos automáticos ativados"
+      },
+      "title": "Smart Wallet",
+      "transferTitle": "Mover fundos",
+      "withdrawButtonLabel": "Retirar"
+    },
+    "title": "Pagamentos agendados",
+    "unsupportedNetworkMessage": "Pagamentos agendados estão disponíveis apenas na testnet da Stellar por enquanto. Mude a rede Stellar nas Configurações para usá-los."
+  },
   "swap": {
     "amountsCard": {
       "amountToReceiveTitle": "Quantidade que você receberá",

@@ -60,6 +60,38 @@
     },
     "successToastMessage": "Trustline added successfully"
   },
+  "useStellarScheduledPaymentsMutation": {
+    "contractErrors": {
+      "afterEnd": "All payments of this schedule have already been made.",
+      "agreementNotFound": "This scheduled payment no longer exists.",
+      "insufficientBalance": "Your balance isn't enough to make this payment.",
+      "invalidAmount": "The amount must be greater than zero.",
+      "invalidBps": "The royalty percentage is invalid.",
+      "invalidWindow": "The payment dates are invalid. The last payment must be in the future.",
+      "paymentNotDue": "This payment isn't due yet.",
+      "wrongStatus": "This action isn't available for the current status of the schedule."
+    },
+    "errorMessage": "The transaction failed. Please try again.",
+    "successMessages": {
+      "create": "Payment scheduled",
+      "end": "Scheduled payment ended",
+      "execute": "Payment sent",
+      "pause": "Scheduled payment paused",
+      "resume": "Scheduled payment resumed"
+    }
+  },
+  "useStellarSmartWalletSetupMutation": {
+    "accountNotFoundMessage": "This account does not exist on the network yet. Fund it with XLM and try again.",
+    "errorMessage": "Could not enable automatic payments. Please try again.",
+    "successMessage": "Automatic payments enabled"
+  },
+  "useStellarSmartWalletTransferMutation": {
+    "errorMessage": "Could not move the funds. Please try again.",
+    "successMessages": {
+      "deposit": "Funds deposited in the Smart Wallet",
+      "withdraw": "Funds withdrawn from the Smart Wallet"
+    }
+  },
   "useUnclaimedMutation": {
     "errors": {
       "claimError": "There was an error trying to claim. Please, try again."

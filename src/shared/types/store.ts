@@ -48,6 +48,30 @@ export type TWallet = {
   backupStatus: TWalletBackupStatus
 }
 
+// Executor rule of a token contract, capped by a spending limit policy
+export type TStellarSmartWalletTokenRule = {
+  tokenContractId: string
+  ruleId: number
+  // Raw i128 amount allowed per period
+  spendingLimit: string
+}
+
+/**
+ * Stellar smart account (OpenZeppelin) controlled by a Neon Stellar account, used to execute scheduled payments
+ * automatically. The executor key can only call the scheduled payments contract and move tokens within a spending
+ * limit, so the owner key is never needed to execute a payment.
+ */
+export type TStellarSmartWallet = {
+  address: string
+  ownerAddress: string
+  networkId: string
+  executorAddress: string
+  encryptedExecutorKey: string
+  // Undefined until the executor is allowed to call the scheduled payments contract
+  scheduledPaymentsRuleId?: number
+  tokenRules: TStellarSmartWalletTokenRule[]
+}
+
 export type TAccountWithWallet = TAccount & {
   wallet: TWallet
 }

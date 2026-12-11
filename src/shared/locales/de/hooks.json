@@ -60,6 +60,38 @@
     },
     "successToastMessage": "Trustline erfolgreich hinzugefügt"
   },
+  "useStellarScheduledPaymentsMutation": {
+    "contractErrors": {
+      "afterEnd": "Alle Zahlungen dieser Planung wurden bereits durchgeführt.",
+      "agreementNotFound": "Diese geplante Zahlung existiert nicht mehr.",
+      "insufficientBalance": "Ihr Guthaben reicht für diese Zahlung nicht aus.",
+      "invalidAmount": "Der Betrag muss größer als null sein.",
+      "invalidBps": "Der Lizenzgebühren-Prozentsatz ist ungültig.",
+      "invalidWindow": "Die Zahlungsdaten sind ungültig. Die letzte Zahlung muss in der Zukunft liegen.",
+      "paymentNotDue": "Diese Zahlung ist noch nicht fällig.",
+      "wrongStatus": "Diese Aktion ist für den aktuellen Status des Zeitplans nicht verfügbar."
+    },
+    "errorMessage": "Die Transaktion ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "successMessages": {
+      "create": "Zahlung geplant",
+      "end": "Geplante Zahlung beendet",
+      "execute": "Zahlung gesendet",
+      "pause": "Geplante Zahlung pausiert",
+      "resume": "Geplante Zahlung fortgesetzt"
+    }
+  },
+  "useStellarSmartWalletSetupMutation": {
+    "accountNotFoundMessage": "Dieses Konto ist noch nicht im Netzwerk vorhanden. Laden Sie es mit XLM auf und versuchen Sie es erneut.",
+    "errorMessage": "Automatische Zahlungen konnten nicht aktiviert werden. Bitte versuchen Sie es erneut.",
+    "successMessage": "Automatische Zahlungen aktiviert"
+  },
+  "useStellarSmartWalletTransferMutation": {
+    "errorMessage": "Die Mittel konnten nicht verschoben werden. Bitte versuchen Sie es erneut.",
+    "successMessages": {
+      "deposit": "Mittel im Smart Wallet eingezahlt",
+      "withdraw": "Mittel vom Smart Wallet abgehoben"
+    }
+  },
   "useUnclaimedMutation": {
     "errors": {
       "claimError": "Es gab einen Fehler beim Versuch abzurufen. Bitte versuchen Sie es erneut."

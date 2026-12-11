@@ -505,6 +505,128 @@
     },
     "title": "设置"
   },
+  "stellarScheduledPayments": {
+    "accountLabel": "账户",
+    "agreements": {
+      "actionsColumn": "操作",
+      "amountColumn": "金额",
+      "emptyMessage": "您还没有任何计划付款。",
+      "endButtonLabel": "结束",
+      "errorMessage": "无法加载您的计划付款。",
+      "mixAmount": "{{amount}} + {{percentage}}%",
+      "nextPaymentColumn": "下次付款",
+      "pauseButtonLabel": "暂停",
+      "payButtonLabel": "立即付款",
+      "progressColumn": "已付款次数",
+      "progressValue": "{{paid}} / {{total}}",
+      "receiverColumn": "收款方",
+      "resumeButtonLabel": "恢复",
+      "royaltiesAmount": "{{percentage}}% 版权税",
+      "statusColumn": "状态",
+      "statuses": {
+        "active": "活跃",
+        "completed": "已完成",
+        "due": "到期",
+        "ended": "已结束",
+        "paused": "已暂停",
+        "processing": "自动付款中"
+      },
+      "title": "计划",
+      "unsupportedTypeTooltip": "基于版权税的付款目前无法从 Neon 支付。"
+    },
+    "automaticExecution": {
+      "successMessage": "已向 {{receiver}} 自动付款 {{amount}}"
+    },
+    "automaticExecutionMessage": "智能钱包的付款在 Neon 打开时自动执行。Neon 关闭期间到期的付款将在下次打开时执行。",
+    "duePaymentsMessage_one": "{{count}} 笔付款已到期，等待您的批准。",
+    "duePaymentsMessage_other": "{{count}} 笔付款已到期，等待您的批准。",
+    "form": {
+      "addressLabel": "收款地址",
+      "addressPlaceholder": "输入 Stellar 地址…",
+      "amountLabel": "每次付款金额",
+      "automaticExecutionMessage": "付款到期时将从智能钱包自动执行（Neon 打开期间）。为某个代币创建第一个计划还会允许智能钱包使用该代币，这需要额外签名。",
+      "errors": {
+        "insufficientFunds": "余额不足以支付一次付款",
+        "insufficientSmartWalletFunds": "智能钱包余额不足以支付此付款。请先向智能钱包存入资金。",
+        "invalidAmount": "请输入大于零的金额",
+        "invalidNumberOfPayments": "请输入 2 到 {{max}} 之间的数字",
+        "invalidReceiver": "请输入有效的 Stellar 地址",
+        "pastFirstPayment": "请选择未来的日期和时间",
+        "sameAsPayer": "收款方必须与付款账户不同"
+      },
+      "fail": {
+        "subtitle": "请稍后再试",
+        "title": "哎呀！无法安排您的付款。"
+      },
+      "fiatLabel": "每次付款的法币价值（约{{currency}}）",
+      "firstPaymentDateLabel": "首次付款日期和时间",
+      "firstPaymentTimeLabel": "首次付款时间",
+      "frequencies": {
+        "monthly": "每月",
+        "once": "一次",
+        "weekly": "每周"
+      },
+      "frequencyLabel": "频率",
+      "manualExecutionMessage": "付款不会自动发送。付款到期时，请在计划付款页面批准。在此之前，资金将留在您的账户中。",
+      "myAccountsButtonLabel": "我的账户",
+      "myContactsButtonLabel": "我的联系人",
+      "numberOfPaymentsLabel": "付款次数",
+      "recipientTitle": "收款方",
+      "scheduleTitle": "计划",
+      "sourceAccountLabel": "付款账户",
+      "success": {
+        "amountLabel": "每次付款金额",
+        "detailsTitle": "计划详情",
+        "receiverLabel": "收款方",
+        "scheduleLabel": "计划",
+        "title": "您的付款已安排！",
+        "transactionHashLabel": "交易哈希",
+        "viewSchedulesButtonLabel": "查看计划"
+      },
+      "summaryOnce": "1 笔 {{amount}} {{symbol}} 的付款，于 {{date}}。",
+      "summaryRecurring": "{{count}} 笔 {{amount}} {{symbol}} 的付款，从 {{firstDate}} 到 {{lastDate}}。",
+      "tokenLabel": "发送的代币"
+    },
+    "history": {
+      "amountColumn": "金额",
+      "dateColumn": "日期",
+      "emptyMessage": "尚未进行任何付款。",
+      "errorMessage": "无法加载您的付款历史。",
+      "receiverColumn": "收款方",
+      "scheduleColumn": "计划",
+      "scheduleValue": "#{{id}}",
+      "title": "付款历史"
+    },
+    "manualExecutionMessage": "付款不会自动发送。每笔付款到期时，须在此钱包中批准。",
+    "newPaymentTabLabel": "新付款",
+    "payer": {
+      "label": "付款来源",
+      "options": {
+        "account": "此账户（手动）",
+        "smartWallet": "智能钱包（自动）"
+      }
+    },
+    "schedulesTabLabel": "您的计划",
+    "selectAccountMessage": "选择一个 Stellar 账户以查看其计划付款。",
+    "smartWallet": {
+      "accountNotFundedMessage": "此账户尚未存在于网络中。请在启用自动付款前向其充值 XLM（至少 3 XLM 以支付设置费用）。",
+      "addressLabel": "地址",
+      "amountLabel": "金额",
+      "balanceLabel": "{{symbol}} 余额",
+      "depositButtonLabel": "存款",
+      "enableButtonLabel": "启用自动付款",
+      "setupDescription": "智能钱包是由此账户控制的 Stellar 合约账户。Neon 创建一个只能执行您的计划付款（限定于其金额）的密钥，并向其发送 {{amount}} XLM 以支付网络费用。您将签署最多 3 笔交易。",
+      "statuses": {
+        "disabled": "未启用",
+        "enabled": "自动付款已开启"
+      },
+      "title": "智能钱包",
+      "transferTitle": "移动资金",
+      "withdrawButtonLabel": "取款"
+    },
+    "title": "计划付款",
+    "unsupportedNetworkMessage": "计划付款目前仅在 Stellar 测试网上可用。请在设置中切换 Stellar 网络以使用此功能。"
+  },
   "swap": {
     "amountsCard": {
       "amountToReceiveTitle": "您将获得的数量",

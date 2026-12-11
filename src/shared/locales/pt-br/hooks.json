@@ -60,6 +60,38 @@
     },
     "successToastMessage": "Trustline adicionado com sucesso"
   },
+  "useStellarScheduledPaymentsMutation": {
+    "contractErrors": {
+      "afterEnd": "Todos os pagamentos deste agendamento já foram realizados.",
+      "agreementNotFound": "Este pagamento agendado não existe mais.",
+      "insufficientBalance": "Seu saldo não é suficiente para realizar este pagamento.",
+      "invalidAmount": "O valor deve ser maior que zero.",
+      "invalidBps": "O percentual de royalties é inválido.",
+      "invalidWindow": "As datas de pagamento são inválidas. O último pagamento deve ser no futuro.",
+      "paymentNotDue": "Este pagamento ainda não está vencido.",
+      "wrongStatus": "Esta ação não está disponível para o status atual do agendamento."
+    },
+    "errorMessage": "A transação falhou. Por favor, tente novamente.",
+    "successMessages": {
+      "create": "Pagamento agendado",
+      "end": "Pagamento agendado encerrado",
+      "execute": "Pagamento enviado",
+      "pause": "Pagamento agendado pausado",
+      "resume": "Pagamento agendado retomado"
+    }
+  },
+  "useStellarSmartWalletSetupMutation": {
+    "accountNotFoundMessage": "Esta conta ainda não existe na rede. Deposite XLM nela e tente novamente.",
+    "errorMessage": "Não foi possível habilitar pagamentos automáticos. Por favor, tente novamente.",
+    "successMessage": "Pagamentos automáticos habilitados"
+  },
+  "useStellarSmartWalletTransferMutation": {
+    "errorMessage": "Não foi possível mover os fundos. Por favor, tente novamente.",
+    "successMessages": {
+      "deposit": "Fundos depositados na Smart Wallet",
+      "withdraw": "Fundos retirados da Smart Wallet"
+    }
+  },
   "useUnclaimedMutation": {
     "errors": {
       "claimError": "Ocorreu um erro ao tentar resgatar. Por favor, tente novamente."

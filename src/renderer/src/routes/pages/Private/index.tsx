@@ -17,6 +17,7 @@ const HotKeysManagerSetup = LazyHelper.delayedLazy(() => import('./HotKeysManage
 const WalletConnectManagerSetup = LazyHelper.delayedLazy(() => import('./WalletConnectManagerSetup'), 1000)
 const AccountTasksManagerSetup = LazyHelper.delayedLazy(() => import('./AccountTasksManagerSetup'), 10000)
 const WalletTasksManagerSetup = LazyHelper.delayedLazy(() => import('./WalletTasksManagerSetup'), 15000)
+const StellarSmartWalletManagerSetup = LazyHelper.delayedLazy(() => import('./StellarSmartWalletManagerSetup'), 5000)
 
 const PrivatePage = () => {
   const { loginSession } = useLoginSessionSelector()
@@ -56,6 +57,10 @@ const PrivatePage = () => {
 
       <Suspense fallback={null}>
         <WalletConnectManagerSetup />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <StellarSmartWalletManagerSetup />
       </Suspense>
 
       {outlet && cloneElement(outlet, { key: match?.params.rootPath })}

@@ -60,6 +60,38 @@
     },
     "successToastMessage": "Trustline 已成功新增"
   },
+  "useStellarScheduledPaymentsMutation": {
+    "contractErrors": {
+      "afterEnd": "此排程的所有付款均已完成。",
+      "agreementNotFound": "此排程付款已不存在。",
+      "insufficientBalance": "您的餘額不足以完成此付款。",
+      "invalidAmount": "金額必須大於零。",
+      "invalidBps": "版稅比例無效。",
+      "invalidWindow": "付款日期無效。最後一次付款必須在未來。",
+      "paymentNotDue": "此付款尚未到期。",
+      "wrongStatus": "此操作不適用於目前的排程狀態。"
+    },
+    "errorMessage": "交易失敗，請重試。",
+    "successMessages": {
+      "create": "付款已排程",
+      "end": "排程付款已結束",
+      "execute": "付款已發送",
+      "pause": "排程付款已暫停",
+      "resume": "排程付款已恢復"
+    }
+  },
+  "useStellarSmartWalletSetupMutation": {
+    "accountNotFoundMessage": "此帳戶尚未存在於網路中。請充值 XLM 後再試。",
+    "errorMessage": "無法啟用自動付款，請重試。",
+    "successMessage": "自動付款已啟用"
+  },
+  "useStellarSmartWalletTransferMutation": {
+    "errorMessage": "無法移動資金，請重試。",
+    "successMessages": {
+      "deposit": "資金已存入智能錢包",
+      "withdraw": "資金已從智能錢包取出"
+    }
+  },
   "useUnclaimedMutation": {
     "errors": {
       "claimError": "領取時發生錯誤。請再試一次。"

@@ -14,6 +14,7 @@ import {
   type TUseCreateWalletParams,
 } from '@shared/types/blockchain'
 
+import type { TStellarScheduledPaymentsHelperAction } from './helpers'
 import type { TUseBalanceResult } from './query'
 import type { TAccount, TContact, TSelectedNetworks } from './store'
 
@@ -179,4 +180,21 @@ export type TUseStellarPersistTrustlineMutationParams = {
   stellarAccount: TAccount<TBSStellarName>
   token: TBSToken
   limit?: string
+}
+
+// Scheduled payments are paid from the account itself or from its Smart Wallet, which allows automatic execution
+export type TStellarScheduledPaymentsPayer = 'account' | 'smartWallet'
+
+export type TUseStellarScheduledPaymentsMutationParams = {
+  stellarAccount: TAccount<TBSStellarName>
+  action: TStellarScheduledPaymentsHelperAction
+  payer?: TStellarScheduledPaymentsPayer
+}
+
+export type TUseStellarSmartWalletTransferMutationParams = {
+  stellarAccount: TAccount<TBSStellarName>
+  type: 'deposit' | 'withdraw'
+  tokenContractId: string
+  // Raw i128 amount
+  amount: string
 }
