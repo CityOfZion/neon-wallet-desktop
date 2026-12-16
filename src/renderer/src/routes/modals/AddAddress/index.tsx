@@ -95,6 +95,7 @@ const AddAddressModal = () => {
             aria-label={t('addressOrDomain')}
             testId="contact-address-or-domain-input"
             value={actionData.address}
+            maxLength={200}
             onChange={handleChange}
             clearable
             compacted

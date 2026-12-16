@@ -32,6 +32,7 @@ type TActionsData = {
 }
 
 const NAME_MAX_LENGTH = 10
+const URL_MAX_LENGTH = 200
 
 const SaveCustomNetwork = () => {
   const { t } = useTranslation('modals', { keyPrefix: 'saveCustomNetwork' })
@@ -148,6 +149,7 @@ const SaveCustomNetwork = () => {
               label={t('urlLabel')}
               pastable
               value={actionData.url}
+              maxLength={URL_MAX_LENGTH}
               loading={actionData.validating}
               errorMessage={actionState.errors.url}
               onChange={event => handleUrlChange(event.target.value)}

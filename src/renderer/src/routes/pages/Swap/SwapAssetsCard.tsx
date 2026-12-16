@@ -33,6 +33,8 @@ import { AppError } from '@shared/helpers/SharedErrorHelper'
 import type { TBalance } from '@shared/types/query'
 import type { TAccount, TContactAddress } from '@shared/types/store'
 
+const EXTRA_ID_MAX_LENGTH = 50
+
 type TProps = {
   swapOrchestrator: ISwapOrchestrator
   state: TSwapOrchestratorState
@@ -140,6 +142,7 @@ export const SwapAssetsCard = ({ swapOrchestrator, state, balance, isLoadingBala
         <div className="flex grow gap-3">
           <Input
             value={state.addressToReceive.value || ''}
+            maxLength={200}
             onChange={handleChangeAddressToReceive}
             compacted
             containerClassName="w-auto grow"
@@ -225,6 +228,7 @@ export const SwapAssetsCard = ({ swapOrchestrator, state, balance, isLoadingBala
               contentClassName="px-4 h-9"
               containerClassName="w-42"
               value={state.extraId.value || ''}
+              maxLength={EXTRA_ID_MAX_LENGTH}
               onChange={handleChangeExtraIdToReceive}
               disabled={disabled}
             />

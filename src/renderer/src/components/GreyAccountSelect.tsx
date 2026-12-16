@@ -150,7 +150,7 @@ export const GreyAccountSelect = <T extends TBSServiceName>({
       <Popover.Content className="relative max-w-48 bg-transparent" {...placementProps[placement]}>
         <RemoveScroll>
           <Command.Root shouldFilter={false}>
-            <Command.Input value={filter} onValueChange={setFilter} />
+            <Command.Input value={filter} onValueChange={setFilter} maxLength={200} />
 
             <Command.List ref={ref} className="max-h-44">
               <Command.Empty>{t('empty')}</Command.Empty>

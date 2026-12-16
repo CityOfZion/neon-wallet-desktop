@@ -8,6 +8,7 @@ import { Input } from '@renderer/components/Input'
 
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
 import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 
 import { useActions } from '@renderer/hooks/useActions'
@@ -68,6 +69,7 @@ const DecryptKeyModal = () => {
           clearable
           placeholder={t('inputPlaceholder')}
           value={actionData.password}
+          maxLength={PasswordHelper.maximumPasswordLength}
           onChange={handlePasswordChange}
           type="password"
         />

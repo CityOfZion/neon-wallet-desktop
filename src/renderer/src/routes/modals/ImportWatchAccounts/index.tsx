@@ -144,6 +144,7 @@ const ImportWatchAccountsModal = () => {
         <Input
           aria-label={t('inputLabel')}
           value={address}
+          maxLength={200}
           onChange={handleChange}
           placeholder={t('inputPlaceholder')}
           errorMessage={error}

@@ -13,11 +13,19 @@ type TProps = {
   value: string
   disabled?: boolean
   readOnly?: boolean
+  maxLength?: number
   onChange?: (value: string) => void
   children: ReactNode
 }
 
-export const FieldActionsMenu = ({ value, disabled = false, readOnly = false, onChange, children }: TProps) => {
+export const FieldActionsMenu = ({
+  value,
+  disabled = false,
+  readOnly = false,
+  maxLength,
+  onChange,
+  children,
+}: TProps) => {
   const { t } = useTranslation('components', { keyPrefix: 'fieldActionsMenu' })
 
   const [isCutting, startCut] = usePressOnce(async () => {
@@ -32,8 +40,9 @@ export const FieldActionsMenu = ({ value, disabled = false, readOnly = false, on
 
   const [isPasting, startPaste] = usePressOnce(async () => {
     const text = await ClipboardHelper.read()
+    const newValue = `${value}${text.trim()}`
 
-    onChange?.(`${value}${text}`)
+    onChange?.(maxLength ? newValue.slice(0, maxLength) : newValue)
   })
 
   const hasValue = value.length > 0

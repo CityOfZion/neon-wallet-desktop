@@ -39,6 +39,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TProps>(
       multiline = true,
       label,
       disabled,
+      maxLength,
       ...props
     },
     ref
@@ -53,7 +54,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TProps>(
 
       const nativeSetter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!
 
-      nativeSetter.call(internalRef.current, value)
+      nativeSetter.call(internalRef.current, maxLength ? value.slice(0, maxLength) : value)
 
       const event = new Event('input', { bubbles: true })
 
@@ -117,6 +118,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TProps>(
             value={['string', 'number'].includes(typeof props.value) ? props.value!.toString() : ''}
             disabled={disabled}
             readOnly={props.readOnly}
+            maxLength={maxLength}
             onChange={setValue}
           >
             <textarea
@@ -134,6 +136,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TProps>(
               onKeyDown={handleKeyDown}
               spellCheck="false"
               disabled={disabled}
+              maxLength={maxLength}
               {...props}
             />
           </FieldActionsMenu>

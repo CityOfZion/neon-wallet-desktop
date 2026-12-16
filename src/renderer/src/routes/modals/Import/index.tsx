@@ -115,6 +115,7 @@ const ImportModal = () => {
             placeholder={t('inputPlaceholder')}
             error={!!actionState.errors.text}
             value={actionData.text}
+            maxLength={1000}
             onChange={handleChange}
             compacted
             clearable

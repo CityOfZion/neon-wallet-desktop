@@ -124,6 +124,7 @@ export const ContactList = ({
         <div className="mb-4 w-full">
           <SearchInput
             aria-label={t('searchLabel')}
+            maxLength={100}
             placeholder={t('searchLabel')}
             onChange={event => setSearch(event.target.value)}
             compacted
@@ -151,14 +152,14 @@ export const ContactList = ({
                     <button
                       onClick={handleContactSelected.bind(null, contact)}
                       className={StyleHelper.mergeStyles(
-                        'hover:border-neon flex h-10 w-full items-center justify-between border-l-4 border-transparent py-4 pl-2 hover:bg-gray-900',
+                        'hover:border-neon flex h-10 w-full items-center justify-between border-l-4 border-transparent px-2 py-4 hover:bg-gray-900',
                         {
                           'border-neon bg-gray-900': isContactSelected,
                         }
                       )}
                       {...TestHelper.buildTestObject('contact-list-item')}
                     >
-                      <div className="flex w-full items-center">
+                      <div className="flex w-full min-w-0 items-center">
                         <div
                           className={StyleHelper.mergeStyles(
                             'flex size-6 shrink-0 items-center justify-center rounded-full bg-gray-300/30 text-xs text-gray-100',
@@ -170,7 +171,7 @@ export const ContactList = ({
                           {getInitialsLetters(contact)}
                         </div>
 
-                        <span className="truncate pl-2" title={contact.name}>
+                        <span className="min-w-0 truncate pl-2" title={contact.name}>
                           {contact.name}
                         </span>
                       </div>

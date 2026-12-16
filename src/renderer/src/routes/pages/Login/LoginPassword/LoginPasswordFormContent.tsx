@@ -7,6 +7,7 @@ import { Button } from '@renderer/components/Button'
 import { Input } from '@renderer/components/Input'
 import { Link } from '@renderer/components/Link'
 
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
 import { TestHelper } from '@renderer/helpers/TestHelper'
 
 import { useActions } from '@renderer/hooks/useActions'
@@ -65,6 +66,7 @@ export const LoginPasswordFormContent = () => {
             testId="login-password-input"
             type="password"
             value={actionData.password}
+            maxLength={PasswordHelper.maximumPasswordLength}
             onChange={handleChangePassword}
             placeholder={t('passwordPlaceholder')}
             errorMessage={actionState.errors.password}

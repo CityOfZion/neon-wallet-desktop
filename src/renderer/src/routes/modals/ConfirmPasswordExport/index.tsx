@@ -4,6 +4,8 @@ import { AlertErrorBanner } from '@renderer/components/AlertErrorBanner'
 import { Button } from '@renderer/components/Button'
 import { Input } from '@renderer/components/Input'
 
+import { PasswordHelper } from '@renderer/helpers/PasswordHelper'
+
 import { useActions } from '@renderer/hooks/useActions'
 import { useLoginSessionSelector } from '@renderer/hooks/useAuthSelector'
 import { useModalState } from '@renderer/hooks/useModalRouter'
@@ -56,6 +58,7 @@ const ConfirmPasswordExportModal = () => {
             placeholder={t('inputPlaceholder')}
             error={!!actionState.errors.password}
             value={actionData.password}
+            maxLength={PasswordHelper.maximumPasswordLength}
             onChange={setDataFromEventWrapper('password')}
             compacted
             type="password"
