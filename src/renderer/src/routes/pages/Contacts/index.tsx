@@ -43,11 +43,11 @@ const ContactsPage = () => {
       rightComponent={
         <CommonScreenActions>
           <ActionPopover.Item
+            label={t('buttonAddContactLabel')}
+            colorSchema="white"
             actionPopoverItemType="button"
             leftIcon={<TbPlus aria-hidden className="text-neon" />}
-            label={t('buttonAddContactLabel')}
             onClick={modalNavigateWrapper('persist-contact')}
-            colorSchema="white"
             {...TestHelper.buildTestObject('add-contact-button')}
           />
 

@@ -1,8 +1,8 @@
 diff --git a/node_modules/dmg-builder/out/dmgUtil.js b/node_modules/dmg-builder/out/dmgUtil.js
-index f6f3e95..c70f2d6 100644
+index 490d088..56418d1 100644
 --- a/node_modules/dmg-builder/out/dmgUtil.js
 +++ b/node_modules/dmg-builder/out/dmgUtil.js
-@@ -162,8 +162,17 @@ async function customizeDmg({ appPath, artifactPath, volumeName, specification,
+@@ -173,8 +173,17 @@ async function customizeDmg({ appPath, artifactPath, volumeName, specification,
          settings.background = specification.background == null ? null : await transformBackgroundFileIfNeed(specification.background, packager.info.tempDirManager);
      }
      if (!(0, builder_util_1.isEmptyOrSpaces)(settings.background)) {
@@ -20,5 +20,5 @@ index f6f3e95..c70f2d6 100644
 +        };
 +        settings.window = { position, size, ...settings.window };
      }
-     const settingsFile = await packager.getTempFile(".json");
-     await (0, fs_extra_1.writeFile)(settingsFile, JSON.stringify(settings, null, 2));
+     const workspaceRoot = await packager.info.getWorkspaceRoot();
+     for (const item of (_f = settings.contents) !== null && _f !== void 0 ? _f : []) {

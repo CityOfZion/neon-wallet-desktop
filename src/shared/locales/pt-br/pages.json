@@ -575,7 +575,7 @@
       "total": "{{length}} itens"
     },
     "accountOverview": {
-      "title": "Visão Geral da Conta"
+      "title": "Visão geral da conta"
     },
     "accountTokensList": {
       "balance": "Saldo",
@@ -591,20 +591,20 @@
     },
     "accounts": "Contas",
     "actionsButtonLabel": "Ações",
-    "addAccountButtonLabel": "Adicionar Conta",
+    "addAccountButtonLabel": "Adicionar conta",
     "address": "Endereço",
     "copyAddressButtonLabel": "Copiar endereço",
     "editAccountButton": "Editar conta",
     "editWalletButtonLabel": "Editar",
     "exportButtonLabel": "Exportar",
     "exportKeyButtonLabel": "Exportar chave",
-    "exportKeyTitle": "Exportar Chave",
-    "exportWalletTitle": "Exportar Carteira",
+    "exportKeyTitle": "Exportar chave",
+    "exportWalletTitle": "Exportar carteira",
     "hardwareWalletConnectBadge": "Carteira de hardware conectada",
     "importButtonLabel": "Importar",
     "neo3NeoXBridgeButtonLabel": "Bridge",
     "neo3VoteButtonLabel": "Voto",
-    "newWalletButtonLabel": "Nova Carteira",
+    "newWalletButtonLabel": "Nova carteira",
     "stellarTrustlineBanner": {
       "addButtonLabel": "Adicionar {{symbol}}",
       "message_one": "Adicione uma trustline de {{symbols}} para receber e manter este token",

@@ -75,7 +75,7 @@ export const ContentLayout = ({
         className={StyleHelper.mergeStyles(
           'bg-asphalt flex h-full min-h-0 w-full min-w-0 flex-col px-14 pb-4 text-white',
           {
-            'pt-10': hasCustomProfile,
+            'pt-8': hasCustomProfile,
           }
         )}
       >

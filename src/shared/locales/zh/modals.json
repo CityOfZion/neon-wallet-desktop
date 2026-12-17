@@ -610,7 +610,7 @@
   "networkUrlSelection": {
     "antiMevLabel": "防MEV",
     "blockHeight": "区块高度：{{height}}",
-    "description": "如果您遇到性能问题，请尝试在下方选择自定义网络",
+    "description": "如果您遇到性能问题，请尝试在下方选择自定义网络。",
     "latency": "{{latency}}毫秒",
     "listLabel": "网络URL列表",
     "refreshButtonLabel": "刷新",

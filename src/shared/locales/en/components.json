@@ -67,7 +67,7 @@
     "helpButtonLabel": "Help",
     "importButtonLabel": "Import",
     "liveSupportButtonLabel": "Live support",
-    "newWalletButtonLabel": "New Wallet",
+    "newWalletButtonLabel": "New wallet",
     "notificationButtonLabel": "Alerts",
     "searchButtonLabel": "Search…",
     "toolsButtonLabel": "Tools",
@@ -178,8 +178,8 @@
     "limits": [
       "Backup and restore",
       "Wallet customizations",
-      "Import/Export features",
-      "Create New Wallet",
+      "Import/export features",
+      "Create new wallet",
       "Among other features…"
     ]
   },

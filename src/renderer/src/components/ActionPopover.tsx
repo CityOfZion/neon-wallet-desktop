@@ -76,12 +76,16 @@ type TItemProps =
   | ({ actionPopoverItemType?: 'button' } & ComponentProps<typeof Button>)
   | ({ actionPopoverItemType?: 'link' } & ComponentProps<typeof Link>)
 
-const Item = ({ actionPopoverItemType = 'button', clickableProps, ...props }: TItemProps) => {
+const Item = ({ actionPopoverItemType = 'button', className, textClassName, clickableProps, ...props }: TItemProps) => {
   const commonProps: any = {
     variant: 'text',
     flat: true,
-    className: 'w-full',
-    clickableProps: { className: 'rounded-none h-10 px-4 justify-start', ...clickableProps },
+    className: StyleHelper.mergeStyles('w-full', className),
+    textClassName: StyleHelper.mergeStyles('text-start', textClassName),
+    clickableProps: {
+      ...clickableProps,
+      className: StyleHelper.mergeStyles('rounded-none h-10 px-4 justify-start', clickableProps?.className),
+    },
   }
 
   if (actionPopoverItemType === 'button') {

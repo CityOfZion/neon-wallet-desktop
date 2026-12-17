@@ -610,7 +610,7 @@
   "networkUrlSelection": {
     "antiMevLabel": "Anti-MEV",
     "blockHeight": "Blockhöhe: {{height}}",
-    "description": "Wenn Sie Leistungsprobleme haben, versuchen Sie unten ein benutzerdefiniertes Netzwerk auszuwählen",
+    "description": "Wenn Sie Leistungsprobleme haben, versuchen Sie unten ein benutzerdefiniertes Netzwerk auszuwählen.",
     "latency": "{{latency}}ms",
     "listLabel": "Netzwerk-URLs-Liste",
     "refreshButtonLabel": "Aktualisieren",

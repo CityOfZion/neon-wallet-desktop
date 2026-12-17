@@ -154,7 +154,7 @@ const ExportFullTransactionsModal = () => {
     <CenterModalLayout
       heading={t('title')}
       headingIcon={<TbFileExport aria-hidden />}
-      contentClassName="px-4 pt-4 overflow-auto"
+      contentClassName="px-4 my-0 pt-4 overflow-auto"
     >
       {actionData.exported ? (
         <div className="flex flex-col items-center">
