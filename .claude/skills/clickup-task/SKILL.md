@@ -52,6 +52,23 @@ For bugs, the "How to test" section must include the steps to reproduce the orig
   - `Design` (`cd3a0657-7757-471f-940d-217e031ef31e`) — UI/UX design work
   - `Investigation` (`17cee8ea-a114-4937-96d1-aa5432ada276`) — research, spike, root-cause analysis
 
-## Status and assignees
+## Priority (required)
 
-If the prompt does not specify the **status** or the **assignees**, ask the user before creating the task. Do not assume defaults.
+Always set **priority**: `urgent`, `high`, `normal` or `low`.
+
+## Status
+
+If the prompt does not specify the **status**, create the task in `triage`. Statuses of the `Backlog` list:
+
+- `triage` (`sc240226234_7HbNdQWs`) — default
+- `ready for sprint` (`sc240226234_CjMmsvBq`)
+- `to do` (`sc240226234_jvVa5rmv`)
+- `in progress` (`sc240226234_c8NJYiwY`)
+- `in review` (`sc240226234_305RgdeE`)
+- `to test` (`sc240226234_Oo158flZ`)
+- `done` (`sc240226234_047ZThYh`)
+- `Closed` (`sc240226234_CRA4euPJ`)
+
+## Assignees and priority
+
+If the prompt does not specify the **assignees** or the **priority**, ask the user before creating the task. Do not assume defaults.
