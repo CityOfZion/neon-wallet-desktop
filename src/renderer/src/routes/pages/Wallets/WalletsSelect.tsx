@@ -20,14 +20,16 @@ export const WalletsSelect = ({ wallets, value, onSelect }: TProps) => {
 
   const handleValueChange = (value: string) => {
     const wallet = wallets.find(wallet => wallet.id === value)
+
     if (!wallet) return
+
     onSelect?.(wallet)
   }
 
   return (
     <Select.Root value={value?.id} onValueChange={handleValueChange}>
-      <Select.Trigger className="max-w-46.5 py-1.5">
-        <div className="flex min-w-0 flex-col [&>span]:w-full [&>span]:truncate">
+      <Select.Trigger className="max-w-48 py-1.5">
+        <div className="flex min-w-0 flex-col gap-y-0.5 [&>span]:w-full [&>span]:truncate">
           <span className="text-left text-xs text-gray-300">{t('title')}</span>
           <Select.Value aria-label={value?.name} placeholder={t('placeholder')}>
             {value?.name}

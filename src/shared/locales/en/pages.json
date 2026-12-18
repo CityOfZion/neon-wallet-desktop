@@ -31,7 +31,7 @@
   },
   "contacts": {
     "addresses": "Addresses",
-    "buttonAddContactLabel": "Add Contact",
+    "buttonAddContactLabel": "Add contact",
     "contactList": {
       "contacts": "Contacts",
       "myAccounts": "My accounts",
@@ -592,7 +592,7 @@
     "accounts": "Accounts",
     "actionsButtonLabel": "Actions",
     "addAccountButtonLabel": "Add account",
-    "address": "Address",
+    "address": "Address:",
     "copyAddressButtonLabel": "Copy address",
     "editAccountButton": "Edit account",
     "editWalletButtonLabel": "Edit",

@@ -80,6 +80,7 @@ const List = ({ className, children, ...props }: ComponentProps<'div'>) => {
       <ol role="list" className="flex w-full items-center gap-x-1">
         {validatedChildren.map((child, index) => {
           const fixedIndex = index + 1
+
           return cloneElement(child, {
             'data-index': fixedIndex,
             'data-status':

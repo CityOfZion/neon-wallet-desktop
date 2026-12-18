@@ -665,7 +665,7 @@
   },
   "persistContact": {
     "addAddress": "Adicionar endereço",
-    "addContact": "Adicionar Contato",
+    "addContact": "Adicionar contato",
     "addresses": "Endereços",
     "deleteAddress": {
       "buttonDeleteLabel": "Excluir este endereço",

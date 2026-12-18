@@ -592,7 +592,7 @@
     "accounts": "账户",
     "actionsButtonLabel": "操作",
     "addAccountButtonLabel": "添加账户",
-    "address": "地址",
+    "address": "地址：",
     "copyAddressButtonLabel": "复制地址",
     "editAccountButton": "编辑账户",
     "editWalletButtonLabel": "编辑",

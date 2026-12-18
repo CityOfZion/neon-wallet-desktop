@@ -43,7 +43,7 @@ export const MainLayout = ({
       >
         <header
           className={StyleHelper.mergeStyles(
-            'flex h-16.25 min-h-16.25 items-center justify-between border-b border-b-gray-300/30',
+            'flex h-16.25 min-h-16.25 items-center justify-between gap-x-4 border-b border-b-gray-300/30',
             headerClassName
           )}
         >

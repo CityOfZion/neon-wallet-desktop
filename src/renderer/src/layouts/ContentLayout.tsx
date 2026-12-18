@@ -80,7 +80,10 @@ export const ContentLayout = ({
         )}
       >
         <header
-          className={StyleHelper.mergeStyles('relative flex min-h-16 items-center justify-between', headerClassName)}
+          className={StyleHelper.mergeStyles(
+            'relative flex min-h-16 items-center justify-between gap-x-4',
+            headerClassName
+          )}
         >
           <Tooltip title={tCommonGeneral('back')}>
             <IconButton

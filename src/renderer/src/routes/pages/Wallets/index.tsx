@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { type Location, useLocation, useNavigate, useOutlet } from 'react-router'
 
 import { ActionPopover } from '@renderer/components/ActionPopover'
+import { BlockchainIcon } from '@renderer/components/BlockchainIcon'
 import { Button } from '@renderer/components/Button'
 import { CommonScreenActions } from '@renderer/components/CommonScreenActions'
 import { IconButton } from '@renderer/components/IconButton'
@@ -17,6 +18,7 @@ import { Tooltip } from '@renderer/components/Tooltip'
 
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
 import { ClipboardHelper } from '@renderer/helpers/ClipboardHelper'
+import { SkinHelper } from '@renderer/helpers/SkinHelper'
 import { StringHelper } from '@renderer/helpers/StringHelper'
 import { TestHelper } from '@renderer/helpers/TestHelper'
 
@@ -56,6 +58,7 @@ type TLocationState = {
 
 const WalletsPage = () => {
   const { t } = useTranslation('pages', { keyPrefix: 'wallets' })
+  const { t: tCommonBlockchain } = useTranslation('common', { keyPrefix: 'blockchain' })
   const { wallets } = useWalletsSelector()
   const { hasHardwareAccount } = useHasHardwareAccountSelector()
   const { modalNavigate, modalNavigateWrapper } = useModalNavigate()
@@ -77,7 +80,8 @@ const WalletsPage = () => {
 
   const isKeyLoginSession = loginSession?.type === 'key'
   const menuLayoutId = `wallets-menu-link-${selectedAccount?.id}`
-  const hasNftMenuItem = service && hasNft(service)
+  const hasNftMenuItem = !!service && hasNft(service)
+  const accountSkinColor = selectedAccount ? SkinHelper.getAccountSkinColor(selectedAccount) : undefined
 
   const handleSelectAccount = (selected: TAccount) => {
     navigate(location.pathname, { state: { account: selected } })
@@ -232,12 +236,12 @@ const WalletsPage = () => {
               key={selectedWallet.id}
               className="flex w-full max-w-46.5 min-w-46.5 flex-col rounded-sm border border-gray-300/10 bg-gray-800 drop-shadow-lg"
             >
-              <header className="flex h-fit items-center justify-between gap-x-1 px-4 py-3">
+              <header className="flex h-12 shrink-0 items-center justify-between gap-x-1 px-4">
                 <h2 className="truncate text-sm">{t('accounts')}</h2>
               </header>
 
               <main className="flex min-h-0 w-full grow flex-col items-center">
-                <Separator containerClassName="px-4" />
+                <Separator />
 
                 <AccountList
                   selectedWallet={selectedWallet}
@@ -247,17 +251,20 @@ const WalletsPage = () => {
               </main>
 
               {(selectedWallet.encryptedMnemonic || (selectedWallet.type === 'hardware' && hasHardwareAccount)) && (
-                <footer className="flex flex-col gap-3 px-4 pb-6">
+                <footer className="flex flex-col gap-4 pb-5">
                   <Separator />
 
-                  <Button
-                    label={t('addAccountButtonLabel')}
-                    variant="outlined"
-                    className="w-full"
-                    flat
-                    leftIcon={<MdAdd aria-hidden />}
-                    onClick={modalNavigateWrapper('persist-account', { state: { wallet: selectedWallet } })}
-                  />
+                  <div className="px-4">
+                    <Button
+                      label={t('addAccountButtonLabel')}
+                      variant="outlined"
+                      className="w-full"
+                      flat
+                      iconsOnEdge={false}
+                      leftIcon={<MdAdd aria-hidden />}
+                      onClick={modalNavigateWrapper('persist-account', { state: { wallet: selectedWallet } })}
+                    />
+                  </div>
                 </footer>
               )}
             </section>
@@ -268,23 +275,34 @@ const WalletsPage = () => {
                   key={selectedAccount.id}
                   className="flex flex-col rounded-sm border border-gray-300/10 bg-gray-800"
                 >
-                  <header className="flex h-12 w-full items-center justify-between px-5">
-                    <div className="flex items-center gap-2 text-sm">
-                      <h1 className="pr-3 text-white">{selectedAccount.name}</h1>
-                      <p className="text-gray-300">{t('address')}</p>
-                      <p className="text-gray-100">{StringHelper.truncateMiddle(selectedAccount.address, 8)}</p>
-                      <Tooltip title={t('copyAddressButtonLabel')}>
-                        <IconButton
-                          aria-label={t('copyAddressButtonLabel')}
-                          icon={<MdOutlineContentCopy aria-hidden />}
-                          colorSchema="neon"
-                          compacted
-                          onClick={ClipboardHelper.write.bind(null, selectedAccount.address)}
+                  <header className="flex h-12 w-full shrink-0 items-center justify-between gap-x-8 px-5">
+                    <div className="flex min-w-0 items-center gap-x-4 text-sm">
+                      <h1 className="min-w-0 truncate text-white">{selectedAccount.name}</h1>
+                      <p className="flex shrink-0 items-center gap-x-1 text-gray-100">
+                        <BlockchainIcon
+                          blockchain={selectedAccount.blockchain}
+                          className="min-size-3.5 max-size-3.5 size-3.5 text-current"
                         />
-                      </Tooltip>
+                        {tCommonBlockchain(selectedAccount.blockchain)}
+                      </p>
+                      <div className="flex shrink-0 items-center gap-x-1">
+                        <p className="text-gray-300">{t('address')}</p>
+                        <Tooltip title={selectedAccount.address}>
+                          <p className="text-gray-100">{StringHelper.truncateMiddle(selectedAccount.address, 8)}</p>
+                        </Tooltip>
+                        <Tooltip title={t('copyAddressButtonLabel')}>
+                          <IconButton
+                            aria-label={t('copyAddressButtonLabel')}
+                            colorSchema="neon"
+                            compacted
+                            icon={<MdOutlineContentCopy aria-hidden />}
+                            onClick={ClipboardHelper.write.bind(null, selectedAccount.address)}
+                          />
+                        </Tooltip>
+                      </div>
                     </div>
 
-                    <div className="flex gap-2">
+                    <div className="flex shrink-0 gap-2">
                       <RefreshAction />
 
                       <ActionPopover.Root>
@@ -357,7 +375,12 @@ const WalletsPage = () => {
                   <div className="flex h-full min-h-0 bg-gray-900/30">
                     <ul className="w-full max-w-46.5 min-w-46.5 border-r border-gray-300/30">
                       <li>
-                        <MenuLink layoutId={menuLayoutId} to="/wallets/overview" state={{ account: selectedAccount }}>
+                        <MenuLink
+                          layoutId={menuLayoutId}
+                          indicatorClassName={accountSkinColor}
+                          to="/wallets/overview"
+                          state={{ account: selectedAccount }}
+                        >
                           {t('accountOverview.title')}
                         </MenuLink>
                       </li>
@@ -365,7 +388,12 @@ const WalletsPage = () => {
                       <li>
                         <Separator containerClassName="px-3" />
 
-                        <MenuLink layoutId={menuLayoutId} to="/wallets/tokens" state={{ account: selectedAccount }}>
+                        <MenuLink
+                          layoutId={menuLayoutId}
+                          indicatorClassName={accountSkinColor}
+                          to="/wallets/tokens"
+                          state={{ account: selectedAccount }}
+                        >
                           {t('accountTokensList.title')}
                         </MenuLink>
                       </li>
@@ -374,7 +402,12 @@ const WalletsPage = () => {
                         <li>
                           <Separator containerClassName="px-3" />
 
-                          <MenuLink layoutId={menuLayoutId} to="/wallets/nfts" state={{ account: selectedAccount }}>
+                          <MenuLink
+                            layoutId={menuLayoutId}
+                            indicatorClassName={accountSkinColor}
+                            to="/wallets/nfts"
+                            state={{ account: selectedAccount }}
+                          >
                             {t('accountNftList.title')}
                           </MenuLink>
                         </li>
@@ -385,6 +418,7 @@ const WalletsPage = () => {
 
                         <MenuLink
                           layoutId={menuLayoutId}
+                          indicatorClassName={accountSkinColor}
                           to="/wallets/transactions"
                           state={{ account: selectedAccount }}
                         >
@@ -398,6 +432,7 @@ const WalletsPage = () => {
 
                           <MenuLink
                             layoutId={menuLayoutId}
+                            indicatorClassName={accountSkinColor}
                             to="/wallets/connections"
                             state={{ account: selectedAccount }}
                           >
@@ -414,7 +449,7 @@ const WalletsPage = () => {
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: 5 }}
                         transition={{ duration: 0.1 }}
-                        className="flex h-full w-full min-w-0 flex-col"
+                        className="flex size-full min-w-0 flex-col"
                       >
                         {outlet && cloneElement(outlet)}
                       </motion.div>

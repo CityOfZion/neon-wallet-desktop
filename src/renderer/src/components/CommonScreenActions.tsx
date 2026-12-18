@@ -41,8 +41,9 @@ export const CommonScreenActions = ({ children, className, ...props }: TProps) =
         variant="card"
         leftIcon={<TbSearch aria-hidden />}
         label={t('searchButtonLabel')}
-        className="my-auto h-fit"
+        className="my-auto h-fit min-w-36"
         colorSchema="neon"
+        iconsOnEdge={false}
         onClick={modalNavigateWrapper('search')}
         {...TestHelper.buildTestObject('search-button')}
       />
