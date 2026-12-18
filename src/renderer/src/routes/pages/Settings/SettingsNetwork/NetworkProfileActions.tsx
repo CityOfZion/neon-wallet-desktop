@@ -35,20 +35,20 @@ export const NetworkProfileActions = () => {
         </ActionPopover.Trigger>
       </Tooltip>
 
-      <ActionPopover.Content>
+      <ActionPopover.Content className="w-38 max-w-38 min-w-38">
         <ActionPopover.Item
+          label={t('createProfileButtonLabel')}
           leftIcon={<MdAdd aria-hidden />}
           onClick={modalNavigateWrapper('add-network-profile')}
-          label={t('createProfileButtonLabel')}
           {...TestHelper.buildTestObject('network-profile-actions-create')}
         />
 
         {!isDefaultSelected && (
           <ActionPopover.Item
-            leftIcon={<TbPencil aria-hidden />}
-            iconsOnEdge={false}
-            onClick={modalNavigateWrapper('add-network-profile', { state: { profile: selectedNetworkProfile } })}
             label={t('editProfileButtonLabel')}
+            iconsOnEdge={false}
+            leftIcon={<TbPencil aria-hidden />}
+            onClick={modalNavigateWrapper('add-network-profile', { state: { profile: selectedNetworkProfile } })}
             {...TestHelper.buildTestObject('network-profile-actions-edit')}
           />
         )}

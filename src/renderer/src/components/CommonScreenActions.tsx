@@ -85,26 +85,27 @@ export const CommonScreenActions = ({ children, className, ...props }: TProps) =
             side="bottom"
             color="yellow"
             sideOffset={-10}
+            className="w-40 max-w-40 min-w-40"
             contentClassName="bg-gray-900/50 backdrop-blur-md"
             {...TestHelper.buildTestObject('help-content')}
           >
             <ActionPopover.Item
-              actionPopoverItemType="button"
               label={t('liveSupportButtonLabel')}
               colorSchema="white"
               iconsOnEdge={false}
+              actionPopoverItemType="button"
               leftIcon={<TbMessage aria-hidden="true" className="text-yellow" />}
               onClick={CrispHelper.open}
               {...TestHelper.buildTestObject('help-live-support')}
             />
 
             <ActionPopover.Item
-              actionPopoverItemType="link"
               label={t('discordLinkLabel')}
               to={ConstantsHelper.cozDiscordUrl}
               target="_blank"
               colorSchema="white"
               iconsOnEdge={false}
+              actionPopoverItemType="link"
               leftIcon={<TbBrandDiscord aria-hidden="true" className="text-yellow" />}
               {...TestHelper.buildTestObject('help-discord')}
             />
@@ -125,37 +126,37 @@ export const CommonScreenActions = ({ children, className, ...props }: TProps) =
             />
           </ActionPopover.Trigger>
 
-          <ActionPopover.Content side="bottom" sideOffset={-10} align="end">
+          <ActionPopover.Content className="w-32 max-w-32 min-w-32" side="bottom" sideOffset={-10} align="end">
             {children}
 
             <ActionPopover.Item
+              label={t('newWalletButtonLabel')}
+              colorSchema="white"
+              disabled={!isPasswordLogin}
               actionPopoverItemType="button"
               leftIcon={<TbPlus aria-hidden className="text-neon" />}
-              label={t('newWalletButtonLabel')}
               onClick={modalNavigateWrapper('create-wallet-step-1')}
-              disabled={!isPasswordLogin}
-              colorSchema="white"
               {...TestHelper.buildTestObject('new-wallet-button')}
             />
 
             <ActionPopover.Separator />
 
             <ActionPopover.Item
-              actionPopoverItemType="button"
-              leftIcon={<TbFileImport aria-hidden className="text-neon" />}
               label={t('importButtonLabel')}
               colorSchema="white"
-              onClick={modalNavigateWrapper('import')}
               disabled={!isPasswordLogin}
+              actionPopoverItemType="button"
+              leftIcon={<TbFileImport aria-hidden className="text-neon" />}
+              onClick={modalNavigateWrapper('import')}
             />
 
             <ActionPopover.Separator />
 
             <ActionPopover.Item
-              actionPopoverItemType="button"
-              leftIcon={<TbDeviceUsb aria-hidden className="text-neon rotate-45" />}
               label={t('connectButtonLabel')}
               colorSchema="white"
+              actionPopoverItemType="button"
+              leftIcon={<TbDeviceUsb aria-hidden className="text-neon rotate-45" />}
               onClick={modalNavigateWrapper('connect-hardware-wallet')}
               {...TestHelper.buildTestObject('connect-hardware-wallet-button')}
             />

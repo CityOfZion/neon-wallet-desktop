@@ -142,6 +142,10 @@ All others are optional and validated in `src/shared/helpers/SharedEnvHelper.ts`
 
 Node 26.14 / npm 11, enforced by `engines` in `package.json` + `engine-strict` in `.npmrc`: run `nvm use` (`.nvmrc`) before `npm install`. CircleCI uses the same versions. A lockfile written by a different npm major can make `npm ci` fail in CI (npm 10 and 11 resolve optional peer dependencies differently).
 
+## Dependency Patches
+
+`postinstall` applies `patch-package` patches from `patches/` (e.g. `dmg-builder+<version>.patch`). The file name pins the patched package version, so when bumping that package (or `electron-builder`, which ships `dmg-builder`), rename the patch to the new version and check it still applies.
+
 ## ClickUp Tasks
 
 Follow the `clickup-task` skill (`.claude/skills/clickup-task/SKILL.md`) when creating or editing ClickUp tasks.

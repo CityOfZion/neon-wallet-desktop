@@ -38,7 +38,7 @@ const iconsByPriority: Record<TNotificationPriority, JSX.Element> = {
   medium: <TbAlertSquare className="text-blue" />,
   low: (
     <div className="text-neon flex items-center justify-center">
-      <div className="size-1.5 rounded-full bg-current" />
+      <div className="min-size-1.5 max-size-1.5 size-1.5 rounded-full bg-current" />
     </div>
   ),
 }
@@ -106,12 +106,12 @@ export const Notification = ({ notification }: TProps) => {
 
   return (
     <div
+      role="button"
+      aria-disabled={notification.read}
       className={StyleHelper.mergeStyles('flex w-full cursor-auto gap-2.5 px-4 py-2.5', {
         'cursor-pointer hover:bg-gray-700/60': notification.action && !notification.read,
       })}
-      aria-disabled={notification.read}
       onClick={handleClick}
-      role="button"
     >
       {cloneElement(icon, {
         'aria-hidden': true,
@@ -186,9 +186,9 @@ export const Notification = ({ notification }: TProps) => {
 
           <ActionPopover.Content side="bottom" align="end" onClick={handleStopPropagation}>
             <ActionPopover.Item
-              actionPopoverItemType="button"
               label={notification.read ? t('markAsUnreadButtonLabel') : t('markAsReadButtonLabel')}
               colorSchema="white"
+              actionPopoverItemType="button"
               iconsOnEdge={false}
               onClick={handleToggleRead}
             />

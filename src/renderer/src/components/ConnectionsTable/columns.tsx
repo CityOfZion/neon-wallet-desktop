@@ -38,8 +38,8 @@ export const useColumns = (withAddress: boolean) => {
                 src={value.icons[0]}
                 alt={value.name}
                 fallbackSrc={`${ConstantsHelper.neonIconsUrl}/dapps/default-dapp.png`}
-                imgClassName="size-5.5 rounded-full"
-                className="size-7 overflow-hidden rounded-full bg-gray-600/50"
+                imgClassName="size-5.5 min-size-5.5 max-size-5.5 rounded-full"
+                className="min-size-7 max-size-7 size-7 overflow-hidden rounded-full bg-gray-600/50"
               />
               <span className="truncate">{value.name}</span>
             </div>

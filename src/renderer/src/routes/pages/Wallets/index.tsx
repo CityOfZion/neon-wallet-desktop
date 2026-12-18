@@ -194,21 +194,21 @@ const WalletsPage = () => {
       rightComponent={
         <CommonScreenActions>
           <ActionPopover.Item
+            label={t('editWalletButtonLabel')}
+            colorSchema="white"
             actionPopoverItemType="button"
             leftIcon={<TbPencil aria-hidden className="text-neon" />}
-            label={t('editWalletButtonLabel')}
             onClick={modalNavigateWrapper('edit-wallet', { state: { wallet: selectedWallet! } })}
-            colorSchema="white"
           />
 
           <ActionPopover.Separator />
 
           {selectedWallet?.type === 'standard' && selectedWallet?.encryptedMnemonic && !isKeyLoginSession && (
             <ActionPopover.Item
-              actionPopoverItemType="button"
-              leftIcon={<TbFileExport aria-hidden className="text-neon" />}
               label={t('exportButtonLabel')}
               colorSchema="white"
+              actionPopoverItemType="button"
+              leftIcon={<TbFileExport aria-hidden className="text-neon" />}
               onClick={handleExportMnemonic}
             />
           )}
@@ -299,30 +299,35 @@ const WalletsPage = () => {
                           </ActionPopover.Trigger>
                         </Tooltip>
 
-                        <ActionPopover.Content side="bottom" sideOffset={-8} align="end">
+                        <ActionPopover.Content
+                          className="w-36 max-w-36 min-w-36"
+                          side="bottom"
+                          sideOffset={-8}
+                          align="end"
+                        >
                           <ActionPopover.Item
-                            leftIcon={<TbPencil aria-hidden />}
-                            onClick={modalNavigateWrapper('persist-account', { state: { account: selectedAccount } })}
                             label={t('editAccountButton')}
-                            textClassName="text-start text-white"
+                            colorSchema="white"
+                            leftIcon={<TbPencil aria-hidden className="text-neon" />}
+                            onClick={modalNavigateWrapper('persist-account', { state: { account: selectedAccount } })}
                           />
 
                           {selectedAccount.type !== 'watch' &&
                             selectedAccount.type !== 'hardware' &&
                             !isKeyLoginSession && (
                               <ActionPopover.Item
-                                leftIcon={<TbUpload aria-hidden />}
-                                onClick={handleExportKey}
                                 label={t('exportKeyButtonLabel')}
-                                textClassName="text-start text-white"
+                                colorSchema="white"
+                                leftIcon={<TbUpload aria-hidden className="text-neon" />}
+                                onClick={handleExportKey}
                               />
                             )}
 
                           {canAccountBridge && (
                             <ActionPopover.Item
                               label={t('neo3NeoXBridgeButtonLabel')}
-                              textClassName="text-start text-white"
-                              leftIcon={<TbReplace2 aria-hidden />}
+                              colorSchema="white"
+                              leftIcon={<TbReplace2 aria-hidden className="text-neon" />}
                               onClick={handleNeo3NeoXBridge}
                             />
                           )}
@@ -330,8 +335,8 @@ const WalletsPage = () => {
                           {selectedAccount.blockchain === 'neo3' && (
                             <ActionPopover.Item
                               label={t('neo3VoteButtonLabel')}
-                              textClassName="text-start text-white"
-                              leftIcon={<TbChartBarPopular aria-hidden />}
+                              colorSchema="white"
+                              leftIcon={<TbChartBarPopular aria-hidden className="text-neon" />}
                               onClick={handleGoToNeo3Vote}
                             />
                           )}
@@ -339,8 +344,8 @@ const WalletsPage = () => {
                           {selectedAccount.blockchain === 'stellar' && (
                             <ActionPopover.Item
                               label={t('stellarTrustlineButtonLabel')}
-                              textClassName="text-start text-white"
-                              leftIcon={<TbShieldCheck aria-hidden />}
+                              colorSchema="white"
+                              leftIcon={<TbShieldCheck aria-hidden className="text-neon" />}
                               onClick={handleGoToManageTrustlines}
                             />
                           )}

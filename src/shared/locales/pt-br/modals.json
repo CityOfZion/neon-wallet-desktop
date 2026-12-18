@@ -610,7 +610,7 @@
   "networkUrlSelection": {
     "antiMevLabel": "Anti-MEV",
     "blockHeight": "Altura do bloco: {{height}}",
-    "description": "Se você estiver tendo problemas de desempenho, tente selecionar uma rede personalizada abaixo",
+    "description": "Se você estiver tendo problemas de desempenho, tente selecionar uma rede personalizada abaixo.",
     "latency": "{{latency}}ms",
     "listLabel": "Lista de URLs de rede",
     "refreshButtonLabel": "Atualizar",
