@@ -75,3 +75,18 @@ The skill detects changed keys via `git diff`, then translates additions, update
 **Important**
 - Only modify files in the `en/` locale directory — other language files are managed automatically
 - Commit your English changes before running the script (it will refuse to run if non-English locales have uncommitted changes)
+
+## Code review
+
+Every push to a non-draft pull request runs the `Code review` GitHub Actions workflow, which uses a [Claude Code](https://claude.ai/code) skill (`.claude/skills/code-review/SKILL.md`) to review the changes following the team review patterns.
+
+The review is a single PR comment by `github-actions[bot]` with a checklist of findings grouped by severity (🔴 blocking, 🟠 important, 🟡 nit, 💡 suggestion), each with the problem and the proposed solution. On every new push the same comment is updated:
+- New findings are added to the list
+- Fixed findings are checked and crossed off
+- Findings you check by hand (dismissed after discussing them) are kept and not raised again
+
+**Setup**
+- Run `claude setup-token` locally, logged in with a Claude subscription account (Pro, Max, Team or Enterprise), to generate an OAuth token valid for one year
+- Add it as the `CLAUDE_CODE_OAUTH_TOKEN` secret to the repository (Settings → Secrets and variables → Actions)
+- The reviews use the subscription's usage limits, so there are no API costs; generate a new token when it expires
+- Pull requests from forks are not reviewed, because they cannot access the secret
