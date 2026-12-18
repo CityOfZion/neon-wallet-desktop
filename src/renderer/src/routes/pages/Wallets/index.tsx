@@ -56,6 +56,7 @@ type TLocationState = {
 
 const WalletsPage = () => {
   const { t } = useTranslation('pages', { keyPrefix: 'wallets' })
+  const { t: tCommonBlockchain } = useTranslation('common', { keyPrefix: 'blockchain' })
   const { wallets } = useWalletsSelector()
   const { hasHardwareAccount } = useHasHardwareAccountSelector()
   const { modalNavigate, modalNavigateWrapper } = useModalNavigate()
@@ -270,7 +271,8 @@ const WalletsPage = () => {
                 >
                   <header className="flex h-12 w-full items-center justify-between px-5">
                     <div className="flex items-center gap-2 text-sm">
-                      <h1 className="pr-3 text-white">{selectedAccount.name}</h1>
+                      <h1 className="text-white">{selectedAccount.name}</h1>
+                      <p className="pr-3 text-gray-300">{tCommonBlockchain(selectedAccount.blockchain)}</p>
                       <p className="text-gray-300">{t('address')}</p>
                       <p className="text-gray-100">{StringHelper.truncateMiddle(selectedAccount.address, 8)}</p>
                       <Tooltip title={t('copyAddressButtonLabel')}>

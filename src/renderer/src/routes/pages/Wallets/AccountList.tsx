@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
 
 import { motion } from 'motion/react'
+import { useTranslation } from 'react-i18next'
 
-import { AccountIcon } from '@renderer/components/AccountIcon'
 import { Separator } from '@renderer/components/Separator'
 import { Tooltip } from '@renderer/components/Tooltip'
 
 import { CurrencyHelper } from '@renderer/helpers/CurrencyHelper'
+import { SkinHelper } from '@renderer/helpers/SkinHelper'
+import { StyleHelper } from '@renderer/helpers/StyleHelper'
 import { TestHelper } from '@renderer/helpers/TestHelper'
 
 import { useAccountsByWalletIdSelector } from '@renderer/hooks/useAccountSelector'
@@ -28,11 +30,14 @@ type TAccountItemProps = {
 }
 
 const AccountItem = ({ account, onClick, active }: TAccountItemProps) => {
+  const { t: tCommonBlockchain } = useTranslation('common', { keyPrefix: 'blockchain' })
   const ref = useRef<HTMLDivElement>(null)
   const balance = useBalances([account])
   const { currency } = useCurrencySelector()
 
   const totalExchangeFormatted = CurrencyHelper.format(balance.exchangeTotal, { currency })
+  const accountColor =
+    account.skin.type === 'color' ? SkinHelper.accountColorSkins.get(account.skin.id)?.color : undefined
 
   useEffect(() => {
     if (active) {
@@ -45,7 +50,7 @@ const AccountItem = ({ account, onClick, active }: TAccountItemProps) => {
       {active && (
         <motion.div
           layoutId="accountActiveIndicator"
-          className="bg-neon absolute top-0 left-0 z-11 h-full w-0.75"
+          className={StyleHelper.mergeStyles('absolute top-0 left-0 z-11 h-full w-0.75', accountColor ?? 'bg-neon')}
           transition={{ duration: 0.15, ease: [0.4, 0, 0.2, 1] }}
         />
       )}
@@ -55,16 +60,21 @@ const AccountItem = ({ account, onClick, active }: TAccountItemProps) => {
         aria-selected={active}
         className="relative flex w-full min-w-0 cursor-pointer items-center gap-x-2.5 px-3 py-2.5 transition-colors hover:bg-gray-900/50 aria-selected:bg-gray-900/50"
       >
-        <AccountIcon account={account} />
-
         <div className="flex min-w-0 grow flex-col gap-x-2">
           <p className="truncate text-left text-xs text-white">{account.name}</p>
 
-          <Tooltip title={totalExchangeFormatted}>
-            <span className="inline-block w-fit max-w-24 truncate text-left text-xs text-gray-100">
-              {totalExchangeFormatted}
+          <div className="flex min-w-0 items-center gap-1 text-xs">
+            <span className="shrink-0 text-gray-300">{tCommonBlockchain(account.blockchain)}</span>
+            <span aria-hidden className="text-gray-300">
+              ·
             </span>
-          </Tooltip>
+
+            <Tooltip title={totalExchangeFormatted}>
+              <span className="inline-block w-fit max-w-24 truncate text-left text-gray-100">
+                {totalExchangeFormatted}
+              </span>
+            </Tooltip>
+          </div>
         </div>
       </button>
     </div>
