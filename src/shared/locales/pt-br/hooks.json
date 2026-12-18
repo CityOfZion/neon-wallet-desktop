@@ -2,6 +2,31 @@
   "useConfirmAction": {
     "unauthorizedAction": "Não autorizado. Tente novamente ou entre em contato com o suporte."
   },
+  "useEthereumSafeSetupMutation": {
+    "errorMessage": "Não foi possível habilitar os pagamentos automáticos. Tente novamente.",
+    "successMessage": "Pagamentos automáticos habilitados"
+  },
+  "useEthereumSafeTransferMutation": {
+    "errorMessage": "Não foi possível mover os fundos. Tente novamente.",
+    "successMessages": {
+      "deposit": "Fundos depositados na Safe",
+      "topUp": "{{symbol}} para as taxas de rede adicionado",
+      "withdraw": "Fundos sacados da Safe"
+    }
+  },
+  "useEthereumScheduledPaymentsMutation": {
+    "errorMessage": "A transação falhou. Tente novamente.",
+    "safeNotEnabledMessage": "Habilite os pagamentos automáticos no card da Safe antes de criar um agendamento.",
+    "successMessages": {
+      "create": "Pagamento agendado",
+      "end": "Pagamento agendado encerrado",
+      "pause": "Pagamento agendado pausado",
+      "resume": "Pagamento agendado retomado"
+    }
+  },
+  "useEthereumTransactionSender": {
+    "hardwareAntiMevMessage": "Contas Ledger ainda não podem usar pagamentos automáticos no {{blockchain}} com uma RPC anti-MEV. Selecione outra RPC para a rede {{blockchain}} nas Configurações."
+  },
   "useExportMnemonic": {
     "fileTemplate": "Importante: Mantenha este arquivo seguro e nunca o compartilhe com ninguém! Qualquer pessoa com este mnemônico poderá acessar seus ativos.\n\n--- FRASE MNEMÔNICA ---\n\n{{mnemonic}}\n\n-----------------------\n\n{{generatedAt}}"
   },
@@ -59,6 +84,42 @@
       "title": "Alterar Trustline concluído"
     },
     "successToastMessage": "Trustline adicionado com sucesso"
+  },
+  "useStellarScheduledPaymentsMutation": {
+    "contractErrors": {
+      "afterEnd": "Todos os pagamentos deste agendamento já foram realizados.",
+      "agreementNotFound": "Este pagamento agendado não existe mais.",
+      "insufficientBalance": "Seu saldo não é suficiente para realizar este pagamento.",
+      "invalidAmount": "O valor deve ser maior que zero.",
+      "invalidBps": "O percentual de royalties é inválido.",
+      "invalidWindow": "As datas de pagamento são inválidas. O último pagamento deve ser no futuro.",
+      "paymentNotDue": "Este pagamento ainda não está vencido.",
+      "wrongStatus": "Esta ação não está disponível para o status atual do agendamento."
+    },
+    "errorMessage": "A transação falhou. Por favor, tente novamente.",
+    "successMessages": {
+      "create": "Pagamento agendado",
+      "end": "Pagamento agendado encerrado",
+      "execute": "Pagamento enviado",
+      "pause": "Pagamento agendado pausado",
+      "resume": "Pagamento agendado retomado"
+    }
+  },
+  "useStellarSmartWalletSetupMutation": {
+    "accountNotFoundMessage": "Esta conta ainda não existe na rede. Deposite XLM nela e tente novamente.",
+    "errorMessage": "Não foi possível habilitar pagamentos automáticos. Por favor, tente novamente.",
+    "successMessage": "Pagamentos automáticos habilitados"
+  },
+  "useStellarSmartWalletTopUpMutation": {
+    "errorMessage": "Não foi possível adicionar XLM para as taxas de rede. Tente novamente.",
+    "successMessage": "XLM para as taxas de rede adicionado"
+  },
+  "useStellarSmartWalletTransferMutation": {
+    "errorMessage": "Não foi possível mover os fundos. Por favor, tente novamente.",
+    "successMessages": {
+      "deposit": "Fundos depositados na Smart Wallet",
+      "withdraw": "Fundos retirados da Smart Wallet"
+    }
   },
   "useUnclaimedMutation": {
     "errors": {

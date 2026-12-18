@@ -505,6 +505,173 @@
     },
     "title": "設定"
   },
+  "stellarScheduledPayments": {
+    "agreements": {
+      "emptyMessage": "您還沒有任何排程付款。",
+      "endButtonLabel": "結束",
+      "errorMessage": "無法載入您的排程付款。",
+      "pauseButtonLabel": "暫停",
+      "payButtonLabel": "立即付款",
+      "progressValue": "{{paid}} / {{total}}",
+      "resumeButtonLabel": "恢復",
+      "statusColumn": "狀態",
+      "statuses": {
+        "active": "活躍",
+        "completed": "已完成",
+        "due": "到期",
+        "ended": "已結束",
+        "paused": "已暫停",
+        "processing": "自動付款中"
+      },
+      "title": "排程",
+      "unsupportedTypeTooltip": "基於版稅的付款目前無法從 Neon 支付。"
+    },
+    "automaticExecution": {
+      "contractErrorMessage": "向 {{receiver}} 自動付款 {{amount}} 失敗：{{reason}}",
+      "errorMessage": "向 {{receiver}} 自動付款 {{amount}} 失敗。將在幾分鐘後重試。",
+      "executorBalanceErrorMessage": "向 {{receiver}} 自動付款 {{amount}} 失敗：智能錢包沒有足夠的 XLM 支付網路手續費。請在智能錢包卡片中新增 XLM。",
+      "successMessage": "已向 {{receiver}} 自動付款 {{amount}}"
+    },
+    "automaticExecutionMessage": "智能錢包的付款在 Neon 開啟時自動執行。Neon 關閉期間到期的付款將在下次開啟時執行。",
+    "duePaymentsMessage_one": "{{count}} 筆付款已到期，等待您的批准。",
+    "duePaymentsMessage_other": "{{count}} 筆付款已到期，等待您的批准。",
+    "ethereum": {
+      "automaticExecution": {
+        "errorMessages": {
+          "executorBalance": "向 {{receiver}} 自動付款 {{amount}} 失敗：Safe 沒有足夠的 {{symbol}} 支付網路手續費。請在 Safe 卡片中新增 {{symbol}}。",
+          "generic": "向 {{receiver}} 自動付款 {{amount}} 失敗。將在幾分鐘後重試。",
+          "periodLimit": "向 {{receiver}} 自動付款 {{amount}} 失敗：此排程在目前週期內已付款一次。將在下一個週期付款。",
+          "safeBalance": "向 {{receiver}} 自動付款 {{amount}} 失敗：Safe 餘額不足。請向 Safe 存入資金。"
+        },
+        "successMessage": "已向 {{receiver}} 自動付款 {{amount}}"
+      },
+      "automaticExecutionMessage": "Neon 開啟時，Safe 的付款會自動執行。Neon 關閉期間到期的付款將在下次開啟時執行，每個週期一筆。",
+      "form": {
+        "addressPlaceholder": "輸入收款方的 {{blockchain}} 地址…",
+        "automaticExecutionMessage": "到期時，只要 Neon 處於開啟狀態，付款將自動從 Safe 執行。收款人和日期保存在此 Neon 安裝中：在鏈上，Safe 每個週期只允許一筆此金額的付款。",
+        "insufficientSafeFundsMessage": "Safe 餘額不足以支付此款項。請先向 Safe 存入資金。"
+      },
+      "safe": {
+        "addressLabel": "地址",
+        "amountLabel": "金額",
+        "balanceLabel": "{{symbol}} 餘額",
+        "depositButtonLabel": "存款",
+        "enableButtonLabel": "啟用自動付款",
+        "executorBalanceLabel": "用於網路手續費的 {{symbol}}",
+        "executorBalanceLowMessage": "用於自動付款網路手續費的 {{symbol}} 即將不足。請新增 {{amount}} {{symbol}}，以便繼續執行付款。",
+        "setupDescription": "Safe 是僅屬於此帳戶的智能帳戶。Neon 建立一個只能執行您的排程付款的金鑰，每筆付款在每個週期內限定為其金額一次，並向其發送 {{amount}} {{symbol}} 以支付網路手續費。您最多需要簽署 2 筆交易；如果此網路尚未發布 Safe 模組，還需再簽署 2 筆。",
+        "statuses": {
+          "disabled": "未啟用",
+          "enabled": "自動付款已開啟"
+        },
+        "title": "Safe",
+        "topUpButtonLabel": "新增 {{amount}} {{symbol}}",
+        "transferTitle": "轉移資金",
+        "unsupportedLoginTypeMessage": "自動付款僅在使用密碼登入時可用，因為金鑰和硬體登入在 Neon 關閉後不會保留其資料。",
+        "withdrawButtonLabel": "提取"
+      },
+      "unsupportedNetworkMessage": "所選網路不支援 {{blockchain}} 上的排程付款。請在設定中切換 {{blockchain}} 網路以使用該功能。"
+    },
+    "form": {
+      "addressLabel": "收款地址",
+      "addressPlaceholder": "輸入 Stellar 地址…",
+      "amountLabel": "每次付款金額",
+      "automaticExecutionMessage": "付款到期時將從智能錢包自動執行（Neon 開啟期間）。為某個代幣建立第一個排程還會允許智能錢包使用該代幣，這需要額外簽名。",
+      "errors": {
+        "insufficientFunds": "餘額不足以支付一次付款",
+        "insufficientSmartWalletFunds": "智能錢包餘額不足以支付此付款。請先向智能錢包存入資金。",
+        "invalidNumberOfPayments": "請輸入 2 到 {{max}} 之間的數字",
+        "invalidReceiver": "請輸入有效的 Stellar 地址",
+        "pastFirstPayment": "請選擇未來的日期和時間",
+        "sameAsPayer": "收款方必須與付款帳戶不同"
+      },
+      "fail": {
+        "subtitle": "請稍後再試",
+        "title": "糟糕！無法安排您的付款。"
+      },
+      "fiatLabel": "每次付款的法幣價值（約 {{currency}}）",
+      "firstPaymentDateLabel": "首次付款日期和時間",
+      "firstPaymentTimeLabel": "首次付款時間",
+      "frequencies": {
+        "monthly": "每月",
+        "once": "一次",
+        "weekly": "每週"
+      },
+      "frequencyLabel": "頻率",
+      "manualExecutionMessage": "付款不會自動發送。付款到期時，請在排程付款頁面批准。在此之前，資金將留在您的帳戶中。",
+      "myAccountsButtonLabel": "我的帳戶",
+      "myContactsButtonLabel": "我的聯絡人",
+      "numberOfPaymentsLabel": "付款次數",
+      "recipientTitle": "收款方",
+      "scheduleTitle": "排程",
+      "sourceAccountLabel": "付款帳戶",
+      "success": {
+        "amountLabel": "每次付款金額",
+        "detailsTitle": "排程詳情",
+        "receiverLabel": "收款方",
+        "scheduleLabel": "排程",
+        "title": "您的付款已排程！",
+        "transactionHashLabel": "交易雜湊",
+        "viewSchedulesButtonLabel": "查看排程"
+      },
+      "summaryOnce": "1 筆 {{amount}} {{symbol}} 的付款，於 {{date}}。",
+      "summaryRecurring": "{{count}} 筆 {{amount}} {{symbol}} 的付款，從 {{firstDate}} 到 {{lastDate}}。",
+      "tokenLabel": "發送的代幣"
+    },
+    "history": {
+      "emptyMessage": "尚未進行任何付款。",
+      "title": "付款歷史"
+    },
+    "manualExecutionMessage": "付款不會自動發送。每筆付款到期時，須在此錢包中批准。",
+    "newPaymentTabLabel": "新付款",
+    "overview": {
+      "columns": {
+        "accountLabel": "帳戶",
+        "amountLabel": "金額",
+        "paidFromLabel": "付款方",
+        "toLabel": "收款方",
+        "tokenLabel": "代幣"
+      },
+      "finishedGroupLabel": "已結束或已完成",
+      "nextPaymentLabel": "下次付款",
+      "payerTypes": {
+        "account": "帳戶（手動）",
+        "safe": "Safe",
+        "smartWallet": "智慧錢包"
+      },
+      "progressLabel": "已付款次數"
+    },
+    "payer": {
+      "label": "付款來源",
+      "options": {
+        "account": "此帳戶（手動）",
+        "smartWallet": "智能錢包（自動）"
+      }
+    },
+    "schedulesTabLabel": "您的排程",
+    "smartWallet": {
+      "accountNotFundedMessage": "此帳戶尚未存在於網路中。請在啟用自動付款前向其充值 XLM（至少 3 XLM 以支付設定費用）。",
+      "addressLabel": "地址",
+      "amountLabel": "金額",
+      "balanceLabel": "{{symbol}} 餘額",
+      "depositButtonLabel": "存款",
+      "enableButtonLabel": "啟用自動付款",
+      "executorBalanceLabel": "用於網路手續費的 XLM",
+      "executorBalanceLowMessage": "用於自動付款網路手續費的 XLM 即將不足。請新增 {{amount}} XLM，以便繼續執行付款。",
+      "setupDescription": "智能錢包是由此帳戶控制的 Stellar 合約帳戶。Neon 建立一個只能執行您的排程付款（限定於其金額）的金鑰，並向其發送 {{amount}} XLM 以支付網路費用。您將簽署最多 3 筆交易。",
+      "statuses": {
+        "disabled": "未啟用",
+        "enabled": "自動付款已開啟"
+      },
+      "title": "智能錢包",
+      "topUpButtonLabel": "新增 {{amount}} XLM",
+      "transferTitle": "移動資金",
+      "unsupportedLoginTypeMessage": "自動付款僅在使用密碼登入時可用，因為金鑰和硬體登入在 Neon 關閉後不會保留其資料。",
+      "withdrawButtonLabel": "取款"
+    },
+    "title": "排程付款",
+    "unsupportedNetworkMessage": "排程付款目前僅在 Stellar 測試網上可用。請在設定中切換 Stellar 網路以使用此功能。"
+  },
   "swap": {
     "amountsCard": {
       "amountToReceiveTitle": "您將收到的金額",

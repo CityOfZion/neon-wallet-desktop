@@ -37,6 +37,7 @@ const SettingsMobileAppPage = lazy(() => import('./pages/Settings/SettingsMobile
 const SettingsNetworkPage = lazy(() => import('./pages/Settings/SettingsNetwork'))
 const SettingsRecoverWalletPage = lazy(() => import('./pages/Settings/SettingsRecoverWallet'))
 const SettingsReleaseNotesPage = lazy(() => import('./pages/Settings/SettingsReleaseNotes'))
+const StellarScheduledPaymentsPage = lazy(() => import('./pages/StellarScheduledPayments'))
 const SwapPage = lazy(() => import('./pages/Swap'))
 const Neo3VotePage = lazy(() => import('./pages/Neo3Vote'))
 const WalletsPage = lazy(() => import('./pages/Wallets'))
@@ -124,6 +125,10 @@ export const pagesRouter = createHashRouter([
           {
             path: 'buy-and-sell-tokens/:tab?',
             element: <BuyAndSellTokensPage />,
+          },
+          {
+            path: 'stellar-scheduled-payments',
+            element: <StellarScheduledPaymentsPage />,
           },
           {
             path: 'neo3-vote',

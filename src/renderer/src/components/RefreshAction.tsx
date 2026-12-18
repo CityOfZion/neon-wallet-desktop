@@ -1,3 +1,4 @@
+import type { QueryFilters } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
 import { IconButton } from '@renderer/components/IconButton'
@@ -11,10 +12,14 @@ import { useLanguageSelector } from '@renderer/hooks/useSettingsSelector'
 
 import TbRefresh from '@renderer/assets/images/tb-refresh.svg?react'
 
-export const RefreshAction = () => {
+type TProps = {
+  filters?: QueryFilters
+}
+
+export const RefreshAction = ({ filters }: TProps) => {
   const { t } = useTranslation('components', { keyPrefix: 'refreshAction' })
-  const { refetch, isRefetching } = useRefetch()
-  const lastUpdated = useLastUpdated()
+  const { refetch, isRefetching } = useRefetch(filters)
+  const lastUpdated = useLastUpdated(filters)
   const { language } = useLanguageSelector()
 
   return (

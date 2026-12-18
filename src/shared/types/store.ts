@@ -1,7 +1,9 @@
+import type { TBSToken } from '@cityofzion/blockchain-service'
 import type { TBSServiceName } from '@cityofzion/bs-multichain'
 
 import { TNetwork } from './blockchain'
 import { Optional } from './global'
+import type { TStellarScheduledPaymentsFrequency } from './helpers'
 
 export type TAccountType = 'standard' | 'watch' | 'hardware'
 export type TWalletType = 'standard' | 'hardware'
@@ -46,6 +48,65 @@ export type TWallet = {
   encryptedMnemonic?: string
   accounts: TAccount[]
   backupStatus: TWalletBackupStatus
+}
+
+// Executor rule of a token contract, capped by a spending limit policy
+export type TStellarSmartWalletTokenRule = {
+  tokenContractId: string
+  ruleId: number
+  // Raw i128 amount allowed per period
+  spendingLimit: string
+}
+
+export type TStellarSmartWallet = {
+  address: string
+  ownerAddress: string
+  networkId: string
+  executorAddress: string
+  encryptedExecutorKey: string
+  // Undefined until the executor is allowed to call the scheduled payments contract
+  scheduledPaymentsRuleId?: number
+  tokenRules: TStellarSmartWalletTokenRule[]
+}
+
+// Each schedule has its own delegate key, derived from the executor key and `delegateIndex`
+export type TEthereumSafe = {
+  address: string
+  ownerAddress: string
+  networkId: string
+  executorAddress: string
+  encryptedExecutorKey: string
+  // Index of the delegate key of the next schedule
+  nextDelegateIndex: number
+}
+
+export type TEthereumScheduledPaymentStatus = 'active' | 'paused' | 'ended'
+
+export type TEthereumScheduledPaymentRecord = {
+  // Index of the payment in `paymentTimestamps`
+  index: number
+  hash: string
+  // Unix timestamp in seconds
+  timestamp: number
+}
+
+// The AllowanceModule only knows the amount and period, so the receiver and dates are kept here
+export type TEthereumScheduledPayment = {
+  id: string
+  safeAddress: string
+  networkId: string
+  delegateIndex: number
+  delegateAddress: string
+  receiver: string
+  token: TBSToken
+  // Raw amount in the token decimals
+  amount: string
+  frequency: TStellarScheduledPaymentsFrequency
+  // Unix timestamps in seconds
+  paymentTimestamps: number[]
+  status: TEthereumScheduledPaymentStatus
+  createdAt: string
+  payments: TEthereumScheduledPaymentRecord[]
 }
 
 export type TAccountWithWallet = TAccount & {

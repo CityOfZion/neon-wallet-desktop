@@ -4,7 +4,10 @@ import { notifyManager, QueryFilters, useIsFetching, useQueryClient } from '@tan
 
 export function useRefetch(filters?: QueryFilters) {
   const queryClient = useQueryClient()
-  const isRefetching = !!useIsFetching({ ...filters, predicate: query => query.state.status !== 'pending' })
+  const isRefetching = !!useIsFetching({
+    ...filters,
+    predicate: query => query.state.status !== 'pending' && (filters?.predicate?.(query) ?? true),
+  })
 
   const refetch = useCallback(async () => {
     await queryClient.invalidateQueries({ ...filters, type: 'all' })

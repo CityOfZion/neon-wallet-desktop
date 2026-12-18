@@ -2,7 +2,14 @@ import orderBy from 'lodash/orderBy'
 
 import { SelectorHelper } from '@renderer/helpers/SelectorHelper'
 
-import { TLoginSessionType, TNotification, TNotificationPriority } from '@shared/types/store'
+import {
+  TEthereumSafe,
+  TEthereumScheduledPayment,
+  TLoginSessionType,
+  TNotification,
+  TNotificationPriority,
+  TStellarSmartWallet,
+} from '@shared/types/store'
 
 import { createAppSelector, useAppSelector } from './useRedux'
 
@@ -67,6 +74,57 @@ const selectShouldConfirmAction = (loginType?: TLoginSessionType) => {
 export const useShouldConfirmActionSelector = (loginType?: TLoginSessionType) => {
   const { value, ref } = useAppSelector(selectShouldConfirmAction(loginType))
   return { shouldConfirmAction: value, shouldConfirmActionRef: ref }
+}
+
+const selectStellarSmartWallets = createAppSelector(
+  [state => state.auth.data.applicationDataByLoginType, state => state.auth.memoryData.loginSession],
+  (applicationDataByLoginType, loginSession) => {
+    if (!loginSession?.type) return SelectorHelper.fallbackToEmptyArray<TStellarSmartWallet>()
+
+    return SelectorHelper.fallbackToEmptyArray<TStellarSmartWallet>(
+      applicationDataByLoginType[loginSession.type].stellarSmartWallets
+    )
+  }
+)
+
+export const useStellarSmartWalletsSelector = () => {
+  const { value, ref } = useAppSelector(selectStellarSmartWallets)
+
+  return { stellarSmartWallets: value, stellarSmartWalletsRef: ref }
+}
+
+const selectEthereumSafes = createAppSelector(
+  [state => state.auth.data.applicationDataByLoginType, state => state.auth.memoryData.loginSession],
+  (applicationDataByLoginType, loginSession) => {
+    if (!loginSession?.type) return SelectorHelper.fallbackToEmptyArray<TEthereumSafe>()
+
+    return SelectorHelper.fallbackToEmptyArray<TEthereumSafe>(
+      applicationDataByLoginType[loginSession.type].ethereumSafes
+    )
+  }
+)
+
+export const useEthereumSafesSelector = () => {
+  const { value, ref } = useAppSelector(selectEthereumSafes)
+
+  return { ethereumSafes: value, ethereumSafesRef: ref }
+}
+
+const selectEthereumScheduledPayments = createAppSelector(
+  [state => state.auth.data.applicationDataByLoginType, state => state.auth.memoryData.loginSession],
+  (applicationDataByLoginType, loginSession) => {
+    if (!loginSession?.type) return SelectorHelper.fallbackToEmptyArray<TEthereumScheduledPayment>()
+
+    return SelectorHelper.fallbackToEmptyArray<TEthereumScheduledPayment>(
+      applicationDataByLoginType[loginSession.type].ethereumScheduledPayments
+    )
+  }
+)
+
+export const useEthereumScheduledPaymentsSelector = () => {
+  const { value, ref } = useAppSelector(selectEthereumScheduledPayments)
+
+  return { ethereumScheduledPayments: value, ethereumScheduledPaymentsRef: ref }
 }
 
 export const useLoginSessionSelector = () => {

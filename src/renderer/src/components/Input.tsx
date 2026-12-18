@@ -40,7 +40,7 @@ export type TInputProps = Omit<React.ComponentProps<'input'>, 'type' | 'ref'> & 
   compacted?: boolean
   copyable?: boolean
   pastable?: boolean
-  type?: 'text' | 'password' | 'number' | 'email'
+  type?: 'text' | 'password' | 'number' | 'email' | 'time'
   leftIcon?: JSX.Element
   rightElement?: JSX.Element
   loading?: boolean

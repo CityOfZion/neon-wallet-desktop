@@ -2,6 +2,31 @@
   "useConfirmAction": {
     "unauthorizedAction": "未授權。請重試或聯繫支持。"
   },
+  "useEthereumSafeSetupMutation": {
+    "errorMessage": "無法啟用自動付款。請重試。",
+    "successMessage": "自動付款已啟用"
+  },
+  "useEthereumSafeTransferMutation": {
+    "errorMessage": "無法轉移資金。請重試。",
+    "successMessages": {
+      "deposit": "資金已存入 Safe",
+      "topUp": "已新增用於網路手續費的 {{symbol}}",
+      "withdraw": "資金已從 Safe 提取"
+    }
+  },
+  "useEthereumScheduledPaymentsMutation": {
+    "errorMessage": "交易失敗。請重試。",
+    "safeNotEnabledMessage": "建立排程前，請在 Safe 卡片中啟用自動付款。",
+    "successMessages": {
+      "create": "付款已排程",
+      "end": "排程付款已結束",
+      "pause": "排程付款已暫停",
+      "resume": "排程付款已恢復"
+    }
+  },
+  "useEthereumTransactionSender": {
+    "hardwareAntiMevMessage": "Ledger 帳戶暫時無法在使用防 MEV RPC 的 {{blockchain}} 上使用自動付款。請在設定中為 {{blockchain}} 網路選擇其他 RPC。"
+  },
   "useExportMnemonic": {
     "fileTemplate": "重要：請保持此檔案安全，切勿與任何人分享！任何擁有此助記詞的人都可以存取您的資產。\n\n--- 助記詞 ---\n\n{{mnemonic}}\n\n-----------------------\n\n{{generatedAt}}"
   },
@@ -59,6 +84,42 @@
       "title": "變更信任線已完成"
     },
     "successToastMessage": "Trustline 已成功新增"
+  },
+  "useStellarScheduledPaymentsMutation": {
+    "contractErrors": {
+      "afterEnd": "此排程的所有付款均已完成。",
+      "agreementNotFound": "此排程付款已不存在。",
+      "insufficientBalance": "您的餘額不足以完成此付款。",
+      "invalidAmount": "金額必須大於零。",
+      "invalidBps": "版稅比例無效。",
+      "invalidWindow": "付款日期無效。最後一次付款必須在未來。",
+      "paymentNotDue": "此付款尚未到期。",
+      "wrongStatus": "此操作不適用於目前的排程狀態。"
+    },
+    "errorMessage": "交易失敗，請重試。",
+    "successMessages": {
+      "create": "付款已排程",
+      "end": "排程付款已結束",
+      "execute": "付款已發送",
+      "pause": "排程付款已暫停",
+      "resume": "排程付款已恢復"
+    }
+  },
+  "useStellarSmartWalletSetupMutation": {
+    "accountNotFoundMessage": "此帳戶尚未存在於網路中。請充值 XLM 後再試。",
+    "errorMessage": "無法啟用自動付款，請重試。",
+    "successMessage": "自動付款已啟用"
+  },
+  "useStellarSmartWalletTopUpMutation": {
+    "errorMessage": "無法新增用於網路手續費的 XLM。請重試。",
+    "successMessage": "已新增用於網路手續費的 XLM"
+  },
+  "useStellarSmartWalletTransferMutation": {
+    "errorMessage": "無法移動資金，請重試。",
+    "successMessages": {
+      "deposit": "資金已存入智能錢包",
+      "withdraw": "資金已從智能錢包取出"
+    }
   },
   "useUnclaimedMutation": {
     "errors": {

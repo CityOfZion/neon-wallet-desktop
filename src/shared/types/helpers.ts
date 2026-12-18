@@ -1,5 +1,6 @@
 import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import type { SeverityLevel } from '@sentry/electron'
+import type { xdr } from '@stellar/stellar-sdk'
 import type { JSX, ReactNode } from 'react'
 import type { ToastT } from 'sonner'
 
@@ -95,4 +96,106 @@ export type TNetworkHelperIsNeoxAntiMevParams = {
   blockchain: TBSServiceName
   networkId: string
   url: string
+}
+
+export type TStellarScheduledPaymentsContractType = 'Flat' | 'Royalties' | 'Mix'
+
+export type TStellarScheduledPaymentsStatus = 'Active' | 'Paused' | 'Ended'
+
+export type TStellarScheduledPaymentsFrequency = 'once' | 'weekly' | 'monthly'
+
+export type TStellarScheduledPaymentsContractError =
+  | 'agreementNotFound'
+  | 'paymentNotDue'
+  | 'afterEnd'
+  | 'invalidWindow'
+  | 'invalidAmount'
+  | 'invalidBps'
+  | 'insufficientBalance'
+  | 'wrongStatus'
+
+export type TStellarScheduledPaymentsAgreement = {
+  id: string
+  payer: string
+  receiver: string
+  tokenContractId: string
+  contractType: TStellarScheduledPaymentsContractType
+  // Raw i128 amount (SAC tokens always use 7 decimals)
+  flatAmount: string
+  percentBps: number
+  // Unix timestamps in seconds
+  paymentTimestamps: number[]
+  nextPaymentIndex: number
+  lastAmountPaid: string
+  status: TStellarScheduledPaymentsStatus
+}
+
+export type TStellarScheduledPaymentsPaymentRecord = {
+  agreementId: string
+  receiver: string
+  tokenContractId: string
+  amount: string
+  timestamp: number
+}
+
+export type TStellarScheduledPaymentsHelperNetworkParams = {
+  networkId: string
+}
+
+export type TStellarScheduledPaymentsHelperBuildTimestampsParams = {
+  firstPaymentDate: Date
+  frequency: TStellarScheduledPaymentsFrequency
+  numberOfPayments: number
+}
+
+export type TStellarScheduledPaymentsHelperAction =
+  | {
+      type: 'create'
+      receiverAddress: string
+      tokenContractId: string
+      // Raw i128 amount
+      amount: string
+      paymentTimestamps: number[]
+    }
+  | {
+      type: 'execute' | 'pause' | 'resume' | 'end'
+      agreementId: string
+    }
+
+export type TStellarScheduledPaymentsHelperBuildTransactionParams = TStellarScheduledPaymentsHelperNetworkParams & {
+  payerAddress: string
+  action: TStellarScheduledPaymentsHelperAction
+}
+
+export type TStellarSmartWalletHelperOwnerParams = TStellarScheduledPaymentsHelperNetworkParams & {
+  ownerAddress: string
+}
+
+export type TStellarSmartWalletHelperInvokeParams = TStellarSmartWalletHelperOwnerParams & {
+  contractId: string
+  method: string
+  args: xdr.ScVal[]
+}
+
+export type TEthereumScheduledPaymentsBlockchain = 'ethereum' | 'neox'
+
+export type TEthereumScheduledPaymentsHelperNetworkParams = {
+  networkId: string
+  // RPC used to read and send transactions, which is not the selected one when that one is an anti-MEV RPC (Neo X)
+  rpcUrl: string
+}
+
+export type TEthereumScheduledPaymentsAllowance = {
+  amount: bigint
+  spent: bigint
+  resetTimeMin: number
+  lastResetMin: number
+  nonce: number
+}
+
+// Transaction sent by an owner account through the blockchain service, which signs it (software key or Ledger)
+export type TEthereumScheduledPaymentsPayload = {
+  to: string
+  data: string
+  value?: string
 }

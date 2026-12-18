@@ -4,7 +4,16 @@ import { UtilsHelper } from '@renderer/helpers/UtilsHelper'
 
 import { AppError } from '@shared/helpers/SharedErrorHelper'
 import { SharedI18nextHelper } from '@shared/helpers/SharedI18nextHelper'
-import { TAccount, TLoginSession, TNotification, TSaveNotification, TWallet } from '@shared/types/store'
+import {
+  TAccount,
+  TEthereumSafe,
+  TEthereumScheduledPayment,
+  TLoginSession,
+  TNotification,
+  TSaveNotification,
+  TStellarSmartWallet,
+  TWallet,
+} from '@shared/types/store'
 
 import { TAuthReducer } from '.'
 
@@ -15,8 +24,22 @@ const setLoginSession: CaseReducer<TAuthReducer, PayloadAction<TLoginSession | u
 }
 
 const resetTemporaryApplicationData: CaseReducer<TAuthReducer> = state => {
-  state.data.applicationDataByLoginType.hardware = { wallets: [], notifications: [], shouldConfirmAction: false }
-  state.data.applicationDataByLoginType.key = { wallets: [], notifications: [], shouldConfirmAction: true }
+  state.data.applicationDataByLoginType.hardware = {
+    wallets: [],
+    notifications: [],
+    shouldConfirmAction: false,
+    stellarSmartWallets: [],
+    ethereumSafes: [],
+    ethereumScheduledPayments: [],
+  }
+  state.data.applicationDataByLoginType.key = {
+    wallets: [],
+    notifications: [],
+    shouldConfirmAction: true,
+    stellarSmartWallets: [],
+    ethereumSafes: [],
+    ethereumScheduledPayments: [],
+  }
 }
 
 const setShouldConfirmAction: CaseReducer<TAuthReducer, PayloadAction<boolean>> = (state, action) => {
@@ -144,6 +167,75 @@ const saveNotification: CaseReducer<TAuthReducer, PayloadAction<TSaveNotificatio
   applicationData.notifications[foundIndex] = notification
 }
 
+// Stellar Smart Wallet Reducers
+const saveStellarSmartWallet: CaseReducer<TAuthReducer, PayloadAction<TStellarSmartWallet>> = (state, action) => {
+  const loginSessionType = state.memoryData.loginSession?.type
+
+  if (!loginSessionType) {
+    throw new AppError(t('errors.loginSessionIsNotDefined'))
+  }
+
+  const smartWallet = action.payload
+  const applicationData = state.data.applicationDataByLoginType[loginSessionType]
+  const index = applicationData.stellarSmartWallets.findIndex(
+    ({ address, networkId }) => address === smartWallet.address && networkId === smartWallet.networkId
+  )
+
+  if (index < 0) {
+    applicationData.stellarSmartWallets = [...applicationData.stellarSmartWallets, smartWallet]
+
+    return
+  }
+
+  applicationData.stellarSmartWallets[index] = smartWallet
+}
+
+// Ethereum Scheduled Payments Reducers
+const saveEthereumSafe: CaseReducer<TAuthReducer, PayloadAction<TEthereumSafe>> = (state, action) => {
+  const loginSessionType = state.memoryData.loginSession?.type
+
+  if (!loginSessionType) {
+    throw new AppError(t('errors.loginSessionIsNotDefined'))
+  }
+
+  const safe = action.payload
+  const applicationData = state.data.applicationDataByLoginType[loginSessionType]
+  const index = applicationData.ethereumSafes.findIndex(
+    ({ address, networkId }) => address === safe.address && networkId === safe.networkId
+  )
+
+  if (index < 0) {
+    applicationData.ethereumSafes = [...applicationData.ethereumSafes, safe]
+
+    return
+  }
+
+  applicationData.ethereumSafes[index] = safe
+}
+
+const saveEthereumScheduledPayment: CaseReducer<TAuthReducer, PayloadAction<TEthereumScheduledPayment>> = (
+  state,
+  action
+) => {
+  const loginSessionType = state.memoryData.loginSession?.type
+
+  if (!loginSessionType) {
+    throw new AppError(t('errors.loginSessionIsNotDefined'))
+  }
+
+  const scheduledPayment = action.payload
+  const applicationData = state.data.applicationDataByLoginType[loginSessionType]
+  const index = applicationData.ethereumScheduledPayments.findIndex(({ id }) => id === scheduledPayment.id)
+
+  if (index < 0) {
+    applicationData.ethereumScheduledPayments = [...applicationData.ethereumScheduledPayments, scheduledPayment]
+
+    return
+  }
+
+  applicationData.ethereumScheduledPayments[index] = scheduledPayment
+}
+
 export const authSliceReducers = {
   setLoginSession,
 
@@ -158,4 +250,9 @@ export const authSliceReducers = {
   saveNotification,
 
   setShouldConfirmAction,
+
+  saveStellarSmartWallet,
+
+  saveEthereumSafe,
+  saveEthereumScheduledPayment,
 }

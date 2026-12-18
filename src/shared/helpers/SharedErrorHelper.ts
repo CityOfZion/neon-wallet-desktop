@@ -47,6 +47,15 @@ export class AppError extends Error {
 
     return new AppError(message, error, false)
   }
+
+  // Network and contract errors are shown with their cause, since they're the only hint of what failed on chain
+  static buildMessageWithCause(error: unknown, fallbackMessage: string): string {
+    if (error instanceof AppError) return error.displayMessage
+
+    const cause = error instanceof Error ? error.message : String(error)
+
+    return cause ? `${fallbackMessage} (${cause.slice(0, 200)})` : fallbackMessage
+  }
 }
 
 export class WalletConnectError extends AppError {
