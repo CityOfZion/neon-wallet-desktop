@@ -14,11 +14,13 @@ export type TMenuLinkProps = {
   layoutId: string
   disabled?: boolean
   matchRoot?: string
+  indicatorClassName?: string
 } & NavLinkProps
 
 export const MenuLink = ({
   layoutId,
   className,
+  indicatorClassName,
   iconElement,
   disabled = false,
   rightElement,
@@ -27,7 +29,7 @@ export const MenuLink = ({
   ...props
 }: TMenuLinkProps): JSX.Element => {
   const rightElementWithDefault =
-    rightElement === undefined ? <MdChevronRight aria-hidden className="size-6" /> : rightElement
+    rightElement === undefined ? <MdChevronRight aria-hidden className="max-size-6 min-size-6 size-6" /> : rightElement
 
   const match = useMatch(`${to}/*`)
 
@@ -54,7 +56,7 @@ export const MenuLink = ({
           {linkState.isActive && (
             <motion.div
               layoutId={layoutId}
-              className="bg-neon group-aria-[current=page]:text-neon absolute top-0 left-0 h-full w-0.75"
+              className={StyleHelper.mergeStyles('bg-neon absolute top-0 left-0 h-full w-1', indicatorClassName)}
               transition={{ duration: 0.15, ease: [0.4, 0, 0.2, 1] }}
             />
           )}
@@ -63,7 +65,7 @@ export const MenuLink = ({
             cloneElement(iconElement, {
               ...iconElement.props,
               className: StyleHelper.mergeStyles(
-                'size-6 transition-colors group-aria-[current=page]:text-neon',
+                'size-6 max-size-6 min-size-6 transition-colors group-aria-[current=page]:text-neon',
                 iconElement.props.className
               ),
             })}
@@ -79,7 +81,10 @@ export const MenuLink = ({
           {rightElementWithDefault &&
             cloneElement(rightElementWithDefault, {
               ...rightElementWithDefault.props,
-              className: StyleHelper.mergeStyles('size-5 transition-colors', rightElementWithDefault.props.className),
+              className: StyleHelper.mergeStyles(
+                'size-5 min-size-5 max-size-5 transition-colors',
+                rightElementWithDefault.props.className
+              ),
             })}
         </Fragment>
       )}

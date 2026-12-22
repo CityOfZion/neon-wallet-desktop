@@ -36,6 +36,7 @@ export const EmptyState = ({ account }: TProps) => {
     : undefined
 
   const hasAccountWalletConnect = !!account && !!service && hasWalletConnect(service)
+
   const hasAccountFaucet =
     !!account && !!service && hasFaucet(service) && networkByBlockchain[service.name].type === 'testnet'
 
@@ -50,7 +51,7 @@ export const EmptyState = ({ account }: TProps) => {
   return (
     <section className="flex min-h-0 w-full grow justify-center overflow-auto">
       <div className="flex flex-col items-center justify-center">
-        <div className="my-5 flex items-center justify-center">
+        <div className="mb-5 flex items-center justify-center">
           <BlockchainIcon className="text-blue size-8 opacity-50" blockchain={account?.blockchain || 'neo3'} />
 
           <div className="bg-blue mx-5 size-2 rounded-full opacity-50" />

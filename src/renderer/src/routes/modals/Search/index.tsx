@@ -167,6 +167,7 @@ const SearchModal = () => {
   const handleClick = async (action: TSearchAction) => {
     try {
       const func = functionsByActionId[action.id]
+
       if (!func) {
         ToastHelper.error({ message: t('errors.noFunction') })
         return
@@ -181,10 +182,10 @@ const SearchModal = () => {
 
   return (
     <CenterModalLayout
-      contentClassName="px-0 pt-7 flex flex-col pb-2"
+      contentClassName="px-0 pt-7 flex flex-col pb-0 my-0"
       headerComponent={
         <Fragment>
-          <header className="flex items-center justify-between pt-6 pb-2.5">
+          <header className="flex items-center justify-between gap-x-4 pt-6 pb-2.5">
             <div className="flex items-center gap-2.5">
               <MdSearch aria-hidden className="text-neon size-6" />
 
@@ -224,22 +225,24 @@ const SearchModal = () => {
 
       {match(actionData)
         .with({ isSearching: true }, () => (
-          <Loader containerClassName="grow items-center" className="h-10 w-10 text-gray-300" />
+          <div className="mb-8 flex grow items-center justify-center">
+            <Loader className="max-size-10 min-size-10 size-10 text-gray-300" />
+          </div>
         ))
         .with({ foundActions: undefined }, () => (
           <div className="mb-8 flex grow items-center justify-center gap-2.5">
-            <TbSearch aria-hidden className="h-10 w-10 text-gray-300" />
+            <TbSearch aria-hidden className="max-size-10 min-size-10 size-10 text-gray-300" />
             <h2 className="text-2xl text-gray-300">{t('idleResultDescription')}</h2>
           </div>
         ))
         .with({ foundActions: [] }, () => (
-          <div className="flex grow items-center justify-center">
+          <div className="mb-8 flex grow items-center justify-center">
             <h2 className="text-2xl text-gray-300">{t('emptyResultDescription')}</h2>
           </div>
         ))
         .otherwise(({ foundActions }) => (
           <div className="flex min-h-0 grow flex-col">
-            <h2 className="py-2.5 text-sm text-gray-100">{t('resultDescription')}</h2>
+            <h2 className="pb-2.5 text-sm text-gray-100">{t('resultDescription')}</h2>
 
             <ul className="flex min-h-0 grow flex-col overflow-auto">
               {foundActions!.map((action, index) => (
@@ -251,8 +254,8 @@ const SearchModal = () => {
                     textClassName="text-left"
                     label={action.label}
                     colorSchema="white"
-                    leftIcon={<TbHelp aria-hidden className="text-blue h-5 w-5" />}
-                    rightIcon={<MdChevronRight aria-hidden className="h-5 w-5 text-white" />}
+                    leftIcon={<TbHelp aria-hidden className="text-blue size-5" />}
+                    rightIcon={<MdChevronRight aria-hidden className="size-5 text-white" />}
                     {...TestHelper.buildTestObject(`search-item-${index}`)}
                   />
                 </li>

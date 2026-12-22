@@ -26,13 +26,15 @@ export const WalletSelectItem = ({ wallet }: TProps) => {
   return (
     <Select.Item
       value={wallet.id}
-      className="hover:border-l-neon focus:border-l-neon data-[state=checked]:border-l-neon border-l-4 border-l-transparent pl-4 transition-colors"
+      className="hover:border-l-neon focus:border-l-neon active:border-l-neon data-[state=checked]:border-l-neon rounded-none border-l-4 border-l-transparent pr-4 transition-colors"
     >
       <div className={StyleHelper.mergeStyles('flex min-w-0 items-center gap-x-1')}>
         <WalletIcon wallet={wallet} />
 
-        <div className="flex min-w-0 grow flex-col gap-x-2">
-          <p className="truncate text-xs text-gray-100">{wallet.name}</p>
+        <div className="flex min-w-0 grow flex-col gap-y-0.5">
+          <Tooltip title={wallet.name}>
+            <p className="truncate text-xs text-gray-100">{wallet.name}</p>
+          </Tooltip>
 
           <Tooltip title={exchangeTotalFormatted}>
             <span className="block w-fit max-w-full truncate text-sm text-white">{exchangeTotalFormatted}</span>

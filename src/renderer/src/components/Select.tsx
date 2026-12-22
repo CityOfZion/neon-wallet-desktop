@@ -22,7 +22,7 @@ const Trigger = forwardRef<
     ref={ref}
     aria-disabled={disabled}
     className={StyleHelper.mergeStyles(
-      'group flex min-h-8.5 w-full min-w-46.5 items-center justify-between rounded-sm px-2.5 text-sm transition-colors [&>span]:truncate',
+      'group flex min-h-8.5 w-full min-w-46.5 items-center justify-between gap-x-2 rounded-sm px-2.5 text-sm transition-colors [&>span]:truncate',
       'aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-expanded:bg-gray-300/15 aria-[disabled=false]:hover:bg-gray-300/15',
       className
     )}

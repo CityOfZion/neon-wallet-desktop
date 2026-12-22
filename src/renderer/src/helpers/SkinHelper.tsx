@@ -1,5 +1,5 @@
 import type { TSkinHelperColorSkin, TSkinHelperLocalSkin } from '@shared/types/helpers'
-import type { TColorSkin } from '@shared/types/store'
+import type { TAccount, TColorSkin } from '@shared/types/store'
 
 import { ConstantsHelper } from './ConstantsHelper'
 import { NumberHelper } from './NumberHelper'
@@ -45,6 +45,14 @@ export class SkinHelper {
 
   static generateColorSkin(colorIndex?: number): TColorSkin {
     return { id: this.getSkinColor(colorIndex), type: 'color' }
+  }
+
+  static getAccountSkinColor(account: TAccount) {
+    const skin = account.skin
+
+    if (skin.type !== 'color') return undefined
+
+    return this.accountColorSkins.get(skin.id)?.color
   }
 
   static isColorSkin(value: string) {

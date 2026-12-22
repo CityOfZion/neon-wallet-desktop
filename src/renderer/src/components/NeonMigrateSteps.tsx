@@ -24,7 +24,7 @@ const Step = ({ icon, colorSchema, label, className, ...props }: TStepProps) => 
     <div
       {...props}
       className={StyleHelper.mergeStyles(
-        'flex items-center gap-2.5 rounded-sm border-l-3 border-transparent px-3.5 py-2.5 aria-selected:rounded-l-none',
+        'flex items-center gap-2.5 rounded-sm border-l-4 border-transparent px-3.5 py-2.5 aria-selected:rounded-l-none',
         {
           'text-green aria-selected:border-green bg-green-700': colorSchema === 'green',
           'bg-blue/10 text-blue aria-selected:border-blue': colorSchema === 'blue',
