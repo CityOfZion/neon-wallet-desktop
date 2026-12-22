@@ -13,5 +13,5 @@ yarn.lock
 /playwright/.cache/
 .env.test
 tests/e2e/files
-
+*.tsbuildinfo
 release-notes.md

@@ -137,18 +137,22 @@ const PersistContactModal = () => {
           </div>
 
           <div className="flex min-h-0 flex-col">
-            <div className="pb-4 font-bold text-gray-100 uppercase">{t('addresses')}</div>
+            <div className="pb-2 font-bold text-gray-100 uppercase">{t('addresses')}</div>
 
             <div className="min-h-0 overflow-y-auto">
-              {actionData.addresses.map((address, index) => (
+              {actionData.addresses.map((contactAddress, index) => (
                 <div
-                  key={index}
-                  className="bg-asphalt mb-4 flex h-8.5 w-full items-center justify-between rounded-sm pr-2 pl-3"
+                  key={`address-${contactAddress.address}-${index}`}
+                  className="bg-asphalt mb-4 flex h-8.5 w-full items-center justify-between rounded-sm pr-3 pl-4"
                 >
-                  <div className="flex min-w-0 grow items-center gap-x-3">
-                    <BlockchainIcon blockchain={address.blockchain} className="min-size-3 size-3 text-white" />
+                  <div className="flex min-w-0 grow items-center gap-x-1">
+                    <BlockchainIcon
+                      blockchain={contactAddress.blockchain}
+                      className="min-size-3 max-size-3 size-3 text-white"
+                    />
+
                     <span {...TestHelper.buildTestObject('contact-address-text')} className="truncate">
-                      {address.address}
+                      {contactAddress.address}
                     </span>
                   </div>
                   <Tooltip title={tCommon('edit')}>
@@ -157,7 +161,7 @@ const PersistContactModal = () => {
                       icon={<TbPencil aria-hidden className="text-blue size-5" />}
                       compacted
                       type="button"
-                      onClick={() => openAddAddressModal(address, index)}
+                      onClick={() => openAddAddressModal(contactAddress, index)}
                       className="items-center"
                       {...TestHelper.buildTestObject('edit-contact-address-button')}
                     />
@@ -171,7 +175,7 @@ const PersistContactModal = () => {
                       type="button"
                       onClick={modalNavigateWrapper('delete-contact', {
                         state: {
-                          firstName: address.address,
+                          firstName: contactAddress.address,
                           secondName: modalStateContact?.name,
                           onButtonClick: () => handleDeleteAddress(index),
                           modalTitle: t('deleteAddress.title'),

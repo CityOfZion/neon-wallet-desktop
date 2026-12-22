@@ -68,7 +68,7 @@
   "synonyms": {
     "acquire": ["obter", "conseguir"],
     "add": ["adicionar", "incluir", "aumentar", "somar"],
-    "buy": ["comprar", "adquirir"],
+    "buy": ["comprar", "adquirir", "on-ramp", "on ramp"],
     "connect": ["conectar", "juntar", "unir", "associar"],
     "connection": ["conexão", "associação", "ligação"],
     "create": ["produzir", "construir", "fazer", "criar"],
@@ -86,7 +86,7 @@
     "restore": ["restaurar", "regenerar"],
     "save": ["preservar", "manter", "armazenar", "economizar"],
     "secure": ["garantir", "seguro", "proteger", "inviolável", "asseverar", "assegurar", "segurar"],
-    "sell": ["vender", "comercializar"],
+    "sell": ["vender", "comercializar", "off-ramp", "off ramp"],
     "send": ["transmitir", "enviar", "mandar", "remeter"],
     "swap": ["troca", "câmbio"],
     "trade": ["troca", "câmbio", "alterar", "trocar", "negócio", "transação"],
@@ -94,14 +94,14 @@
     "view": ["ver", "olhar", "observar", "assistir"]
   },
   "wallet": {
-    "encryptedName": "Carteira Criptografada",
-    "firstWalletName": "Minha Primeira Carteira",
-    "importedName": "Carteira Importada",
-    "ledgerName": "Carteira {{blockchain}} Ledger",
+    "encryptedName": "Carteira criptografada",
+    "firstWalletName": "Minha primeira carteira",
+    "hardwareWalletName": "Carteira de hardware {{blockchain}}",
+    "importedName": "Carteira importada",
     "migratedAccountLabel": "Conta migrada",
-    "migratedWalletName": "Carteira Migrada",
-    "mnemonicWalletName": "Carteira Mnemônica",
-    "watchAccount": "Conta Observada"
+    "migratedWalletName": "Carteira migrada",
+    "mnemonicWalletName": "Carteira mnemônica",
+    "watchAccount": "Conta observada"
   },
   "walletConnect": {
     "errorsByCode": {

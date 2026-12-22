@@ -22,6 +22,15 @@ const { t } = SharedI18nextHelper.get()
 
 export class MainHardwareWalletHelper {
   static #transport?: Transport
+  static #queue: Promise<unknown> = Promise.resolve()
+
+  static #enqueue<T>(task: () => Promise<T>): Promise<T> {
+    const result = this.#queue.then(task)
+
+    this.#queue = result.catch(() => undefined)
+
+    return result
+  }
 
   static async #connect(
     transport: Transport,
@@ -34,7 +43,9 @@ export class MainHardwareWalletHelper {
     for (const service of services) {
       try {
         if (!hasLedger(service)) continue
+
         const hardwareAccounts = await service.ledgerService.getAccounts(transport, lastIndexesByWallet)
+
         accounts.push(...hardwareAccounts)
       } catch {
         /* empty */
@@ -42,7 +53,8 @@ export class MainHardwareWalletHelper {
     }
 
     if (accounts.length === 0) {
-      transport.close()
+      void transport.close()
+
       throw new AppError(t('hardwareWallet.errors.accountsNotFound'))
     }
 
@@ -69,7 +81,9 @@ export class MainHardwareWalletHelper {
 
     usb.on('detach', async device => {
       if (device.deviceDescriptor.idVendor !== ledgerUSBVendorId) return
+
       await this.#onDisconnect()
+
       usb.removeAllListeners('detach')
     })
 
@@ -82,22 +96,29 @@ export class MainHardwareWalletHelper {
     }
 
     this.#transport = undefined
+    this.#queue = Promise.resolve()
+
     mainApi.send('hardwareWallet:onDisconnect')
   }
 
   static async #onGetAccount({
     args: { blockchain, index },
   }: TIpcMainBaseOptions<TGetAccountHardwareWalletGenericParams>) {
-    if (!this.#transport) {
+    const transport = this.#transport
+
+    if (!transport) {
       throw new AppError(t('hardwareWallet.errors.hardwareWalletNotFound'))
     }
 
     const service = MainBlockchainServiceHelper.bsAggregator.blockchainServicesByName[blockchain]
+
     if (!hasLedger(service)) {
       throw new AppError(t('hardwareWallet.errors.blockchainNotSupported', { blockchain }))
     }
 
-    const account = await service.ledgerService.getAccount(this.#transport, index)
+    const account = await this.#enqueue<TBSAccount<TBSServiceName>>(() =>
+      service.ledgerService.getAccount(transport, index)
+    )
 
     return cloneDeep(account)
   }
@@ -107,22 +128,27 @@ export class MainHardwareWalletHelper {
   }
 
   static async getTransport(account: TBSAccount<TBSServiceName>): Promise<Transport> {
-    if (!this.#transport) throw new AppError(t('hardwareWallet.errors.hardwareWalletNotFound'))
+    const transport = this.#transport
 
+    if (!transport) throw new AppError(t('hardwareWallet.errors.hardwareWalletNotFound'))
     if (!account.bipPath) throw new AppError(t('hardwareWallet.errors.missingBipPath'))
 
     const service = MainBlockchainServiceHelper.bsAggregator.blockchainServicesByName[account.blockchain]
+
     if (!hasLedger(service))
       throw new AppError(t('hardwareWallet.errors.blockchainNotSupported', { blockchain: account.blockchain }))
 
     const index = BSKeychainHelper.extractIndexFromPath(account.bipPath)
 
-    const hardwareAccount = await service.ledgerService.getAccount(this.#transport, index)
+    const hardwareAccount = await this.#enqueue<TBSAccount<TBSServiceName>>(() =>
+      service.ledgerService.getAccount(transport, index)
+    )
+
     if (hardwareAccount.address !== account.address) {
       throw new AppError(t('hardwareWallet.errors.accountIsNotHardware'))
     }
 
-    return this.#transport
+    return transport
   }
 
   static setupHandlers() {

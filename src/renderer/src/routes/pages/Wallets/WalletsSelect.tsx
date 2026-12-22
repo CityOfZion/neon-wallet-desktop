@@ -29,8 +29,8 @@ export const WalletsSelect = ({ wallets, value, onSelect }: TProps) => {
   return (
     <Select.Root value={value?.id} onValueChange={handleValueChange}>
       <Select.Trigger className="max-w-48 py-1.5">
-        <div className="flex min-w-0 flex-col gap-y-0.5 [&>span]:w-full [&>span]:truncate">
-          <span className="text-left text-xs text-gray-300">{t('title')}</span>
+        <div className="flex min-w-0 flex-col gap-y-0.5 text-left [&>span]:w-full [&>span]:truncate">
+          <span className="text-xs text-gray-300">{t('title')}</span>
           <Select.Value aria-label={value?.name} placeholder={t('placeholder')}>
             {value?.name}
           </Select.Value>

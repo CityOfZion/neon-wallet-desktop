@@ -183,9 +183,10 @@ export const SwapAssetsCard = ({ swapOrchestrator, state, balance, isLoadingBala
 
           <GreyAccountSelect
             blockchains={tokenToReceiveBlockchain ? [tokenToReceiveBlockchain] : undefined}
+            placement="dropdownEnd"
+            hideHardwareWalletInfo
             disabled={disabled || !hasAccountsToReceive}
             onSelect={handleSelectAccountToReceive}
-            placement="dropdownEnd"
           >
             <Button
               disabled={disabled || !hasAccountsToReceive}

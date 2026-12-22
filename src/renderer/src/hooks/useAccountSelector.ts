@@ -1,13 +1,15 @@
-import { type RefObject, useCallback } from 'react'
+import { useCallback } from 'react'
 
 import type { TBSServiceName } from '@cityofzion/bs-multichain'
+import { useStore } from 'react-redux'
 
 import { AccountHelper } from '@renderer/helpers/AccountHelper'
 import { SelectorHelper } from '@renderer/helpers/SelectorHelper'
 
+import type { TRootState } from '@renderer/types/redux'
 import { SharedAccountHelper } from '@shared/helpers/SharedAccountHelper'
 import type { TAccountHelperPredicateParams } from '@shared/types/helpers'
-import type { TAccount, TAccountWithWallet } from '@shared/types/store'
+import type { TAccount, TAccountWithWallet, TWallet } from '@shared/types/store'
 
 import { createAppSelector, useAppSelector } from './useRedux'
 
@@ -36,18 +38,6 @@ export const selectAccountsByBlockchains = (blockchains: TBSServiceName[]) =>
     }
   )
 
-export const selectAccount = (params: TAccountHelperPredicateParams) =>
-  createAppSelector(
-    [state => state.auth.data.applicationDataByLoginType, state => state.auth.memoryData.loginSession],
-    (applicationDataByLoginType, loginSession) => {
-      if (!loginSession?.type) return undefined
-
-      return applicationDataByLoginType[loginSession.type].wallets
-        .flatMap(wallet => wallet.accounts)
-        .find(SharedAccountHelper.predicate(params))
-    }
-  )
-
 const selectOwnAccounts = createAppSelector(
   [state => state.auth.data.applicationDataByLoginType, state => state.auth.memoryData.loginSession],
   (applicationDataByLoginType, loginSession) => {
@@ -61,16 +51,51 @@ const selectOwnAccounts = createAppSelector(
   }
 )
 
-const selectHasHardwareAccount = createAppSelector(
-  [state => state.auth.data.applicationDataByLoginType, state => state.auth.memoryData.loginSession],
-  (applicationDataByLoginType, loginSession) => {
-    if (!loginSession?.type) return false
+const selectIsHardwareWallet = (wallet?: TWallet) =>
+  createAppSelector(
+    [state => state.auth.data.applicationDataByLoginType, state => state.auth.memoryData.loginSession],
+    (applicationDataByLoginType, loginSession) => {
+      const loginSessionType = loginSession?.type
 
-    return applicationDataByLoginType[loginSession.type].wallets.some(wallet =>
-      wallet.accounts.some(account => account.type === 'hardware')
-    )
-  }
-)
+      if (!loginSessionType || !wallet) return false
+
+      return applicationDataByLoginType[loginSessionType].wallets.some(
+        ({ id, type }) => id === wallet.id && type === 'hardware'
+      )
+    }
+  )
+
+const selectIsConnectedHardwareWallet = (wallet?: TWallet) =>
+  createAppSelector(
+    [state => state.auth.data.applicationDataByLoginType, state => state.auth.memoryData.loginSession],
+    (applicationDataByLoginType, loginSession) => {
+      const loginSessionType = loginSession?.type
+
+      if (!loginSessionType || !wallet) return false
+
+      const storedWallet = applicationDataByLoginType[loginSessionType].wallets.find(({ id }) => id === wallet.id)
+
+      if (storedWallet?.type !== 'hardware') return false
+
+      return storedWallet.accounts.some(account => account.type === 'hardware')
+    }
+  )
+
+const selectIsDisconnectedHardwareWalletAccount = (account?: TAccount) =>
+  createAppSelector(
+    [state => state.auth.data.applicationDataByLoginType, state => state.auth.memoryData.loginSession],
+    (applicationDataByLoginType, loginSession) => {
+      const loginSessionType = loginSession?.type
+
+      if (!loginSessionType || !account) return false
+
+      const wallet = applicationDataByLoginType[loginSessionType].wallets.find(({ id }) => id === account.idWallet)
+
+      if (wallet?.type !== 'hardware') return false
+
+      return wallet.accounts.find(SharedAccountHelper.predicate(account))?.type !== 'hardware'
+    }
+  )
 
 const selectAccountsWithWallet = createAppSelector(
   [state => state.auth.data.applicationDataByLoginType, state => state.auth.memoryData.loginSession],
@@ -128,12 +153,6 @@ export const useAccountsByBlockchainsSelector = (blockchains: TBSServiceName[]) 
   return { accountsByBlockchains, accountsByBlockchainsRef }
 }
 
-export const useAccountSelector = (params: TAccountHelperPredicateParams) => {
-  const { value, ref } = useAppSelector(selectAccount(params))
-
-  return { account: value, accountRef: ref }
-}
-
 export const useOwnAccountsSelector = () => {
   const { value: ownAccounts, ref: ownAccountsRef } = useAppSelector(selectOwnAccounts)
 
@@ -152,10 +171,38 @@ export const useAccountsWithWalletSelector = () => {
   return { accountsWithWallet: value, accountsWithWalletRef: ref }
 }
 
-export const useHasHardwareAccountSelector = () => {
-  const selector: { value: boolean; ref: RefObject<boolean> } = useAppSelector(selectHasHardwareAccount)
+export const useIsHardwareWalletSelector = (wallet?: TWallet) => {
+  const { value, ref } = useAppSelector(selectIsHardwareWallet(wallet))
 
-  return { hasHardwareAccount: selector.value, hasHardwareAccountRef: selector.ref }
+  return { isHardwareWallet: value, isHardwareWalletRef: ref }
+}
+
+export const useIsDisconnectedHardwareWalletAccountSelector = (account?: TAccount) => {
+  const { value, ref } = useAppSelector(selectIsDisconnectedHardwareWalletAccount(account))
+
+  return { isDisconnectedHardwareWalletAccount: value, isDisconnectedHardwareWalletAccountRef: ref }
+}
+
+export const useCheckIsDisconnectedHardwareWalletAccount = () => {
+  const store = useStore<TRootState>()
+
+  const checkIsDisconnectedHardwareWalletAccount = useCallback(
+    (account: TAccount) => selectIsDisconnectedHardwareWalletAccount(account)(store.getState()),
+    [store]
+  )
+
+  return { checkIsDisconnectedHardwareWalletAccount }
+}
+
+export const useCheckIsConnectedHardwareWallet = () => {
+  const store = useStore<TRootState>()
+
+  const checkIsConnectedHardwareWallet = useCallback(
+    (wallet: TWallet) => selectIsConnectedHardwareWallet(wallet)(store.getState()),
+    [store]
+  )
+
+  return { checkIsConnectedHardwareWallet }
 }
 
 export const useAccountsWithWalletMapSelector = () => {

@@ -31,6 +31,7 @@ import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 import { UtilsHelper } from '@renderer/helpers/UtilsHelper'
 
+import { useAccountsSelector, useIsDisconnectedHardwareWalletAccountSelector } from '@renderer/hooks/useAccountSelector'
 import { useActions } from '@renderer/hooks/useActions'
 import { useLoginSessionSelector } from '@renderer/hooks/useAuthSelector'
 import { useBalance } from '@renderer/hooks/useBalances'
@@ -47,6 +48,7 @@ import TbPlus from '@renderer/assets/images/tb-plus.svg?react'
 import TbStepOut from '@renderer/assets/images/tb-step-out.svg?react'
 
 import { thunks } from '@renderer/store/thunks'
+import { SharedAccountHelper } from '@shared/helpers/SharedAccountHelper'
 import { AppError } from '@shared/helpers/SharedErrorHelper'
 import { TAccount } from '@shared/types/store'
 
@@ -79,6 +81,7 @@ export const SendPageContent = ({ account, recipientAddress }: TProps) => {
   const { t } = useTranslation('pages', { keyPrefix: 'send' })
   const { t: tCommon } = useTranslation('common')
   const { networkByBlockchain } = useSelectedNetworkByBlockchainSelector()
+  const { accounts } = useAccountsSelector()
   const { loginSessionRef } = useLoginSessionSelector()
   const { modalNavigate } = useModalNavigate()
   const { confirmAction } = useConfirmAction()
@@ -95,6 +98,14 @@ export const SendPageContent = ({ account, recipientAddress }: TProps) => {
     isTipChecked: false,
     isTipDisabled: true,
   })
+
+  const selectedAccount = useMemo(
+    () =>
+      actionData.selectedAccount ? accounts.find(SharedAccountHelper.predicate(actionData.selectedAccount)) : undefined,
+    [accounts, actionData.selectedAccount]
+  )
+
+  const { isDisconnectedHardwareWalletAccount } = useIsDisconnectedHardwareWalletAccountSelector(selectedAccount)
 
   const balanceQuery = useBalance(actionData.selectedAccount)
 
@@ -126,7 +137,7 @@ export const SendPageContent = ({ account, recipientAddress }: TProps) => {
   const isSubmitDisabled =
     !actionState.isValid ||
     actionState.isActing ||
-    !actionData.selectedAccount ||
+    !selectedAccount ||
     !!actionState.errors.recipients ||
     !service ||
     isCalculatingForm ||
@@ -142,8 +153,7 @@ export const SendPageContent = ({ account, recipientAddress }: TProps) => {
   const getSendFields = async () => {
     if (
       !loginSessionRef.current ||
-      !actionData.selectedAccount ||
-      !actionData.selectedAccount.encryptedKey ||
+      !selectedAccount?.encryptedKey ||
       !service ||
       actionState.errors.recipients !== undefined ||
       !actionState.changed.recipients ||
@@ -167,13 +177,13 @@ export const SendPageContent = ({ account, recipientAddress }: TProps) => {
       })
     }
 
-    const serviceAccount = await AccountHelper.getServiceAccount(actionData.selectedAccount)
+    const serviceAccount = await AccountHelper.getServiceAccount(selectedAccount)
     const memo = hasMemo(service) ? actionData.memo?.value : undefined
 
     return {
       service,
       serviceAccount,
-      selectedAccount: actionData.selectedAccount,
+      selectedAccount,
       intents,
       memo,
     }
@@ -255,7 +265,6 @@ export const SendPageContent = ({ account, recipientAddress }: TProps) => {
   }
 
   const handleMaxAmount = async (recipient: TSendRecipient) => {
-    const { selectedAccount } = actionData
     const encryptedKey = selectedAccount?.encryptedKey
     const encryptedPassword = loginSessionRef.current?.encryptedPassword
     const decimals = recipient.token?.token?.decimals
@@ -315,8 +324,11 @@ export const SendPageContent = ({ account, recipientAddress }: TProps) => {
       )
     } catch (error) {
       LoggerHelper.error(error, { where: 'SendPageContent', operation: 'calculateMaxAmount' })
+
       ToastHelper.error({
-        message: AppError.wrap(error, t('errors.calculateMaxAmount')).displayMessage,
+        message: isDisconnectedHardwareWalletAccount
+          ? tCommon('hardwareWallet.errors.hardwareWalletIsNotConnectOrUnlocked')
+          : AppError.wrap(error, t('errors.calculateMaxAmount')).displayMessage,
         id: 'send-calculate-max-amount-error',
       })
     } finally {
@@ -472,8 +484,16 @@ export const SendPageContent = ({ account, recipientAddress }: TProps) => {
         }
       } catch (error: any) {
         LoggerHelper.error(error, { where: 'SendPageContent', operation: 'calculateFee' })
+
         const appError = AppError.wrap(error, t('errors.feeError'))
-        ToastHelper.error({ message: appError.displayMessage, id: 'send-calculate-fee-error' })
+
+        ToastHelper.error({
+          message: isDisconnectedHardwareWalletAccount
+            ? tCommon('hardwareWallet.errors.hardwareWalletIsNotConnectOrUnlocked')
+            : appError.displayMessage,
+          id: 'send-calculate-fee-error',
+        })
+
         setError('fee', appError.displayMessage)
         setData({ fee: undefined })
       } finally {
@@ -484,7 +504,14 @@ export const SendPageContent = ({ account, recipientAddress }: TProps) => {
     handleCalculateFee()
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [balanceQuery.data, actionData.recipients, actionData.isTipChecked, tipAmount, actionData.memo?.value])
+  }, [
+    balanceQuery.data,
+    actionData.recipients,
+    actionData.isTipChecked,
+    tipAmount,
+    actionData.memo?.value,
+    selectedAccount,
+  ])
 
   useEffect(() => {
     if (!service || !isMainnetNetwork || !tipConfig) {

@@ -7,7 +7,9 @@ import { Separator } from '@renderer/components/Separator'
 import { StringHelper } from '@renderer/helpers/StringHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 
+import { useCheckIsConnectedHardwareWallet } from '@renderer/hooks/useAccountSelector'
 import { useModalNavigate, useModalState } from '@renderer/hooks/useModalRouter'
+import { usePressOnce } from '@renderer/hooks/usePressOnce'
 import { useDeleteWallet } from '@renderer/hooks/useWalletActions'
 import { useWalletsSelector } from '@renderer/hooks/useWalletSelector'
 
@@ -24,25 +26,38 @@ const DeleteWalletModal = () => {
   const { wallets } = useWalletsSelector()
   const { modalNavigateWrapper, modalErase } = useModalNavigate()
   const { deleteWallet } = useDeleteWallet()
+  const { checkIsConnectedHardwareWallet } = useCheckIsConnectedHardwareWallet()
 
-  const handleDelete = async () => {
+  const [isDeleting, startDelete] = usePressOnce(async () => {
     const isLastWallet = wallets.length === 1 && wallets[0].id === wallet.id
+
     if (isLastWallet) {
       ToastHelper.error({ message: t('deleteLastWalletError') })
     } else {
-      const isHardwareWalletConnected =
-        wallet.type === 'hardware' && wallet.accounts.some(account => account.type === 'hardware')
+      const hasOtherConnectedHardwareWallet = wallets.some(
+        otherWallet => otherWallet.id !== wallet.id && checkIsConnectedHardwareWallet(otherWallet)
+      )
 
-      if (isHardwareWalletConnected) await window.api.sendAsync('hardwareWallet:disconnect')
+      if (checkIsConnectedHardwareWallet(wallet) && !hasOtherConnectedHardwareWallet) {
+        await window.api.sendAsync('hardwareWallet:disconnect')
+      }
 
-      deleteWallet(wallet)
+      await deleteWallet(wallet)
     }
 
     modalErase()
-  }
+  })
 
   return (
-    <SideModalLayout heading={t('title')} headingIcon={<TbPencil aria-hidden className="text-neon" />} size="md">
+    <SideModalLayout
+      heading={t('title')}
+      headingIcon={<TbPencil aria-hidden className="text-neon" />}
+      size="md"
+      withBack={!isDeleting}
+      withErase={!isDeleting}
+      eraseOnEsc={!isDeleting}
+      eraseOnClickOutside={!isDeleting}
+    >
       <div className="flex h-full w-full flex-col items-center justify-between rounded-sm bg-gray-800 px-4 text-xs">
         <div className="flex flex-col items-center">
           <div className="bg-asphalt flex h-36 w-36 items-center justify-center rounded-full">
@@ -62,21 +77,25 @@ const DeleteWalletModal = () => {
           <span className="py-6 text-xs">{t('warning')}</span>
           <div className="flex w-full gap-2.5 px-6">
             <Button
-              flat
-              className="w-full"
-              variant="contained"
               label={t('cancel')}
-              onClick={modalNavigateWrapper(-1)}
+              variant="contained"
               colorSchema="gray"
-            />
-            <Button
-              flat
               className="w-full"
-              variant="outlined"
+              flat
+              disabled={isDeleting}
+              onClick={modalNavigateWrapper(-1)}
+            />
+
+            <Button
               label={t('delete')}
-              leftIcon={<TbTrash aria-hidden />}
+              variant="outlined"
               colorSchema="error"
-              onClick={() => handleDelete()}
+              className="w-full"
+              flat
+              loading={isDeleting}
+              iconsOnEdge={false}
+              leftIcon={<TbTrash aria-hidden />}
+              onClick={startDelete}
             />
           </div>
         </div>

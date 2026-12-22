@@ -5,9 +5,10 @@ import { NavigateOptions, To, useNavigate } from 'react-router'
 export const useNavigateReset = () => {
   const navigate = useNavigate()
 
-  const navigateReset = useCallback(
+  return useCallback(
     (to: To, options?: NavigateOptions) => {
       const idx = (window.history.state as { idx?: number })?.idx ?? 0
+      const steps = Math.min(idx, window.history.length - 1)
 
       const clearAndNavigate = () => {
         // Replace the entry at idx=0 with the target path, clearing back history
@@ -17,7 +18,7 @@ export const useNavigateReset = () => {
         navigate(to, options)
       }
 
-      if (idx === 0) {
+      if (steps <= 0) {
         clearAndNavigate()
         return
       }
@@ -28,10 +29,8 @@ export const useNavigateReset = () => {
       }
 
       window.addEventListener('popstate', handlePopState)
-      window.history.go(-idx)
+      window.history.go(-steps)
     },
     [navigate]
   )
-
-  return navigateReset
 }

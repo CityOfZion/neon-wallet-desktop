@@ -57,7 +57,7 @@ export const ExportFullTransactionInfo = ({
   return (
     <div className="relative mt-2 flex w-full flex-col gap-3">
       <div className="w-full rounded-sm bg-gray-800">
-        <div className="flex w-full flex-col items-center rounded-sm bg-gray-700/60 px-3.5">
+        <div className="flex w-full flex-col items-center rounded-sm bg-gray-700/60 px-4">
           <ActionStep
             title={
               readOnly ? (

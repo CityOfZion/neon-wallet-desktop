@@ -1,4 +1,13 @@
-import { ChangeEventHandler, forwardRef, useEffect, useId, useImperativeHandle, useRef } from 'react'
+import {
+  ChangeEventHandler,
+  ComponentProps,
+  forwardRef,
+  KeyboardEvent,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useRef,
+} from 'react'
 
 import { useTranslation } from 'react-i18next'
 
@@ -13,7 +22,7 @@ import MdContentPasteGo from '@renderer/assets/images/md-content-paste-go.svg?re
 import { IconButton } from './IconButton'
 import { Tooltip } from './Tooltip'
 
-type TProps = React.ComponentProps<'textarea'> & {
+type TProps = ComponentProps<'textarea'> & {
   containerClassName?: string
   errorMessage?: string
   error?: boolean
@@ -70,7 +79,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TProps>(
       setValue('')
     }
 
-    const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
       if (event.key === 'Enter') {
         event.preventDefault()
         event.stopPropagation()

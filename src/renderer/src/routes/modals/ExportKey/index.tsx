@@ -58,7 +58,7 @@ const ExportKeyModal = () => {
       <span className="px-9 pt-4 text-center text-xs text-gray-100">{t('subtitle')}</span>
       <div className="border-asphalt mt-8 flex justify-center rounded-md border-4">
         <div ref={ref} className="overflow-hidden rounded-sm">
-          <QRCodeSVG id="QRCode" size={174} value={decryptedKey} includeMargin />
+          <QRCodeSVG id="QRCode" size={174} value={decryptedKey} marginSize={4} />
         </div>
       </div>
 

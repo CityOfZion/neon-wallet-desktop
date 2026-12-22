@@ -29,12 +29,14 @@ export const AddressCell = ({ address, blockchain }: TContactAddress) => {
         {address}
 
         {isValidatingAddressOrDomainAddress && (
-          <Loader containerClassName="justify-start w-min ml-1" className="h-4 w-4" />
+          <Loader containerClassName="justify-start w-min ml-1" className="max-size-4 min-size-4 size-4" />
         )}
 
         <Tooltip title={tCommonGeneral('copy')}>
           <IconButton
             aria-label={tCommonGeneral('copy')}
+            size="xs"
+            compacted
             icon={<MdOutlineContentCopy className="text-neon" />}
             onClick={() => ClipboardHelper.write(address)}
             {...TestHelper.buildTestObject('copy-address-button')}

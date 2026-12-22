@@ -3,7 +3,9 @@ import { useOutletContext } from 'react-router'
 
 import { Button } from '@renderer/components/Button'
 import { ConnectionsTable } from '@renderer/components/ConnectionsTable'
+import { DisconnectedHardwareWalletTooltip } from '@renderer/components/DisconnectedHardwareWalletTooltip'
 
+import { useIsDisconnectedHardwareWalletAccountSelector } from '@renderer/hooks/useAccountSelector'
 import { useModalNavigate } from '@renderer/hooks/useModalRouter'
 import { useWalletConnectSessions } from '@renderer/hooks/useWalletConnectSessions'
 
@@ -22,6 +24,7 @@ const AccountConnections = () => {
   const { t } = useTranslation('pages', { keyPrefix: 'wallets.accountConnections' })
   const { modalNavigateWrapper } = useModalNavigate()
   const { account } = useOutletContext<TOutletContext>()
+  const { isDisconnectedHardwareWalletAccount } = useIsDisconnectedHardwareWalletAccountSelector(account)
   const sessionsQuery = useWalletConnectSessions([account])
 
   const sessions = sessionsQuery.data || []
@@ -29,16 +32,19 @@ const AccountConnections = () => {
   return (
     <AccountDetailsLayout
       actions={
-        <div className="flex items-center gap-2">
-          <span className="mr-2 text-gray-300">{t('totalConnections', { connections: sessions.length })}</span>
+        <div className="flex items-center gap-x-2">
+          <span className="text-gray-300">{t('totalConnections', { connections: sessions.length })}</span>
 
-          <Button
-            variant="text"
-            label={t('newConnection')}
-            leftIcon={<TbPlus aria-hidden />}
-            flat
-            onClick={modalNavigateWrapper('dapp-connection', { state: { account } })}
-          />
+          <DisconnectedHardwareWalletTooltip account={account}>
+            <Button
+              variant="text"
+              label={t('newConnection')}
+              leftIcon={<TbPlus aria-hidden />}
+              flat
+              disabled={isDisconnectedHardwareWalletAccount}
+              onClick={modalNavigateWrapper('dapp-connection', { state: { account } })}
+            />
+          </DisconnectedHardwareWalletTooltip>
 
           <Button
             variant="text"

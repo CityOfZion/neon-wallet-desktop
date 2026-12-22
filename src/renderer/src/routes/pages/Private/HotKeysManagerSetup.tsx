@@ -1,5 +1,7 @@
 import { useHotkeys } from 'react-hotkeys-hook'
 
+import { CrispHelper } from '@renderer/helpers/CrispHelper'
+
 import { useModalNavigate, useModalRouter } from '@renderer/hooks/useModalRouter'
 
 const HotKeysManagerSetup = () => {
@@ -19,7 +21,7 @@ const HotKeysManagerSetup = () => {
     modalNavigate('search')
   }
 
-  useHotkeys('ctrl+f', handleSearch, { enableOnFormTags: true })
+  useHotkeys('ctrl+f', handleSearch, { enableOnFormTags: true, enabled: () => !CrispHelper.isOpened })
 
   return null
 }

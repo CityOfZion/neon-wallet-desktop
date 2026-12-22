@@ -2,9 +2,11 @@ import { useTranslation } from 'react-i18next'
 import { match, P } from 'ts-pattern'
 
 import { Button } from '@renderer/components/Button'
+import { DisconnectedHardwareWalletTooltip } from '@renderer/components/DisconnectedHardwareWalletTooltip'
 import { Loader } from '@renderer/components/Loader'
 import { TokenItem } from '@renderer/components/TokenItem'
 
+import { useIsDisconnectedHardwareWalletAccountSelector } from '@renderer/hooks/useAccountSelector'
 import { useModalNavigate, useModalState } from '@renderer/hooks/useModalRouter'
 import { useStellarTrustlinesQuery } from '@renderer/hooks/useStellarTruslines'
 
@@ -20,6 +22,8 @@ const StellarTrustlines = () => {
   const { t: tCommonGeneral } = useTranslation('common', { keyPrefix: 'general' })
   const { stellarAccount } = useModalState<TModalState<'stellar-trustlines'>>()
   const { modalNavigateWrapper } = useModalNavigate()
+  const { isDisconnectedHardwareWalletAccount } = useIsDisconnectedHardwareWalletAccountSelector(stellarAccount)
+
   const trustlinesQuery = useStellarTrustlinesQuery(stellarAccount)
 
   return (
@@ -37,29 +41,38 @@ const StellarTrustlines = () => {
           .otherwise(() => (
             <ul className="mb-6 flex flex-col gap-2 overflow-auto">
               {trustlinesQuery.data?.map(trustline => (
-                <li key={`${trustline.token.symbol || trustline.token.name}-${trustline.token.hash}`}>
-                  <button
-                    aria-label={tCommonGeneral('edit')}
-                    className="bg-asphalt hover:bg-asphalt/60 focus:bg-asphalt/60 active:bg-asphalt/40 flex w-full min-w-0 cursor-pointer items-center gap-2 rounded p-2"
-                    onClick={modalNavigateWrapper('stellar-persist-trustlines', {
-                      state: { stellarAccount, token: trustline.token, limit: trustline.limit },
-                    })}
-                  >
-                    <TokenItem blockchain={stellarAccount.blockchain} token={trustline.token} />
+                <DisconnectedHardwareWalletTooltip
+                  key={`${trustline.token.symbol || trustline.token.name}-${trustline.token.hash}`}
+                  account={stellarAccount}
+                >
+                  <li>
+                    <button
+                      aria-label={tCommonGeneral('edit')}
+                      className="bg-asphalt hover:bg-asphalt/60 focus:bg-asphalt/60 active:bg-asphalt/40 flex w-full min-w-0 cursor-pointer items-center gap-x-2 rounded p-2 disabled:pointer-events-none disabled:opacity-50"
+                      disabled={isDisconnectedHardwareWalletAccount}
+                      onClick={modalNavigateWrapper('stellar-persist-trustlines', {
+                        state: { stellarAccount, token: trustline.token, limit: trustline.limit },
+                      })}
+                    >
+                      <TokenItem blockchain={stellarAccount.blockchain} token={trustline.token} />
 
-                    <TbPencil aria-hidden className="size-5" />
-                  </button>
-                </li>
+                      <TbPencil aria-hidden className="max-size-5 min-size-5 size-5" />
+                    </button>
+                  </li>
+                </DisconnectedHardwareWalletTooltip>
               ))}
             </ul>
           ))}
       </div>
 
-      <Button
-        label={t('addTrustlineButtonLabel')}
-        flat
-        onClick={modalNavigateWrapper('stellar-persist-trustlines', { state: { stellarAccount } })}
-      />
+      <DisconnectedHardwareWalletTooltip account={stellarAccount}>
+        <Button
+          label={t('addTrustlineButtonLabel')}
+          flat
+          disabled={isDisconnectedHardwareWalletAccount}
+          onClick={modalNavigateWrapper('stellar-persist-trustlines', { state: { stellarAccount } })}
+        />
+      </DisconnectedHardwareWalletTooltip>
     </SideModalLayout>
   )
 }
