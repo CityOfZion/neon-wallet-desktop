@@ -35,7 +35,7 @@ export const ConnectionsTable = forwardRef<HTMLDivElement, TConnectionsTableProp
       <div
         ref={ref}
         className={StyleHelper.mergeStyles(
-          'flex min-h-0 w-full min-w-0 grow flex-col overflow-auto pr-1 text-xs',
+          'flex min-h-0 w-full min-w-0 grow flex-col overflow-auto text-xs',
           className
         )}
       >

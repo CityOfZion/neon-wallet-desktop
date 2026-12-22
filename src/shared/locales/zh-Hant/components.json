@@ -51,16 +51,6 @@
   "chartCardList": {
     "title": "代幣價格"
   },
-  "claimGasButton": {
-    "balanceLessFee": "無法領取，餘額不足以支付網絡手續費！",
-    "buttonLabel": "領取 GAS",
-    "claimAmount": "領取 {{amount}} {{symbol}}",
-    "errorToGetUnclaimed": "無法獲取未領取金額",
-    "feeToClaim": "領取手續費：{{fee}} {{symbol}}",
-    "unclaimedLessFee": "可領取金額不足以支付網絡手續費，無法領取！",
-    "youDoNotHaveUnclaimed": "您沒有未領取的 {{symbol}}！",
-    "youHaveUnclaimed": "您有未領取的 {{symbol}}！"
-  },
   "commonScreenActions": {
     "connectButtonLabel": "連接",
     "discordLinkLabel": "加入我們的 Discord",
@@ -109,7 +99,12 @@
     "paste": "貼上"
   },
   "greyAccountSelect": {
+    "disconnectedHardwareWalletAccountSelectionMessage": "您的硬體錢包已中斷連線，請先連接",
     "empty": "沒有帳戶",
+    "hardwareWalletIcon": {
+      "connectedLabel": "已連接硬體錢包",
+      "disconnectedLabel": "硬體錢包已中斷連線"
+    },
     "placeholder": "選擇帳戶…"
   },
   "greyAmountInput": {
@@ -120,12 +115,27 @@
     "empty": "沒有代幣",
     "placeholder": "選擇代幣…"
   },
+  "hardwareWalletBadge": {
+    "connectedLabel": "已連接硬體錢包",
+    "disconnectedLabel": "硬體錢包已中斷連線"
+  },
   "mnemonicOrKeyAccountSelection": {
     "accountsLength": "找到 {{length}} 個地址",
     "alreadyExists": "已存在",
     "deselectAllButtonLabel": "取消全選",
     "noAccountsToImport": "未找到帳戶或帳戶已存在，請檢查您的輸入並稍後再試。",
     "selectAllButtonLabel": "全選"
+  },
+  "neo3ClaimGasBanner": {
+    "balanceLessFee": "無法領取，餘額不足以支付網絡手續費！",
+    "buttonLabel": "領取 GAS",
+    "claimAmount": "領取 {{amount}} {{symbol}}",
+    "connectHardwareWallet": "連接您的硬體錢包以領取 {{symbol}}。",
+    "errorToGetUnclaimed": "無法獲取未領取金額。",
+    "feeToClaim": "領取手續費：{{fee}} {{symbol}}。",
+    "unclaimedLessFee": "可領取金額不足以支付網絡手續費，無法領取！",
+    "youDoNotHaveUnclaimed": "您沒有未領取的 {{symbol}}！",
+    "youHaveUnclaimed": "您有未領取的 {{symbol}}！"
   },
   "neonMigrateSteps": {
     "inNeon": {
@@ -216,17 +226,18 @@
       },
       "copyAddressButtonLabel": "複製地址",
       "copyTxIdLabel": "複製交易 ID",
-      "invocationCountLabel": "調用",
+      "invocationCountLabel": "調用：{{ invocationCount }}",
       "networkFeeAmountLabel": "網絡手續費：{{ networkFeeAmount }}",
       "nftImageAltLabel": "NFT 圖片",
       "nftImageAltWithNameLabel": "NFT 圖片：{{ name }}",
       "nftLabel": "NFT",
-      "notificationCountLabel": "通知",
+      "notificationCountLabel": "通知：{{ notificationCount }}",
       "pendingDataLabel": "處理中…",
       "pendingTooltipLabel": "此交易正在處理中，請稍候",
       "systemFeeAmountLabel": "系統手續費：{{ systemFeeAmount }}",
       "totalAmountLabel": "總計：{{ totalAmount }}",
-      "txIdLabel": "交易 ID"
+      "txIdLabel": "交易 ID：",
+      "txIdTooltipLabel": "交易 ID：{{ txId }}"
     },
     "notFoundDescription": "進行一筆交易後會顯示在這裡",
     "notFoundTitle": "沒有可顯示的交易"

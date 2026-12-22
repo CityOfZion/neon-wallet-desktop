@@ -1,4 +1,8 @@
-import type { TStringHelperCapitalizeOptions, TStringHelperRemoveSpecialCharacterOptions } from '@shared/types/helpers'
+import type {
+  TStringHelperCapitalizeOptions,
+  TStringHelperFormatListOptions,
+  TStringHelperRemoveSpecialCharacterOptions,
+} from '@shared/types/helpers'
 
 export class StringHelper {
   static truncate(text: string, maxLength: number) {
@@ -33,6 +37,10 @@ export class StringHelper {
     const rest = text.slice(1)
 
     return `${text.charAt(0).toUpperCase()}${preserveRest ? rest : rest.toLowerCase()}`
+  }
+
+  static formatList(list: string[], { language, ...options }: TStringHelperFormatListOptions) {
+    return new Intl.ListFormat(language.value, { style: 'long', type: 'conjunction', ...options }).format(list)
   }
 
   static normalizeText(text: string) {

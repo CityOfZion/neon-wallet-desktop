@@ -1,8 +1,15 @@
+import { useId } from 'react'
+
+import { useTranslation } from 'react-i18next'
+
+import { RadioGroup } from '@renderer/components/RadioGroup'
 import { SkinCard } from '@renderer/components/SkinCard'
 
 import { SkinHelper } from '@renderer/helpers/SkinHelper'
 
+import { useIsHardwareWalletSelector } from '@renderer/hooks/useAccountSelector'
 import { useUnlockedSkinIdsSelector } from '@renderer/hooks/useUtilitySelector'
+import { useWalletByIdSelector } from '@renderer/hooks/useWalletSelector'
 
 import { TAccount, TSkin } from '@shared/types/store'
 
@@ -14,35 +21,62 @@ type TProps = {
 }
 
 export const SkinSelector = ({ label, selectedSkin, account, onSelectSkin }: TProps) => {
+  const { t } = useTranslation('modals', { keyPrefix: 'persistAccount.skinSelector' })
   const { unlockedSkinIds } = useUnlockedSkinIdsSelector()
+  const { walletById } = useWalletByIdSelector(account?.idWallet)
+  const { isHardwareWallet } = useIsHardwareWalletSelector(walletById)
+  const id = useId()
+
+  const isWatchAccount = account?.type === 'watch' && !isHardwareWallet
+
+  const radioGroupItemProps = {
+    withSeparator: false,
+    className: 'mx-auto size-fit',
+    contentClassName: 'p-0 hover:bg-transparent focus:bg-transparent active:bg-transparent',
+  }
+
+  const handleValueChange = (id: string) => {
+    onSelectSkin({ id, type: SkinHelper.isColorSkin(id) ? 'color' : 'local' })
+  }
 
   return (
-    <div>
-      <div className="my-4 text-xs font-bold text-gray-300 uppercase">{label}</div>
-      <div className="grid grid-cols-4 flex-wrap gap-4">
+    <div className="mt-4 flex flex-col gap-y-2">
+      <label htmlFor={id} className="text-xs font-bold text-gray-300 uppercase">
+        {label}
+      </label>
+
+      <RadioGroup.Group
+        id={id}
+        value={selectedSkin.id}
+        className="grid grid-cols-4 gap-4"
+        onValueChange={handleValueChange}
+      >
         {Array.from(SkinHelper.accountColorSkins.values()).map(skin => (
-          <button
+          <RadioGroup.Item
             key={skin.id}
-            className="w-fit"
-            onClick={() => onSelectSkin({ id: skin.id, type: 'color' })}
-            type="button"
+            aria-label={t(`names.${skin.id}`, { defaultValue: skin.color })}
+            value={skin.id}
+            {...radioGroupItemProps}
           >
             <SkinCard showCheck={selectedSkin.id === skin.id} color={skin.color} />
-          </button>
+          </RadioGroup.Item>
         ))}
 
-        {account?.type !== 'watch' &&
-          unlockedSkinIds.map(skinId => {
-            return (
-              <button key={skinId} onClick={() => onSelectSkin({ id: skinId, type: 'local' })} type="button">
-                <SkinCard
-                  showCheck={selectedSkin.id === skinId}
-                  component={SkinHelper.localSkins.get(skinId)?.component}
-                />
-              </button>
-            )
-          })}
-      </div>
+        {!isWatchAccount &&
+          unlockedSkinIds.map(skinId => (
+            <RadioGroup.Item
+              key={skinId}
+              aria-label={t(`names.${skinId}`, { defaultValue: skinId })}
+              value={skinId}
+              {...radioGroupItemProps}
+            >
+              <SkinCard
+                showCheck={selectedSkin.id === skinId}
+                component={SkinHelper.localSkins.get(skinId)?.component}
+              />
+            </RadioGroup.Item>
+          ))}
+      </RadioGroup.Group>
     </div>
   )
 }

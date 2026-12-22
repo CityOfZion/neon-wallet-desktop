@@ -18,6 +18,7 @@ export const BuyAndSellTokensAccordionAccounts = ({ isOpened, account }: TProps)
   const { t } = useTranslation('pages', { keyPrefix: 'buyAndSellTokens' })
   const { wallets: currentWallets } = useWalletsSelector()
 
+  const initial = { width: 0, opacity: 0, padding: 0, borderLeftWidth: 0 }
   const wallets = account ? currentWallets.filter(({ id }) => id === account.idWallet) : currentWallets
   const [firstWallet] = wallets
 
@@ -25,10 +26,10 @@ export const BuyAndSellTokensAccordionAccounts = ({ isOpened, account }: TProps)
     <motion.div
       id="buy-and-sell-tokens-accordion-accounts"
       aria-hidden={!isOpened}
-      initial={{ width: 0, opacity: 0 }}
-      animate={isOpened ? { width: 364, opacity: 1 } : { width: 0, opacity: 0 }}
+      initial={initial}
+      animate={isOpened ? { width: 364, opacity: 1, padding: 16, borderLeftWidth: 1 } : initial}
       transition={{ type: 'spring', duration: 0.4 }}
-      className="absolute right-0 z-10 -mr-4 h-full overflow-y-auto border-l border-gray-300/15 bg-gray-900 p-4 shadow-[-5px_0px_35px_0px_#1A202666]"
+      className="absolute right-0 z-10 -mr-4 h-full overflow-y-auto border-gray-300/15 bg-gray-900 shadow-[-5px_0px_35px_0px_#1A202666]"
     >
       <h3 className="text-xs text-gray-300 uppercase">{t('walletsAndAccountsContentTitle')}</h3>
 

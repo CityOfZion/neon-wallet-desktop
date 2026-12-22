@@ -437,9 +437,11 @@ export const Neo3NeoXBridgeContent = ({ account }: TProps) => {
               >
                 <GreyAccountSelect
                   selectedAccount={actionData.accountToUse.value}
-                  onSelect={handleSelectAccountToUse}
                   blockchains={actionData.tokenToUse.value ? [actionData.tokenToUse.value.blockchain] : undefined}
+                  triggerClassName="text-sm"
                   disabled={isAddressesDisabled}
+                  blockDisconnectedHardwareWalletAccountSelection
+                  onSelect={handleSelectAccountToUse}
                 />
               </ActionStep>
 
@@ -492,9 +494,10 @@ export const Neo3NeoXBridgeContent = ({ account }: TProps) => {
                     blockchains={
                       actionData.tokenToReceive.value ? [actionData.tokenToReceive.value.blockchain] : undefined
                     }
+                    placement="dropdownEnd"
+                    hideHardwareWalletInfo
                     disabled={!actionData.tokenToReceive.value}
                     onSelect={handleSelectAccountToReceive}
-                    placement="dropdownEnd"
                   >
                     <Button
                       variant="text"
@@ -593,13 +596,13 @@ export const Neo3NeoXBridgeContent = ({ account }: TProps) => {
             />
 
             <Button
-              className="mt-8 w-full max-w-[20rem]"
-              iconsOnEdge={false}
-              onClick={handleAct(handleSubmit)}
               label={t('form.bridgeButtonLabel')}
+              className="mt-8 w-full max-w-80"
+              iconsOnEdge={false}
               loading={actionState.isActing}
-              leftIcon={<TbReplace2 aria-hidden />}
               disabled={!isBridgeValid || actionState.isActing}
+              leftIcon={<TbReplace2 aria-hidden />}
+              onClick={handleAct(handleSubmit)}
             />
           </div>
         </div>

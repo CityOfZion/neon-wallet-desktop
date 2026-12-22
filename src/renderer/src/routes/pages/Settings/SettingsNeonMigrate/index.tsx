@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@renderer/components/Button'
 import { NeonMigrateSteps } from '@renderer/components/NeonMigrateSteps'
 
+import { ToastHelper } from '@renderer/helpers/ToastHelper'
+import { WindowHelper } from '@renderer/helpers/WindowHelper'
+
 import { useModalNavigate } from '@renderer/hooks/useModalRouter'
 
 import { SettingsLayout } from '@renderer/layouts/Settings'
@@ -13,8 +16,9 @@ const SettingsNeonMigratePage = () => {
   const { t } = useTranslation('pages', { keyPrefix: 'settings.settingsNeonMigrate' })
   const { modalNavigateWrapper } = useModalNavigate()
 
-  const openNeon2Click = () => {
-    window.open('neon2://open')
+  const handleOpenNeonWallet2 = () => {
+    ToastHelper.info({ message: t('checkNeonWallet2InstalledInfo'), duration: 8000 })
+    WindowHelper.open('neon2://open')
   }
 
   return (
@@ -44,7 +48,7 @@ const SettingsNeonMigratePage = () => {
           wide
           flat
           rightIcon={<TbExternalLink aria-hidden />}
-          onClick={openNeon2Click}
+          onClick={handleOpenNeonWallet2}
         />
       </div>
     </SettingsLayout>

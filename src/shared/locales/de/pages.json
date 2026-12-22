@@ -276,7 +276,7 @@
       }
     },
     "hardwareWalletManagerSetup": {
-      "requestingPermission": "Bitte bestätigen Sie auf Ihrem Ledger-Gerät"
+      "requestingPermission": "Bitte bestätigen Sie auf Ihrem Hardware-Gerät"
     },
     "walletConnectManagerSetup": {
       "autoAcceptErrorMessage": "WalletConnect-Anfrageverarbeitung fehlgeschlagen",
@@ -468,6 +468,7 @@
       "title": "Mobile App"
     },
     "settingsNeonMigrate": {
+      "checkNeonWallet2InstalledInfo": "Falls Neon Wallet (Version 2) nicht geöffnet wurde, stellen Sie sicher, dass es auf Ihrem Gerät installiert ist",
       "descriptionWhy": "Die Migration Ihres Neon 2 Wallets gibt Ihnen Zugriff auf eine breitere Palette unterstützter Assets und eine elegantere, verbesserte Benutzererfahrung, die die Verwaltung Ihrer Assets zum Kinderspiel macht!",
       "importButtonLabel": "Neon 2 Wallet importieren",
       "startProcessButtonLabel": "Prozess in Neon 2 starten",
@@ -600,34 +601,35 @@
     "exportKeyButtonLabel": "Schlüssel exportieren",
     "exportKeyTitle": "Schlüssel exportieren",
     "exportWalletTitle": "Wallet exportieren",
-    "hardwareWalletConnectBadge": "Hardware Wallet verbunden",
     "importButtonLabel": "Importieren",
     "neo3NeoXBridgeButtonLabel": "Bridge",
     "neo3VoteButtonLabel": "Abstimmung",
     "newWalletButtonLabel": "Neues Wallet",
-    "stellarTrustlineBanner": {
+    "stellarTrustlinesBanner": {
       "addButtonLabel": "{{symbol}} hinzufügen",
+      "connectHardwareWalletMessage_one": "Verbinde dein Hardware-Wallet, um eine {{symbols}}-Trustline hinzuzufügen",
+      "connectHardwareWalletMessage_other": "Verbinde dein Hardware-Wallet, um {{symbols}}-Trustlines hinzuzufügen",
       "message_one": "Füge eine {{symbols}}-Trustline hinzu, um diesen Token zu empfangen und zu halten",
       "message_other": "Füge {{symbols}}-Trustlines hinzu, um diese Token zu empfangen und zu halten"
     },
-    "stellarTrustlineButtonLabel": "Trustline",
+    "stellarTrustlinesButtonLabel": "Trustlines",
     "title": "Wallets"
   },
   "welcome": {
     "card1": {
-      "description": "Speichern, senden und empfangen Sie Ihre digitalen Assets einfach über mehrere Wallets hinweg",
+      "description": "Speichern, senden und empfangen Sie Ihre digitalen Assets einfach über mehrere Wallets hinweg.",
       "title": "Intuitiv"
     },
     "card2": {
-      "description": "Neon nutzt das Open-Source-WalletConnect-Protokoll, um Ihr Wallet sicher mit einem wachsenden Katalog von dApps zu verbinden",
+      "description": "Neon nutzt das Open-Source-WalletConnect-Protokoll, um Ihr Wallet sicher mit einem wachsenden Katalog von dApps zu verbinden.",
       "title": "Verbunden"
     },
     "card3": {
-      "description": "Die Verwaltung digitaler Assets war noch nie so einfach wie mit den Apps Neon Desktop, Mobile und Extension",
+      "description": "Die Verwaltung digitaler Assets war noch nie so einfach wie mit den Apps Neon Desktop, Mobile und Extension.",
       "title": "Flexibel"
     },
     "card4": {
-      "description": "Verbinden Sie sich einfach mit Ihrem Ledger Hardware Wallet, um Ihre Ethereum- und Neo-Assets mit höchsten Sicherheitsstandards zu verwalten",
+      "description": "Verbinden Sie sich einfach mit Ihrem Hardware Wallet, um Ihre Assets mit höchsten Sicherheitsstandards zu verwalten.",
       "title": "Integriert"
     },
     "continue": "Weiter",

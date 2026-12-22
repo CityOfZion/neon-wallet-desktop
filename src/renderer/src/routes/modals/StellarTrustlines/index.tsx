@@ -5,6 +5,7 @@ import { Button } from '@renderer/components/Button'
 import { Loader } from '@renderer/components/Loader'
 import { TokenItem } from '@renderer/components/TokenItem'
 
+import { useIsDisconnectedHardwareWalletAccountSelector } from '@renderer/hooks/useAccountSelector'
 import { useModalNavigate, useModalState } from '@renderer/hooks/useModalRouter'
 import { useStellarTrustlinesQuery } from '@renderer/hooks/useStellarTruslines'
 
@@ -20,6 +21,7 @@ const StellarTrustlines = () => {
   const { t: tCommonGeneral } = useTranslation('common', { keyPrefix: 'general' })
   const { stellarAccount } = useModalState<TModalState<'stellar-trustlines'>>()
   const { modalNavigateWrapper } = useModalNavigate()
+  const { isDisconnectedHardwareWalletAccount } = useIsDisconnectedHardwareWalletAccountSelector(stellarAccount)
   const trustlinesQuery = useStellarTrustlinesQuery(stellarAccount)
 
   return (
@@ -40,7 +42,8 @@ const StellarTrustlines = () => {
                 <li key={`${trustline.token.symbol || trustline.token.name}-${trustline.token.hash}`}>
                   <button
                     aria-label={tCommonGeneral('edit')}
-                    className="bg-asphalt hover:bg-asphalt/60 focus:bg-asphalt/60 active:bg-asphalt/40 flex w-full min-w-0 cursor-pointer items-center gap-2 rounded p-2"
+                    className="bg-asphalt hover:bg-asphalt/60 focus:bg-asphalt/60 active:bg-asphalt/40 flex w-full min-w-0 cursor-pointer items-center gap-x-2 rounded p-2 disabled:pointer-events-none disabled:opacity-50"
+                    disabled={isDisconnectedHardwareWalletAccount}
                     onClick={modalNavigateWrapper('stellar-persist-trustlines', {
                       state: { stellarAccount, token: trustline.token, limit: trustline.limit },
                     })}
@@ -58,6 +61,7 @@ const StellarTrustlines = () => {
       <Button
         label={t('addTrustlineButtonLabel')}
         flat
+        disabled={isDisconnectedHardwareWalletAccount}
         onClick={modalNavigateWrapper('stellar-persist-trustlines', { state: { stellarAccount } })}
       />
     </SideModalLayout>

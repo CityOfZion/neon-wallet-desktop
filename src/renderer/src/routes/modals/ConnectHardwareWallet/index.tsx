@@ -38,11 +38,11 @@ const ConnectHardwareWalletModal = () => {
   }
 
   useMountUnsafe(() => {
-    handleConnect()
+    void handleConnect()
   }, 500)
 
   return (
-    <CenterModalLayout contentClassName="flex flex-col items-center justify-between" size="lg">
+    <CenterModalLayout contentClassName="flex flex-col items-center justify-between my-0 gap-y-8" size="lg">
       <div className="flex flex-col items-center">
         <NeonWalletFullImage aria-hidden />
 
@@ -55,7 +55,7 @@ const ConnectHardwareWalletModal = () => {
 
       {status === 'not-connected' && (
         <AlertErrorBanner
-          className="py-5s gap-2.5 text-sm"
+          className="gap-2.5 py-5 text-sm"
           message={t('notConnectedMessage')}
           icon={<TbX aria-hidden />}
         />

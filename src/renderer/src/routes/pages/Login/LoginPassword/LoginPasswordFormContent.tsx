@@ -76,11 +76,12 @@ export const LoginPasswordFormContent = () => {
         </div>
 
         <Link
-          to="/forgotten-password/form"
           label={t('forgotPassword')}
+          to="/forgotten-password/form"
           colorSchema="neon"
           variant="text-slim"
-          className="mx-auto mt-2 w-fit p-4"
+          className="mx-auto mt-2 mb-8 w-fit"
+          clickableProps={{ className: 'p-4' }}
           {...TestHelper.buildTestObject('login-forgot-password')}
         />
       </div>

@@ -17,6 +17,7 @@
   "addAddress": {
     "addressComplete": "地址完成！",
     "addressOrDomain": "地址或 NS 網域",
+    "addressOrDomainPlaceholder": "輸入地址或 NS 網域…",
     "blockchain": "區塊鏈",
     "editTitle": "編輯地址",
     "errorNoBlockchainSelected": "尚未選擇區塊鏈",
@@ -33,6 +34,7 @@
       "profileNameIsTooLong": "設定檔名稱過長"
     },
     "inputLabel": "設定檔名稱",
+    "inputPlaceholder": "輸入設定檔名稱…",
     "title": "新增網路設定檔"
   },
   "autoUpdate": {
@@ -124,7 +126,7 @@
   },
   "connectHardwareWallet": {
     "connectedMessage": "已偵測到您的硬體錢包！正在開啟錢包…",
-    "description": "連接後，您的 Ledger 錢包將新增至錢包列表",
+    "description": "連接後，您的硬體錢包將新增至錢包列表",
     "notConnectedMessage": "找不到硬體錢包！請檢查連線並重新搜尋",
     "searchAgainButtonLabel": "重新搜尋",
     "searchingLabel": "搜尋中",
@@ -350,7 +352,8 @@
       "errorMessage": "匯出 CSV 時發生錯誤。請再試一次。",
       "exportButtonLabel": "匯出您的 CSV",
       "infoLabel": "要匯出的帳戶",
-      "selectedFolderPathInputLabel": "您想將 csv 檔案儲存在哪裡？"
+      "selectedFolderPathInputLabel": "您想將 csv 檔案儲存在哪裡？",
+      "selectedFolderPathInputPlaceholder": "選擇資料夾…"
     },
     "info": {
       "addressPlaceholder": "選擇一個地址",
@@ -657,6 +660,19 @@
     "nextButtonLabel": "下一步",
     "saveButtonLabel": "儲存",
     "selectBlockchainDescription": "請選擇您想要用於此帳戶的區塊鏈。",
+    "skinSelector": {
+      "names": {
+        "blue": "藍色",
+        "coz-face-december-2024": "COZ 頭像（2024 年 12 月）",
+        "green": "綠色",
+        "lightBlue": "淺藍色",
+        "magenta": "洋紅色",
+        "neo-christmas-2024": "Neo 聖誕節（2024）",
+        "orange": "橙色",
+        "purple": "紫色",
+        "yellow": "黃色"
+      }
+    },
     "skinSelectorLabel": "選擇帳戶主題",
     "subtitleCreate": "建立帳戶很簡單，只需給它命名並選擇顏色即可完成！",
     "titleCreate": "建立新帳戶",

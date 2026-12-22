@@ -39,14 +39,14 @@
     {
       "id": "buy",
       "label": "Token kaufen",
-      "nonVerbs": ["token", "kauf", "krypto", "on rampe", "rampen"],
-      "verbs": ["kaufen", "erwerben", "rampe", "krypto"]
+      "nonVerbs": ["token", "kauf", "krypto", "on rampe", "rampen", "on-ramp", "on ramp"],
+      "verbs": ["kaufen", "erwerben", "rampe", "krypto", "ramp"]
     },
     {
       "id": "sell",
       "label": "Token verkaufen",
-      "nonVerbs": ["token", "off rampe", "rampen", "krypto"],
-      "verbs": ["verkaufen", "handeln", "liquidieren", "empfangen", "rampe", "krypto"]
+      "nonVerbs": ["token", "off rampe", "rampen", "krypto", "off-ramp", "off ramp"],
+      "verbs": ["verkaufen", "handeln", "liquidieren", "empfangen", "rampe", "krypto", "ramp"]
     },
     {
       "id": "neo3Vote",

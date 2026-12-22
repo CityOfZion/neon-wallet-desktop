@@ -81,7 +81,7 @@ export const ContentLayout = ({
       >
         <header
           className={StyleHelper.mergeStyles(
-            'relative flex min-h-16 items-center justify-between gap-x-4',
+            'relative flex h-16 max-h-16 min-h-16 items-center justify-between gap-x-4',
             headerClassName
           )}
         >

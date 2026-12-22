@@ -38,12 +38,12 @@ export const CommonScreenActions = ({ children, className, ...props }: TProps) =
   return (
     <div className={StyleHelper.mergeStyles('flex h-full gap-x-2', className)} {...props}>
       <Button
-        variant="card"
-        leftIcon={<TbSearch aria-hidden />}
         label={t('searchButtonLabel')}
-        className="my-auto h-fit min-w-36"
+        variant="card"
         colorSchema="neon"
+        className="my-auto h-fit min-w-36"
         iconsOnEdge={false}
+        leftIcon={<TbSearch aria-hidden />}
         onClick={modalNavigateWrapper('search')}
         {...TestHelper.buildTestObject('search-button')}
       />

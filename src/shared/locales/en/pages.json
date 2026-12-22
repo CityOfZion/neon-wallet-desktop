@@ -22,7 +22,7 @@
     },
     "restartButtonLabel": "Restart",
     "sellTokensTabLabel": "Sell tokens",
-    "title": "Buy & Sell Tokens",
+    "title": "Buy & Sell tokens",
     "walletsAndAccountsButtonLabel": "Wallets & Accounts",
     "walletsAndAccountsClosedButtonLabel": "Wallets & Accounts are closed",
     "walletsAndAccountsContentTitle": "Your wallet(s) & account(s)",
@@ -276,7 +276,7 @@
       }
     },
     "hardwareWalletManagerSetup": {
-      "requestingPermission": "Please confirm on your Ledger device"
+      "requestingPermission": "Please confirm on your hardware device"
     },
     "walletConnectManagerSetup": {
       "autoAcceptErrorMessage": "WalletConnect request processing failed",
@@ -468,6 +468,7 @@
       "title": "Mobile App"
     },
     "settingsNeonMigrate": {
+      "checkNeonWallet2InstalledInfo": "If Neon Wallet (2 version) didn't open, make sure it's installed on your device",
       "descriptionWhy": "Migrating your Neon 2 wallet will give you access to a broader range of supported assets, and a sleeker, improved user experience that will make the management of your assets a breeze!",
       "importButtonLabel": "Import your Neon 2 wallet",
       "startProcessButtonLabel": "Start the process in Neon 2",
@@ -600,34 +601,35 @@
     "exportKeyButtonLabel": "Export key",
     "exportKeyTitle": "Export key",
     "exportWalletTitle": "Export wallet",
-    "hardwareWalletConnectBadge": "Hardware wallet connected",
     "importButtonLabel": "Import",
     "neo3NeoXBridgeButtonLabel": "Bridge",
     "neo3VoteButtonLabel": "Vote",
     "newWalletButtonLabel": "New wallet",
-    "stellarTrustlineBanner": {
+    "stellarTrustlinesBanner": {
       "addButtonLabel": "Add {{symbol}}",
+      "connectHardwareWalletMessage_one": "Connect your hardware wallet to add a {{symbols}} trustline",
+      "connectHardwareWalletMessage_other": "Connect your hardware wallet to add {{symbols}} trustlines",
       "message_one": "Add a {{symbols}} trustline to receive and hold this token",
       "message_other": "Add {{symbols}} trustlines to receive and hold these tokens"
     },
-    "stellarTrustlineButtonLabel": "Trustline",
+    "stellarTrustlinesButtonLabel": "Trustlines",
     "title": "Wallets"
   },
   "welcome": {
     "card1": {
-      "description": "Easily store, send and receive your digital assets across multiple wallets",
+      "description": "Easily store, send and receive your digital assets across multiple wallets.",
       "title": "Intuitive"
     },
     "card2": {
-      "description": "Neon uses the open-source WalletConnect protocol to securely connect your wallet to a growing catalogue of dApps",
+      "description": "Neon uses the open-source WalletConnect protocol to securely connect your wallet to a growing catalogue of dApps.",
       "title": "Connected"
     },
     "card3": {
-      "description": "Digital asset management has never been easier using the Neon Desktop, Mobile and Extension apps",
+      "description": "Digital asset management has never been easier using the Neon Desktop, Mobile and Extension apps.",
       "title": "Flexible"
     },
     "card4": {
-      "description": "Simply connect to your Ledger hardware wallet to control your Ethereum and Neo assets, using the highest security standards",
+      "description": "Simply connect to your hardware wallet to control your assets, using the highest security standards.",
       "title": "Integrated"
     },
     "continue": "Continue",
@@ -681,13 +683,13 @@
         "confirmPasswordPlaceholder": "Confirm your password…",
         "formTitleImportWallet": "Please confirm your password to proceed",
         "formTitleNewWallet": "Please choose a location to save the file containing your mnemonic and confirm your password to proceed",
-        "label": "Confirm Password",
+        "label": "Confirm password",
         "selectedFilePathLabel": "Selected file path",
         "selectedFilePathPlaceholder": "Selected file path…"
       },
       "passwordStep": {
         "formTitle": "Please create a password to secure your wallet",
-        "label": "Create Password",
+        "label": "Create password",
         "passwordError": "Password must be at least {{length}} characters long",
         "passwordLabel": "Password",
         "passwordPlaceholder": "Create a password…"

@@ -17,6 +17,7 @@
   "addAddress": {
     "addressComplete": "Adresse vollständig!",
     "addressOrDomain": "Adresse oder NS-Domain",
+    "addressOrDomainPlaceholder": "Adresse oder NS-Domain eingeben…",
     "blockchain": "Blockchain",
     "editTitle": "Adresse bearbeiten",
     "errorNoBlockchainSelected": "Keine Blockchain ausgewählt",
@@ -33,6 +34,7 @@
       "profileNameIsTooLong": "Profilname ist zu lang"
     },
     "inputLabel": "Profilname",
+    "inputPlaceholder": "Profilnamen eingeben…",
     "title": "Neues Netzwerkprofil hinzufügen"
   },
   "autoUpdate": {
@@ -124,7 +126,7 @@
   },
   "connectHardwareWallet": {
     "connectedMessage": "Ihr Hardware Wallet erkannt! Öffne Ihr Wallet…",
-    "description": "Nach der Verbindung wird Ihr Ledger Wallet zur Wallets-Liste hinzugefügt",
+    "description": "Nach der Verbindung wird Ihr Hardware-Wallet zur Wallets-Liste hinzugefügt",
     "notConnectedMessage": "Kein Hardware Wallet gefunden! Bitte überprüfen Sie Ihre Verbindung und suchen Sie erneut",
     "searchAgainButtonLabel": "Erneut suchen",
     "searchingLabel": "Suche läuft",
@@ -350,7 +352,8 @@
       "errorMessage": "Beim Versuch, Ihre CSV zu exportieren, ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
       "exportButtonLabel": "CSV exportieren",
       "infoLabel": "Zu exportierendes Konto",
-      "selectedFolderPathInputLabel": "Wo möchten Sie Ihre CSV-Datei speichern?"
+      "selectedFolderPathInputLabel": "Wo möchten Sie Ihre CSV-Datei speichern?",
+      "selectedFolderPathInputPlaceholder": "Ordner auswählen…"
     },
     "info": {
       "addressPlaceholder": "Adresse auswählen",
@@ -657,6 +660,19 @@
     "nextButtonLabel": "Weiter",
     "saveButtonLabel": "Speichern",
     "selectBlockchainDescription": "Bitte wählen Sie aus, welche Chain Sie für dieses Konto verwenden möchten.",
+    "skinSelector": {
+      "names": {
+        "blue": "Blau",
+        "coz-face-december-2024": "COZ-Gesicht (Dezember 2024)",
+        "green": "Grün",
+        "lightBlue": "Hellblau",
+        "magenta": "Magenta",
+        "neo-christmas-2024": "Neo-Weihnachten (2024)",
+        "orange": "Orange",
+        "purple": "Lila",
+        "yellow": "Gelb"
+      }
+    },
     "skinSelectorLabel": "Wählen Sie ein Konto-Design aus",
     "subtitleCreate": "Ein Konto zu erstellen ist einfach, geben Sie ihm einfach einen Namen und wählen Sie unten eine Farbe aus und schon sind Sie fertig!",
     "titleCreate": "Neues Konto erstellen",

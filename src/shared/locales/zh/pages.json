@@ -276,7 +276,7 @@
       }
     },
     "hardwareWalletManagerSetup": {
-      "requestingPermission": "请在您的 Ledger 设备上确认"
+      "requestingPermission": "请在您的硬件设备上确认"
     },
     "walletConnectManagerSetup": {
       "autoAcceptErrorMessage": "钱包连接请求处理失败",
@@ -468,6 +468,7 @@
       "title": "移动应用"
     },
     "settingsNeonMigrate": {
+      "checkNeonWallet2InstalledInfo": "如果 Neon Wallet（2 版本）未打开，请确认您的设备上已安装该应用",
       "descriptionWhy": "迁移您的Neon 2钱包将让您访问更多支持的资产，并获得更流畅、更优质的用户体验，让资产管理变得轻松！",
       "importButtonLabel": "导入您的Neon 2钱包",
       "startProcessButtonLabel": "在Neon 2中开始迁移",
@@ -600,34 +601,35 @@
     "exportKeyButtonLabel": "导出密钥",
     "exportKeyTitle": "导出密钥",
     "exportWalletTitle": "导出钱包",
-    "hardwareWalletConnectBadge": "硬件钱包已连接",
     "importButtonLabel": "导入",
     "neo3NeoXBridgeButtonLabel": "跨链",
     "neo3VoteButtonLabel": "投票",
     "newWalletButtonLabel": "新钱包",
-    "stellarTrustlineBanner": {
+    "stellarTrustlinesBanner": {
       "addButtonLabel": "添加 {{symbol}}",
+      "connectHardwareWalletMessage_one": "连接您的硬件钱包以添加 {{symbols}} 信任线",
+      "connectHardwareWalletMessage_other": "连接您的硬件钱包以添加 {{symbols}} 信任线",
       "message_one": "添加 {{symbols}} 信任线以接收和持有此代币",
       "message_other": "添加 {{symbols}} 信任线以接收和持有这些代币"
     },
-    "stellarTrustlineButtonLabel": "信任线",
+    "stellarTrustlinesButtonLabel": "信任线",
     "title": "钱包"
   },
   "welcome": {
     "card1": {
-      "description": "轻松管理、发送和接收您的数字资产，支持多钱包操作",
+      "description": "轻松管理、发送和接收您的数字资产，支持多钱包操作。",
       "title": "直观"
     },
     "card2": {
-      "description": "Neon使用开源的WalletConnect协议，安全地将您的钱包连接到不断增长的dApp目录",
+      "description": "Neon使用开源的WalletConnect协议，安全地将您的钱包连接到不断增长的dApp目录。",
       "title": "连接"
     },
     "card3": {
-      "description": "通过 Neon Desktop、Mobile 和 Extension 应用，数字资产管理从未如此简单",
+      "description": "通过 Neon Desktop、Mobile 和 Extension 应用，数字资产管理从未如此简单。",
       "title": "灵活"
     },
     "card4": {
-      "description": "只需连接您的Ledger硬件钱包，即可用最高安全标准管理您的以太坊和Neo资产",
+      "description": "只需连接您的硬件钱包，即可用最高安全标准管理您的资产。",
       "title": "集成"
     },
     "continue": "继续",

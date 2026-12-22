@@ -57,7 +57,7 @@
     "errors": {
       "accountIsNotHardware": "所选账户不是硬件钱包账户。",
       "accountsNotFound": "无法识别硬件钱包区块链。请确保已打开受支持的应用程序。",
-      "blockchainNotSupported": "区块链不支持硬件钱包。",
+      "blockchainNotSupported": "区块链 {{blockchain}} 不支持硬件钱包。",
       "disconnectFirst": "必须先断开硬件钱包的连接，然后再重新连接。",
       "hardwareWalletIsNotConnectOrUnlocked": "硬件钱包未连接或已锁定，请验证您的设备并重试。",
       "hardwareWalletNotFound": "未连接硬件钱包。",
@@ -68,7 +68,7 @@
   "synonyms": {
     "acquire": ["获得", "得到"],
     "add": ["追加", "包括", "增加", "总和"],
-    "buy": ["购买", "获得"],
+    "buy": ["购买", "获得", "入金", "on-ramp", "on ramp"],
     "connect": ["链接", "加入", "联合", "关联"],
     "connection": ["链接", "关联", "关系"],
     "create": ["生产", "建立", "制作", "生成"],
@@ -86,7 +86,7 @@
     "restore": ["重建", "再生"],
     "save": ["保存", "保持", "存储", "节约"],
     "secure": ["确保", "保证", "安全", "不可侵犯", "无畏", "保险", "保护"],
-    "sell": ["市场", "交易"],
+    "sell": ["市场", "交易", "出金", "off-ramp", "off ramp"],
     "send": ["传输", "运送", "交付", "提交"],
     "swap": ["交换", "切换"],
     "trade": ["交换", "易货", "切换", "商品", "生意", "交易"],
@@ -96,8 +96,8 @@
   "wallet": {
     "encryptedName": "加密钱包",
     "firstWalletName": "我的第一个钱包",
+    "hardwareWalletName": "{{blockchain}} 硬件钱包",
     "importedName": "已导入钱包",
-    "ledgerName": "{{blockchain}} Ledger 钱包",
     "migratedAccountLabel": "已迁移账户",
     "migratedWalletName": "已迁移钱包",
     "mnemonicWalletName": "助记词钱包",

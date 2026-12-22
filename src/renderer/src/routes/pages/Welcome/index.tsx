@@ -36,7 +36,11 @@ const WelcomePage = () => {
     >
       <ul className="mt-14 flex grow gap-x-12">
         <li>
-          <WelcomeCard image={<NeonPageImage />} title={t('card1.title')} description={t('card1.description')} />
+          <WelcomeCard
+            image={<NeonPageImage aria-hidden />}
+            title={t('card1.title')}
+            description={t('card1.description')}
+          />
         </li>
 
         <li>
@@ -48,11 +52,19 @@ const WelcomePage = () => {
         </li>
 
         <li>
-          <WelcomeCard image={<GetAppImage />} title={t('card3.title')} description={t('card3.description')} />
+          <WelcomeCard
+            image={<GetAppImage aria-hidden />}
+            title={t('card3.title')}
+            description={t('card3.description')}
+          />
         </li>
 
         <li>
-          <WelcomeCard image={<LedgerLogo />} title={t('card4.title')} description={t('card4.description')} />
+          <WelcomeCard
+            image={<LedgerLogo aria-hidden />}
+            title={t('card4.title')}
+            description={t('card4.description')}
+          />
         </li>
       </ul>
 
@@ -61,7 +73,7 @@ const WelcomePage = () => {
           to="/login/password"
           label={t('continue')}
           variant="contained"
-          className="mt-8 w-[230px]"
+          className="mt-8 w-58"
           iconsOnEdge={false}
           rightIcon={<TbArrowRight aria-hidden />}
           {...TestHelper.buildTestObject('welcome-continue')}

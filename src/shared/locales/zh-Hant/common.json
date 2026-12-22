@@ -57,7 +57,7 @@
     "errors": {
       "accountIsNotHardware": "所選帳戶不是硬體錢包帳戶。",
       "accountsNotFound": "無法辨識硬體錢包區塊鏈。請確保已開啟受支援的應用程式。",
-      "blockchainNotSupported": "區塊鏈不支援硬體錢包。",
+      "blockchainNotSupported": "區塊鏈 {{blockchain}} 不支援硬體錢包。",
       "disconnectFirst": "必須先斷開硬體錢包的連接，然後再重新連接。",
       "hardwareWalletIsNotConnectOrUnlocked": "硬體錢包未連接或已鎖定，請驗證您的裝置並重試。",
       "hardwareWalletNotFound": "未連接硬體錢包。",
@@ -68,7 +68,7 @@
   "synonyms": {
     "acquire": ["獲得", "得到"],
     "add": ["追加", "包括", "增加", "總和"],
-    "buy": ["購買", "獲得"],
+    "buy": ["購買", "獲得", "入金", "on-ramp", "on ramp"],
     "connect": ["鏈接", "加入", "聯合", "關聯"],
     "connection": ["鏈接", "關聯", "關係"],
     "create": ["生產", "建立", "製作", "生成"],
@@ -86,7 +86,7 @@
     "restore": ["重建", "再生"],
     "save": ["保存", "保持", "存儲", "節約"],
     "secure": ["確保", "保證", "安全", "不可侵犯", "無畏", "保險", "保護"],
-    "sell": ["市場", "交易"],
+    "sell": ["市場", "交易", "出金", "off-ramp", "off ramp"],
     "send": ["傳輸", "運送", "交付", "提交"],
     "swap": ["交換", "切換"],
     "trade": ["交換", "易貨", "切換", "商品", "生意", "交易"],
@@ -96,8 +96,8 @@
   "wallet": {
     "encryptedName": "加密錢包",
     "firstWalletName": "我的第一個錢包",
+    "hardwareWalletName": "{{blockchain}} 硬體錢包",
     "importedName": "已導入錢包",
-    "ledgerName": "{{blockchain}} Ledger 錢包",
     "migratedAccountLabel": "已遷移帳戶",
     "migratedWalletName": "已遷移錢包",
     "mnemonicWalletName": "助記詞錢包",

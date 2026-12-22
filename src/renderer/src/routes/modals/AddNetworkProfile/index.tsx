@@ -76,6 +76,7 @@ const AddNetworkProfileModal = () => {
       <form className="flex grow flex-col gap-y-5" onSubmit={handleAct(handleSubmit)}>
         <Input
           label={t('inputLabel')}
+          placeholder={t('inputPlaceholder')}
           value={actionData.name}
           onChange={setDataFromEventWrapper('name')}
           maxLength={NAME_MAX_LENGTH}

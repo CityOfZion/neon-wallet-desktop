@@ -24,10 +24,19 @@ const selectWallets = createAppSelector(
   }
 )
 
+const selectWalletById = (id?: string) =>
+  createAppSelector([selectWallets], wallets => wallets.find(wallet => wallet.id === id))
+
 export const useWalletsSelector = () => {
   const { value, ref } = useAppSelector(selectWallets)
 
   return { wallets: value, walletsRef: ref }
+}
+
+export const useWalletByIdSelector = (id?: string) => {
+  const { value, ref } = useAppSelector(selectWalletById(id))
+
+  return { walletById: value, walletByIdRef: ref }
 }
 
 export const useWalletsMapSelector = () => {

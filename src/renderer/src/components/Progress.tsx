@@ -5,7 +5,7 @@ import * as ProgressPrimitive from '@radix-ui/react-progress'
 import { StyleHelper } from '@renderer/helpers/StyleHelper'
 
 const Progress = React.forwardRef<
-  React.ElementRef<typeof ProgressPrimitive.Root>,
+  React.ComponentRef<typeof ProgressPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>
 >(({ className, value, ...props }, ref) => (
   <ProgressPrimitive.Root

@@ -73,9 +73,10 @@ export const SwapSourceCard = ({ swapOrchestrator, accountToUse, initialAccount,
       >
         <GreyAccountSelect
           selectedAccount={accountToUse}
-          onSelect={handleSelectAccountToUse}
           blockchains={supportedBlockchains}
           disabled={disabled}
+          blockDisconnectedHardwareWalletAccountSelection
+          onSelect={handleSelectAccountToUse}
         />
       </ActionStep>
     </div>

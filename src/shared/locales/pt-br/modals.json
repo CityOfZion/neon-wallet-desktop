@@ -17,6 +17,7 @@
   "addAddress": {
     "addressComplete": "Endereço completo!",
     "addressOrDomain": "Endereço ou domínio NS",
+    "addressOrDomainPlaceholder": "Digite o endereço ou domínio NS…",
     "blockchain": "Blockchain",
     "editTitle": "Editar endereço",
     "errorNoBlockchainSelected": "Nenhum blockchain selecionado",
@@ -33,6 +34,7 @@
       "profileNameIsTooLong": "Nome do perfil é muito longo"
     },
     "inputLabel": "Nome do perfil",
+    "inputPlaceholder": "Digite o nome do perfil…",
     "title": "Adicionar novo perfil de rede"
   },
   "autoUpdate": {
@@ -124,7 +126,7 @@
   },
   "connectHardwareWallet": {
     "connectedMessage": "Detectamos sua carteira de hardware! Abrindo sua carteira…",
-    "description": "Uma vez conectada, sua Carteira Ledger será adicionada à lista de Carteiras",
+    "description": "Uma vez conectada, sua carteira de hardware será adicionada à lista de Carteiras",
     "notConnectedMessage": "Nenhuma carteira de hardware encontrada! Por favor, verifique sua conexão e procure novamente",
     "searchAgainButtonLabel": "Procurar novamente",
     "searchingLabel": "Procurando",
@@ -303,7 +305,7 @@
   "deleteAccount": {
     "alert": "Excluir uma conta que contém ativos fará com que esses ativos se tornem inacessíveis após a exclusão!",
     "cancel": "Cancelar",
-    "delete": "Excluir Conta",
+    "delete": "Excluir conta",
     "deleteAccount": "Excluir conta?",
     "deleteLastAccountError": "Para remover a última conta de uma carteira, você precisa excluir a carteira inteira",
     "subtitle": "Certifique-se de ter transferido seus ativos para uma nova conta antes de prosseguir, para que seus ativos fiquem seguros",
@@ -334,7 +336,7 @@
     "noSkinsUnlocked": "Nenhuma aparência desbloqueada",
     "saveButtonLabel": "Salvar",
     "selectSkinLabel": "Selecione uma aparência",
-    "title": "Editar Carteira"
+    "title": "Editar carteira"
   },
   "exportFullTransactions": {
     "exported": {
@@ -350,7 +352,8 @@
       "errorMessage": "Houve um erro ao tentar exportar seu CSV. Por favor, tente novamente.",
       "exportButtonLabel": "Exportar seu CSV",
       "infoLabel": "Conta para exportar",
-      "selectedFolderPathInputLabel": "Onde você gostaria de salvar seu arquivo csv?"
+      "selectedFolderPathInputLabel": "Onde você gostaria de salvar seu arquivo csv?",
+      "selectedFolderPathInputPlaceholder": "Selecione uma pasta…"
     },
     "info": {
       "addressPlaceholder": "Selecione um endereço",
@@ -646,7 +649,7 @@
   "persistAccount": {
     "cancelButtonLabel": "Cancelar",
     "deleteAccountSubtext": "Excluir uma conta que contém ativos fará com que esses ativos se tornem inacessíveis após a exclusão!",
-    "deleteAccountTitle": "Excluir Conta",
+    "deleteAccountTitle": "Excluir conta",
     "errors": {
       "accountNameIsTooLong": "O nome da conta deve ter no máximo {{amount}} caracteres",
       "accountNameIsTooShort": "O nome da conta deve ter pelo menos 1 caractere"
@@ -657,10 +660,23 @@
     "nextButtonLabel": "Próximo",
     "saveButtonLabel": "Salvar",
     "selectBlockchainDescription": "Por favor, selecione qual rede você gostaria de usar para esta conta.",
+    "skinSelector": {
+      "names": {
+        "blue": "Azul",
+        "coz-face-december-2024": "Rosto da COZ (dezembro de 2024)",
+        "green": "Verde",
+        "lightBlue": "Azul-claro",
+        "magenta": "Magenta",
+        "neo-christmas-2024": "Natal Neo (2024)",
+        "orange": "Laranja",
+        "purple": "Roxo",
+        "yellow": "Amarelo"
+      }
+    },
     "skinSelectorLabel": "Selecione uma aparência de conta",
     "subtitleCreate": "Criar uma conta é fácil, basta dar um nome e selecionar uma cor abaixo e pronto!",
     "titleCreate": "Criar nova conta",
-    "titleEdit": "Editar Conta",
+    "titleEdit": "Editar conta",
     "useNftButtonLabel": "Usar uma imagem NFT"
   },
   "persistContact": {

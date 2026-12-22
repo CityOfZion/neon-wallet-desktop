@@ -17,6 +17,7 @@
   "addAddress": {
     "addressComplete": "Address complete!",
     "addressOrDomain": "Address or NS domain",
+    "addressOrDomainPlaceholder": "Enter the address or NS domain…",
     "blockchain": "Blockchain",
     "editTitle": "Edit address",
     "errorNoBlockchainSelected": "No blockchain selected",
@@ -33,6 +34,7 @@
       "profileNameIsTooLong": "Profile name is too long"
     },
     "inputLabel": "Profile name",
+    "inputPlaceholder": "Enter the profile name…",
     "title": "Add new network profile"
   },
   "autoUpdate": {
@@ -124,7 +126,7 @@
   },
   "connectHardwareWallet": {
     "connectedMessage": "Detected your hardware wallet! Opening your wallet…",
-    "description": "Once connected, your Ledger Wallet will be added to the Wallets list",
+    "description": "Once connected, your hardware wallet will be added to the Wallets list",
     "notConnectedMessage": "No hardware wallet found! Please check your connection and search again",
     "searchAgainButtonLabel": "Search again",
     "searchingLabel": "Searching",
@@ -303,7 +305,7 @@
   "deleteAccount": {
     "alert": "Deleting an account that contains assets will cause these assets to become inaccessible after deletion!",
     "cancel": "Cancel",
-    "delete": "Delete Account",
+    "delete": "Delete account",
     "deleteAccount": "Delete account?",
     "deleteLastAccountError": "To remove the last account from a wallet, you need to delete the entire wallet",
     "subtitle": "Ensure that you've transferred your assets to a new account before proceeding, so that your assets will be safe",
@@ -334,7 +336,7 @@
     "noSkinsUnlocked": "No skins unlocked",
     "saveButtonLabel": "Save",
     "selectSkinLabel": "Select a skin",
-    "title": "Edit Wallet"
+    "title": "Edit wallet"
   },
   "exportFullTransactions": {
     "exported": {
@@ -350,7 +352,8 @@
       "errorMessage": "There was an error trying to export your CSV. Please, try again.",
       "exportButtonLabel": "Export your CSV",
       "infoLabel": "Account to export",
-      "selectedFolderPathInputLabel": "Where would you like to save your csv file?"
+      "selectedFolderPathInputLabel": "Where would you like to save your csv file?",
+      "selectedFolderPathInputPlaceholder": "Select a folder…"
     },
     "info": {
       "addressPlaceholder": "Select an address",
@@ -646,7 +649,7 @@
   "persistAccount": {
     "cancelButtonLabel": "Cancel",
     "deleteAccountSubtext": "Deleting an account that contains assets will cause these assets to become inaccessible after deletion!",
-    "deleteAccountTitle": "Delete Account",
+    "deleteAccountTitle": "Delete account",
     "errors": {
       "accountNameIsTooLong": "Account name must be at most {{amount}} characters long",
       "accountNameIsTooShort": "Account name must be at least 1 character long"
@@ -657,10 +660,23 @@
     "nextButtonLabel": "Next",
     "saveButtonLabel": "Save",
     "selectBlockchainDescription": "Please select which chain you would like to use for this account.",
+    "skinSelector": {
+      "names": {
+        "blue": "Blue",
+        "coz-face-december-2024": "COZ face (December 2024)",
+        "green": "Green",
+        "lightBlue": "Light blue",
+        "magenta": "Magenta",
+        "neo-christmas-2024": "Neo Christmas (2024)",
+        "orange": "Orange",
+        "purple": "Purple",
+        "yellow": "Yellow"
+      }
+    },
     "skinSelectorLabel": "Select an account skin",
     "subtitleCreate": "Creating an account is easy, just give it a name and select a colour below and you're done!",
     "titleCreate": "Create new account",
-    "titleEdit": "Edit Account",
+    "titleEdit": "Edit account",
     "useNftButtonLabel": "Use an NFT image"
   },
   "persistContact": {

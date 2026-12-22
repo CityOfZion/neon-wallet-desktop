@@ -69,42 +69,48 @@ const AddAddressModal = () => {
     <SideModalLayout heading={address ? t('editTitle') : t('title')}>
       <form className="flex h-full flex-col justify-between gap-y-5" onSubmit={handleAct(handleSubmit)}>
         <div className="flex flex-col gap-y-5">
-          <div>
+          <div className="flex flex-col">
             <div className="pb-2 font-bold text-gray-100 uppercase">{t('name')}</div>
             {StringHelper.truncateMiddle(contactName, 35)}
           </div>
 
           <Separator />
 
-          <p aria-labelledby="blockchainSelect" className="font-bold text-gray-100 uppercase">
-            {t('blockchain')}
-          </p>
+          <div className="flex flex-col gap-y-2">
+            <p aria-labelledby="blockchainSelect" className="font-bold text-gray-100 uppercase">
+              {t('blockchain')}
+            </p>
 
-          <BlockchainSelect
-            value={actionData.blockchain}
-            onSelect={handleSelectBlockchain}
-            testId="contact-blockchain-select"
-          />
+            <BlockchainSelect
+              value={actionData.blockchain}
+              onSelect={handleSelectBlockchain}
+              testId="contact-blockchain-select"
+            />
+          </div>
 
-          <p aria-labelledby="addressOrDomain" className="font-bold text-gray-100 uppercase">
-            {t('addressOrDomain')}
-          </p>
+          <div className="flex flex-col gap-y-2">
+            <p aria-labelledby="addressOrDomain" className="font-bold text-gray-100 uppercase">
+              {t('addressOrDomain')}
+            </p>
 
-          <Input
-            id="addressOrDomain"
-            aria-label={t('addressOrDomain')}
-            testId="contact-address-or-domain-input"
-            value={actionData.address}
-            maxLength={200}
-            onChange={handleChange}
-            clearable
-            compacted
-            pastable
-            loading={isValidatingAddressOrDomainAddress}
-            disabled={!actionData.blockchain}
-            error={isValidAddressOrDomainAddress === false}
-          />
-          {isNameService && <p className="text-gray-300">{validatedAddress}</p>}
+            <Input
+              id="addressOrDomain"
+              aria-label={t('addressOrDomain')}
+              placeholder={t('addressOrDomainPlaceholder')}
+              testId="contact-address-or-domain-input"
+              value={actionData.address}
+              maxLength={200}
+              onChange={handleChange}
+              clearable
+              compacted
+              pastable
+              loading={isValidatingAddressOrDomainAddress}
+              disabled={!actionData.blockchain}
+              error={isValidAddressOrDomainAddress === false}
+            />
+
+            {isNameService && <p className="text-gray-300">{validatedAddress}</p>}
+          </div>
 
           {isValidAddressOrDomainAddress !== undefined && (
             <Fragment>

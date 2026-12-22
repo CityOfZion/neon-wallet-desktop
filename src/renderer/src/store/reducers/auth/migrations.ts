@@ -201,7 +201,7 @@ export function getAuthMigrations() {
 
         accumulator[loginType] = {
           ...applicationData,
-          shouldConfirmAction: loginType === 'hardware' ? false : true,
+          shouldConfirmAction: loginType !== 'hardware',
         }
 
         return accumulator
