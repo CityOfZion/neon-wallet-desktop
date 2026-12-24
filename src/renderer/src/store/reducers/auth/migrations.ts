@@ -215,5 +215,33 @@ export function getAuthMigrations() {
         },
       }
     },
+    9: (state: any) => {
+      const currentApplicationDataByLoginType = state.data.applicationDataByLoginType
+      const applicationDataByLoginType = Object.keys(currentApplicationDataByLoginType).reduce((accumulator, key) => {
+        const loginType = key as TLoginSessionType
+        const applicationData = currentApplicationDataByLoginType[loginType]
+
+        accumulator[loginType] = {
+          ...applicationData,
+          wallets: (applicationData.wallets || []).map((wallet: any) => ({
+            ...wallet,
+            accounts: (wallet.accounts || []).filter((account: any) => account.blockchain !== 'neoLegacy'),
+          })),
+          notifications: (applicationData.notifications || []).filter(
+            (notification: any) => notification?.action?.payload?.blockchain !== 'neoLegacy'
+          ),
+        }
+
+        return accumulator
+      }, {} as TApplicationDataByLoginType)
+
+      return {
+        ...state,
+        data: {
+          ...state.data,
+          applicationDataByLoginType,
+        },
+      }
+    },
   }
 }

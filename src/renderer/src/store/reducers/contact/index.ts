@@ -24,7 +24,7 @@ export function getContactReducer() {
     key: 'contactReducer',
     storage,
     migrate: createMigrate(contactMigrations),
-    version: 0,
+    version: 1,
   }
 
   const contactSlice = createSlice({

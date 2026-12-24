@@ -29,20 +29,13 @@ export function getUtilityMigrations() {
       }
     },
     1: (state: any) => {
-      const neoLegacyService = BlockchainServiceHelper.bsAggregator.blockchainServicesByName.neoLegacy
-
-      const migrationsNeo3 = Object.entries(state.data.migrationsNeo3 || {}).reduce((previous, actual) => {
-        const key = neoLegacyService.tokenService.normalizeHash(actual[0])
-
-        previous[key] = actual[1]
-
-        return previous
-      }, {})
-
-      const hiddenTokensByBlockchain = Object.entries(state.data.hiddenTokensByBlockchain).reduce(
+      const hiddenTokensByBlockchain = Object.entries(state.data.hiddenTokensByBlockchain || {}).reduce(
         (previous, actual) => {
           const blockchain = actual[0] as TBSServiceName
           const tokens = actual[1] as string[] | undefined
+
+          if (!BlockchainServiceHelper.doesBlockchainSupported(blockchain)) return previous
+
           const service = BlockchainServiceHelper.bsAggregator.blockchainServicesByName[blockchain]
 
           previous[blockchain] = tokens?.map(token => service.tokenService.normalizeHash(token)) || []
@@ -56,7 +49,6 @@ export function getUtilityMigrations() {
         ...state,
         data: {
           ...state.data,
-          migrationsNeo3,
           hiddenTokensByBlockchain,
         },
       }
@@ -77,6 +69,19 @@ export function getUtilityMigrations() {
             ...hiddenTokensByBlockchain,
             neo3: [...(hiddenTokensByBlockchain.neo3 || []), '0xb249c1c038545a9e9d223f54accd85e457e4909e'],
           },
+        },
+      }
+    },
+    4: (state: any) => {
+      const { neoLegacy: _hiddenTokens, ...hiddenTokensByBlockchain } = state.data.hiddenTokensByBlockchain || {}
+      const { neoLegacy: _lastIndexes, ...lastIndexesByWallet } = state.data.lastIndexesByWallet || {}
+
+      return {
+        ...state,
+        data: {
+          ...state.data,
+          hiddenTokensByBlockchain,
+          lastIndexesByWallet,
         },
       }
     },

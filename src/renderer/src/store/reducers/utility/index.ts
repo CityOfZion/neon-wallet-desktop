@@ -42,7 +42,7 @@ export function getUtilityReducer() {
     storage,
     timeout: 0,
     blacklist: ['memoryData'],
-    version: 3,
+    version: 4,
     migrate: createMigrate(utilityMigrations),
     getStoredState: async (config: any) => {
       const storedState = await config.storage.getItem(`persist:${config.key}`)
