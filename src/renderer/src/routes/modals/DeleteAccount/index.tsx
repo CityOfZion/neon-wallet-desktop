@@ -41,7 +41,7 @@ const DeleteAccountModal = () => {
 
   return (
     <SideModalLayout heading={t('title')} headingIcon={<TbPencil aria-hidden className="text-neon" />} size="md">
-      <div className="flex h-full w-full flex-col items-center justify-between rounded-sm px-4 text-xs">
+      <div className="flex size-full flex-col items-center justify-between gap-y-8 rounded-sm px-4 text-xs">
         <div className="flex flex-col items-center">
           <div className="bg-asphalt flex h-36 w-36 items-center justify-center rounded-full">
             <TbTrash aria-hidden className="text-pink h-20 w-20" />
@@ -69,12 +69,13 @@ const DeleteAccountModal = () => {
             />
 
             <Button
-              flat
-              className="w-full"
-              variant="outlined"
               label={t('delete')}
-              leftIcon={<TbTrash />}
+              variant="outlined"
               colorSchema="error"
+              className="w-full"
+              flat
+              iconsOnEdge={false}
+              leftIcon={<TbTrash aria-hidden />}
               onClick={() => handleDelete()}
             />
           </div>

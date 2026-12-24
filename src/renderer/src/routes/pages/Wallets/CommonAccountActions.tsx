@@ -9,7 +9,12 @@ import { Button } from '@renderer/components/Button'
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
 import { StyleHelper } from '@renderer/helpers/StyleHelper'
 
+import {
+  useIsDisconnectedHardwareWalletAccountSelector,
+  useIsHardwareWalletSelector,
+} from '@renderer/hooks/useAccountSelector'
 import { useSelectedNetworkSelector } from '@renderer/hooks/useSettingsSelector'
+import { useWalletByIdSelector } from '@renderer/hooks/useWalletSelector'
 
 import TbReplace from '@renderer/assets/images/tb-replace.svg?react'
 import TbShoppingBag from '@renderer/assets/images/tb-shopping-bag.svg?react'
@@ -26,18 +31,21 @@ export const CommonAccountActions = ({ account, children, className, ...props }:
   const navigate = useNavigate()
   const { network } = useSelectedNetworkSelector(account.blockchain)
   const { t } = useTranslation('common', { keyPrefix: 'general' })
+  const { walletById } = useWalletByIdSelector(account.idWallet)
+  const { isHardwareWallet } = useIsHardwareWalletSelector(walletById)
+  const { isDisconnectedHardwareWalletAccount } = useIsDisconnectedHardwareWalletAccountSelector(account)
 
   const isSwapAvailable =
     !!network && SwapHelper.isBlockchainSupported(account.blockchain, BlockchainServiceHelper.bsAggregator)
 
-  const isWatchAccount = account.type === 'watch'
+  const isWatchAccount = account.type === 'watch' && !isHardwareWallet
 
   if (isWatchAccount && !children) {
     return null
   }
 
   return (
-    <div className={StyleHelper.mergeStyles('flex gap-2', className)} {...props}>
+    <div className={StyleHelper.mergeStyles('flex gap-x-2', className)} {...props}>
       {children}
 
       {!isWatchAccount && (
@@ -55,36 +63,37 @@ export const CommonAccountActions = ({ account, children, className, ...props }:
 
           {isSwapAvailable && (
             <Button
-              leftIcon={<TbReplace aria-hidden />}
               label={t('swap')}
               className="h-9 w-fit"
               variant="text"
               flat
               colorSchema="neon"
+              disabled={isDisconnectedHardwareWalletAccount}
               clickableProps={{ className: 'text-xs' }}
+              leftIcon={<TbReplace aria-hidden />}
               onClick={() => navigate('/swap', { state: { account } })}
             />
           )}
 
           <Button
-            leftIcon={<TbStepInto aria-hidden />}
             label={t('receive')}
             className="h-9 w-fit"
             variant="text"
             colorSchema="neon"
             flat
             clickableProps={{ className: 'text-xs' }}
+            leftIcon={<TbStepInto aria-hidden />}
             onClick={() => navigate('/receive', { state: { account } })}
           />
 
           <Button
-            leftIcon={<TbStepOut aria-hidden />}
             label={t('send')}
             className="h-9 w-fit"
             variant="text"
-            flat
             colorSchema="neon"
+            flat
             clickableProps={{ className: 'text-xs' }}
+            leftIcon={<TbStepOut aria-hidden />}
             onClick={() => navigate('/send', { state: { account } })}
           />
         </Fragment>

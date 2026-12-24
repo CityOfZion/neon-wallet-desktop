@@ -228,6 +228,7 @@ const ExportFullTransactionsModal = () => {
             <div className="mt-7 flex items-end gap-2.5">
               <Input
                 label={t('form.selectedFolderPathInputLabel')}
+                placeholder={t('form.selectedFolderPathInputPlaceholder')}
                 compacted
                 readOnly
                 value={actionData.selectedFolderPath || ''}

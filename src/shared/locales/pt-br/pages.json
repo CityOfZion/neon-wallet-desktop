@@ -22,7 +22,7 @@
     },
     "restartButtonLabel": "Reiniciar",
     "sellTokensTabLabel": "Vender tokens",
-    "title": "Comprar e Vender Tokens",
+    "title": "Comprar e vender tokens",
     "walletsAndAccountsButtonLabel": "Portfólio & Contas",
     "walletsAndAccountsClosedButtonLabel": "Carteiras & Contas estão fechadas",
     "walletsAndAccountsContentTitle": "Sua(s) wallet(s) & conta(s)",
@@ -276,7 +276,7 @@
       }
     },
     "hardwareWalletManagerSetup": {
-      "requestingPermission": "Por favor, confirme em seu dispositivo Ledger"
+      "requestingPermission": "Por favor, confirme em seu dispositivo de hardware"
     },
     "walletConnectManagerSetup": {
       "autoAcceptErrorMessage": "Processamento da solicitação WalletConnect falhou",
@@ -468,6 +468,7 @@
       "title": "Aplicativo Mobile"
     },
     "settingsNeonMigrate": {
+      "checkNeonWallet2InstalledInfo": "Se a Neon Wallet (versão 2) não abriu, verifique se ela está instalada no seu dispositivo",
       "descriptionWhy": "Migrar sua carteira Neon 2 lhe dará acesso a uma gama mais ampla de ativos suportados e uma experiência de usuário mais elegante e melhorada que tornará o gerenciamento de seus ativos muito fácil!",
       "importButtonLabel": "Importar sua carteira Neon 2",
       "startProcessButtonLabel": "Iniciar o processo no Neon 2",
@@ -600,34 +601,35 @@
     "exportKeyButtonLabel": "Exportar chave",
     "exportKeyTitle": "Exportar chave",
     "exportWalletTitle": "Exportar carteira",
-    "hardwareWalletConnectBadge": "Carteira de hardware conectada",
     "importButtonLabel": "Importar",
     "neo3NeoXBridgeButtonLabel": "Bridge",
     "neo3VoteButtonLabel": "Voto",
     "newWalletButtonLabel": "Nova carteira",
-    "stellarTrustlineBanner": {
+    "stellarTrustlinesBanner": {
       "addButtonLabel": "Adicionar {{symbol}}",
+      "connectHardwareWalletMessage_one": "Conecte sua carteira de hardware para adicionar uma trustline de {{symbols}}",
+      "connectHardwareWalletMessage_other": "Conecte sua carteira de hardware para adicionar trustlines de {{symbols}}",
       "message_one": "Adicione uma trustline de {{symbols}} para receber e manter este token",
       "message_other": "Adicione trustlines de {{symbols}} para receber e manter estes tokens"
     },
-    "stellarTrustlineButtonLabel": "Trustline",
+    "stellarTrustlinesButtonLabel": "Trustlines",
     "title": "Carteiras"
   },
   "welcome": {
     "card1": {
-      "description": "Armazene, envie e receba facilmente seus ativos digitais em várias carteiras",
+      "description": "Armazene, envie e receba facilmente seus ativos digitais em várias carteiras.",
       "title": "Intuitiva"
     },
     "card2": {
-      "description": "A Neon usa o protocolo de código aberto WalletConnect para conectar com segurança sua carteira a um catálogo crescente de dApps",
+      "description": "A Neon usa o protocolo de código aberto WalletConnect para conectar com segurança sua carteira a um catálogo crescente de dApps.",
       "title": "Conectada"
     },
     "card3": {
-      "description": "Gerenciar ativos digitais nunca foi tão fácil com os apps Neon Desktop, Mobile e Extension",
+      "description": "Gerenciar ativos digitais nunca foi tão fácil com os apps Neon Desktop, Mobile e Extension.",
       "title": "Flexível"
     },
     "card4": {
-      "description": "Simplesmente conecte-se à sua carteira de hardware Ledger para controlar seus ativos Ethereum e Neo, usando os mais altos padrões de segurança",
+      "description": "Simplesmente conecte-se à sua carteira de hardware para controlar seus ativos, usando os mais altos padrões de segurança.",
       "title": "Integrada"
     },
     "continue": "Continuar",

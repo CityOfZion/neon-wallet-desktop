@@ -51,16 +51,6 @@
   "chartCardList": {
     "title": "代币价格"
   },
-  "claimGasButton": {
-    "balanceLessFee": "无法领取，因为余额不足以支付网络费用！",
-    "buttonLabel": "领取 GAS",
-    "claimAmount": "{{amount}} {{symbol}}",
-    "errorToGetUnclaimed": "无法获取未领取金额",
-    "feeToClaim": "领取手续费：{{fee}} {{symbol}}",
-    "unclaimedLessFee": "领取不可用，因为可领取金额不足以支付网络费用！",
-    "youDoNotHaveUnclaimed": "您没有未领取的 {{symbol}}！",
-    "youHaveUnclaimed": "您有未领取的 {{symbol}}！"
-  },
   "commonScreenActions": {
     "connectButtonLabel": "连接",
     "discordLinkLabel": "加入我们的 Discord",
@@ -109,7 +99,12 @@
     "paste": "粘贴"
   },
   "greyAccountSelect": {
+    "disconnectedHardwareWalletAccountSelectionMessage": "您的硬件钱包已断开连接，请先连接",
     "empty": "没有账户",
+    "hardwareWalletIcon": {
+      "connectedLabel": "硬件钱包已连接",
+      "disconnectedLabel": "硬件钱包已断开连接"
+    },
     "placeholder": "请选择账户…"
   },
   "greyAmountInput": {
@@ -120,12 +115,27 @@
     "empty": "没有代币",
     "placeholder": "请选择代币…"
   },
+  "hardwareWalletBadge": {
+    "connectedLabel": "硬件钱包已连接",
+    "disconnectedLabel": "硬件钱包已断开连接"
+  },
   "mnemonicOrKeyAccountSelection": {
     "accountsLength": "找到 {{length}} 个地址",
     "alreadyExists": "已存在",
     "deselectAllButtonLabel": "取消全选",
     "noAccountsToImport": "未找到账户或已存在，请检查您的输入并稍后再试。",
     "selectAllButtonLabel": "全选"
+  },
+  "neo3ClaimGasBanner": {
+    "balanceLessFee": "无法领取，因为余额不足以支付网络费用！",
+    "buttonLabel": "领取 GAS",
+    "claimAmount": "{{amount}} {{symbol}}",
+    "connectHardwareWallet": "连接您的硬件钱包以领取 {{symbol}}。",
+    "errorToGetUnclaimed": "无法获取未领取金额。",
+    "feeToClaim": "领取手续费：{{fee}} {{symbol}}。",
+    "unclaimedLessFee": "领取不可用，因为可领取金额不足以支付网络费用！",
+    "youDoNotHaveUnclaimed": "您没有未领取的 {{symbol}}！",
+    "youHaveUnclaimed": "您有未领取的 {{symbol}}！"
   },
   "neonMigrateSteps": {
     "inNeon": {
@@ -216,17 +226,18 @@
       },
       "copyAddressButtonLabel": "复制地址",
       "copyTxIdLabel": "复制交易 ID",
-      "invocationCountLabel": "调用",
+      "invocationCountLabel": "调用：{{ invocationCount }}",
       "networkFeeAmountLabel": "网络手续费：{{ networkFeeAmount }}",
       "nftImageAltLabel": "NFT 图片",
       "nftImageAltWithNameLabel": "NFT 图片：{{ name }}",
       "nftLabel": "NFT",
-      "notificationCountLabel": "通知",
+      "notificationCountLabel": "通知：{{ notificationCount }}",
       "pendingDataLabel": "处理中…",
       "pendingTooltipLabel": "此交易正在处理中，请稍候",
       "systemFeeAmountLabel": "系统手续费：{{ systemFeeAmount }}",
       "totalAmountLabel": "总计：{{ totalAmount }}",
-      "txIdLabel": "交易 ID"
+      "txIdLabel": "交易 ID：",
+      "txIdTooltipLabel": "交易 ID：{{ txId }}"
     },
     "notFoundDescription": "进行一笔交易后会显示在这里",
     "notFoundTitle": "没有可显示的交易"

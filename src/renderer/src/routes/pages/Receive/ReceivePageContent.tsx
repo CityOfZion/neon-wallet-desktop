@@ -41,7 +41,7 @@ export const ReceivePageContent = ({ account }: TProps) => {
           title={t('receivingAccountTitle')}
           leftIcon={<TbStepInto aria-hidden />}
         >
-          <GreyAccountSelect onSelect={setSelectedAccount} selectedAccount={selectedAccount} />
+          <GreyAccountSelect hideHardwareWalletInfo selectedAccount={selectedAccount} onSelect={setSelectedAccount} />
         </ActionStep>
 
         <AnimatePresence mode="wait" initial={false}>
@@ -90,7 +90,7 @@ export const ReceivePageContent = ({ account }: TProps) => {
                   id="QRCode"
                   size={172}
                   value={selectedAccount.address}
-                  includeMargin
+                  marginSize={4}
                 />
               ) : (
                 <TbQrcode aria-hidden className="size-35 text-green-700" />

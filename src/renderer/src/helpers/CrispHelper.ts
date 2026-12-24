@@ -2,36 +2,94 @@ import { Crisp } from 'crisp-sdk-web'
 
 import { SharedEnvHelper } from '@shared/helpers/SharedEnvHelper'
 
-const FOCUSABLE_ELEMENTS =
-  'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
-
 const CHAT_ELEMENT_ID = '#crisp-chatbox'
 
 export class CrispHelper {
-  private static cachedTabIndices = new Map<HTMLElement, string | null>()
+  static #inertElements = new Set<HTMLElement>()
+  static #opener: HTMLElement | null = null
+  static #fallbackOpener: HTMLElement | null = null
 
-  private static trapFocus() {
-    document.querySelectorAll<HTMLElement>(FOCUSABLE_ELEMENTS).forEach(element => {
-      if (element.closest(CHAT_ELEMENT_ID)) return
+  static #bodyObserver = new MutationObserver(mutations => {
+    mutations.forEach(mutation => mutation.addedNodes.forEach(CrispHelper.#makeInert))
+  })
 
-      CrispHelper.cachedTabIndices.set(element, element.getAttribute('tabindex'))
+  static #makeInert(node: Node) {
+    if (
+      !(node instanceof HTMLElement) ||
+      node.inert ||
+      node.matches(CHAT_ELEMENT_ID) ||
+      node.querySelector(CHAT_ELEMENT_ID)
+    ) {
+      return
+    }
 
-      element.setAttribute('tabindex', '-1')
-    })
+    node.inert = true
+
+    CrispHelper.#inertElements.add(node)
   }
 
-  private static releaseFocus() {
-    CrispHelper.cachedTabIndices.forEach((original, element) => {
-      if (original === null) {
-        element.removeAttribute('tabindex')
+  static #handleKeyDown(event: KeyboardEvent) {
+    if (event.key !== 'Escape') return
 
-        return
-      }
+    event.preventDefault()
+    event.stopPropagation()
 
-      element.setAttribute('tabindex', original)
+    Crisp.chat.close()
+  }
+
+  static #handlePointerDown(event: PointerEvent) {
+    const chatbox = document.querySelector(CHAT_ELEMENT_ID)
+
+    if (!chatbox || !(event.target instanceof Node) || (event.target !== chatbox && chatbox.contains(event.target))) {
+      return
+    }
+
+    Crisp.chat.close()
+  }
+
+  static #trapFocus() {
+    Array.from(document.body.children).forEach(CrispHelper.#makeInert)
+
+    CrispHelper.#bodyObserver.observe(document.body, { childList: true })
+
+    window.addEventListener('keydown', CrispHelper.#handleKeyDown, true)
+    window.addEventListener('pointerdown', CrispHelper.#handlePointerDown, true)
+
+    document.querySelector<HTMLElement>(`${CHAT_ELEMENT_ID} textarea`)?.focus()
+  }
+
+  static #releaseFocus() {
+    window.removeEventListener('keydown', CrispHelper.#handleKeyDown, true)
+    window.removeEventListener('pointerdown', CrispHelper.#handlePointerDown, true)
+
+    CrispHelper.#bodyObserver.disconnect()
+
+    CrispHelper.#inertElements.forEach(element => {
+      element.inert = false
     })
 
-    CrispHelper.cachedTabIndices.clear()
+    CrispHelper.#inertElements.clear()
+
+    const elementToFocus = [CrispHelper.#opener, CrispHelper.#fallbackOpener].find(element => element?.isConnected)
+
+    elementToFocus?.focus()
+
+    CrispHelper.#opener = null
+    CrispHelper.#fallbackOpener = null
+  }
+
+  static #captureOpener() {
+    const activeElement = document.activeElement
+
+    if (!(activeElement instanceof HTMLElement) || activeElement === document.body) return
+
+    const popoverId = activeElement.closest('[role="dialog"][id]')?.id
+
+    CrispHelper.#opener = activeElement
+
+    CrispHelper.#fallbackOpener = popoverId
+      ? document.querySelector<HTMLElement>(`[aria-controls="${CSS.escape(popoverId)}"]`)
+      : null
   }
 
   static setup() {
@@ -41,30 +99,18 @@ export class CrispHelper {
 
     Crisp.chat.hide()
 
-    Crisp.chat.onChatOpened(CrispHelper.trapFocus)
+    Crisp.chat.onChatOpened(CrispHelper.#trapFocus)
 
     Crisp.chat.onChatClosed(() => {
-      CrispHelper.releaseFocus()
+      CrispHelper.#releaseFocus()
 
       Crisp.chat.hide()
     })
-
-    const observer = new MutationObserver(() => {
-      const chatbox = document.querySelector(CHAT_ELEMENT_ID)
-
-      if (!chatbox) return
-
-      observer.disconnect()
-
-      chatbox.addEventListener('click', event => {
-        if (event.target === chatbox) Crisp.chat.close()
-      })
-    })
-
-    observer.observe(document.body, { childList: true, subtree: false })
   }
 
   static open() {
+    CrispHelper.#captureOpener()
+
     Crisp.chat.show()
     Crisp.chat.open()
   }

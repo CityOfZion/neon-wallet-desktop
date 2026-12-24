@@ -51,16 +51,6 @@
   "chartCardList": {
     "title": "Token-Preise"
   },
-  "claimGasButton": {
-    "balanceLessFee": "Abrufen nicht möglich, da das Guthaben die Netzwerkgebühren nicht deckt!",
-    "buttonLabel": "GAS abrufen",
-    "claimAmount": "{{amount}} {{symbol}}",
-    "errorToGetUnclaimed": "Nicht abgerufener Betrag konnte nicht abgerufen werden",
-    "feeToClaim": "Gebühr zum Abrufen: {{fee}} {{symbol}}",
-    "unclaimedLessFee": "Abrufen ist nicht verfügbar, da der abrufbare Betrag die Netzwerkgebühr nicht deckt!",
-    "youDoNotHaveUnclaimed": "Sie haben kein nicht abgerufenes {{symbol}}!",
-    "youHaveUnclaimed": "Sie haben nicht abgerufenes {{symbol}}!"
-  },
   "commonScreenActions": {
     "connectButtonLabel": "Verbinden",
     "discordLinkLabel": "Unserem Discord beitreten",
@@ -95,7 +85,7 @@
   },
   "emptyState": {
     "connectDappButtonLabel": "dApp verbinden",
-    "description": "{{name}} benötigt Ihre Erlaubnis",
+    "description": "<1>{{name}}</1> benötigt Ihre Erlaubnis",
     "faucetButtonLabel": "Wasserhahn",
     "receiveTokensButtonLabel": "Tokens hinzufügen.",
     "stellarSubtitle": "Um dieses Konto zu nutzen, laden Sie mindestens 1 XLM darauf auf.<1>Erfahren Sie mehr über die Erstellung eines Stellar-Kontos</1>",
@@ -109,7 +99,12 @@
     "paste": "Einfügen"
   },
   "greyAccountSelect": {
+    "disconnectedHardwareWalletAccountSelectionMessage": "Ihre Hardware-Wallet ist getrennt, verbinden Sie sie zuerst",
     "empty": "Keine Konten",
+    "hardwareWalletIcon": {
+      "connectedLabel": "Hardware Wallet verbunden",
+      "disconnectedLabel": "Hardware Wallet getrennt"
+    },
     "placeholder": "Konto wählen…"
   },
   "greyAmountInput": {
@@ -120,12 +115,27 @@
     "empty": "Keine Token",
     "placeholder": "Token wählen…"
   },
+  "hardwareWalletBadge": {
+    "connectedLabel": "Hardware Wallet verbunden",
+    "disconnectedLabel": "Hardware Wallet getrennt"
+  },
   "mnemonicOrKeyAccountSelection": {
     "accountsLength": "{{length}} Adresse(n) gefunden",
     "alreadyExists": "Existiert bereits",
     "deselectAllButtonLabel": "Alle abwählen",
     "noAccountsToImport": "Keine Konten gefunden oder bereits vorhanden. Bitte überprüfen Sie Ihre Eingabe und versuchen Sie es später erneut.",
     "selectAllButtonLabel": "Alle auswählen"
+  },
+  "neo3ClaimGasBanner": {
+    "balanceLessFee": "Abrufen nicht möglich, da das Guthaben die Netzwerkgebühren nicht deckt!",
+    "buttonLabel": "GAS abrufen",
+    "claimAmount": "{{amount}} {{symbol}}",
+    "connectHardwareWallet": "Verbinde dein Hardware-Wallet, um {{symbol}} abzurufen.",
+    "errorToGetUnclaimed": "Nicht abgerufener Betrag konnte nicht abgerufen werden.",
+    "feeToClaim": "Gebühr zum Abrufen: {{fee}} {{symbol}}.",
+    "unclaimedLessFee": "Abrufen ist nicht verfügbar, da der abrufbare Betrag die Netzwerkgebühr nicht deckt!",
+    "youDoNotHaveUnclaimed": "Sie haben kein nicht abgerufenes {{symbol}}!",
+    "youHaveUnclaimed": "Sie haben nicht abgerufenes {{symbol}}!"
   },
   "neonMigrateSteps": {
     "inNeon": {
@@ -222,17 +232,18 @@
       },
       "copyAddressButtonLabel": "Adresse kopieren",
       "copyTxIdLabel": "Tx ID kopieren",
-      "invocationCountLabel": "Aufrufe",
+      "invocationCountLabel": "Aufrufe: {{ invocationCount }}",
       "networkFeeAmountLabel": "Netzwerkgebühr: {{ networkFeeAmount }}",
       "nftImageAltLabel": "NFT-Bild",
       "nftImageAltWithNameLabel": "NFT-Bild: {{ name }}",
       "nftLabel": "NFT",
-      "notificationCountLabel": "Benachrichtigungen",
+      "notificationCountLabel": "Benachrichtigungen: {{ notificationCount }}",
       "pendingDataLabel": "Wird verarbeitet…",
       "pendingTooltipLabel": "Diese Transaktion wird verarbeitet, bitte warten",
       "systemFeeAmountLabel": "Systemgebühr: {{ systemFeeAmount }}",
       "totalAmountLabel": "Gesamt: {{ totalAmount }}",
-      "txIdLabel": "Tx ID"
+      "txIdLabel": "Tx-ID:",
+      "txIdTooltipLabel": "Tx-ID: {{ txId }}"
     },
     "notFoundDescription": "Führen Sie eine Transaktion durch und sie wird hier angezeigt",
     "notFoundTitle": "Keine Transaktionen zum Anzeigen"

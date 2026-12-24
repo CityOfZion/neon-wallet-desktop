@@ -199,6 +199,7 @@ export const SendRecipient = ({
           <GreyAccountSelect
             blockchains={selectedAccount ? [selectedAccount.blockchain] : undefined}
             placement="dropdownEnd"
+            hideHardwareWalletInfo
             disabled={isDisabled}
             onSelect={handleSelectAccount}
           >

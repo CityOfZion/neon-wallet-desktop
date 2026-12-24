@@ -22,12 +22,12 @@ export const AlertErrorBanner = ({ className, message, messageClassName, icon, i
     >
       {icon ? (
         cloneElement(icon, {
-          className: StyleHelper.mergeStyles('text-magenta size-6', icon.props.className),
+          className: StyleHelper.mergeStyles('text-magenta size-6 max-size-6 min-size-6', icon.props.className),
         })
       ) : (
         <TbAlertTriangle
           aria-hidden
-          className={StyleHelper.mergeStyles('text-magenta min-size-6 size-6', iconClassName)}
+          className={StyleHelper.mergeStyles('text-magenta min-size-6 max-size-6 size-6', iconClassName)}
         />
       )}
 

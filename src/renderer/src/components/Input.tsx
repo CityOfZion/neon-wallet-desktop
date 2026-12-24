@@ -29,6 +29,8 @@ import { IconButton } from './IconButton'
 import { Loader } from './Loader'
 import { Tooltip } from './Tooltip'
 
+const SELECTABLE_INPUT_TYPES = ['text', 'search', 'url', 'tel', 'password']
+
 export type TInputProps = Omit<React.ComponentProps<'input'>, 'type' | 'ref'> & {
   containerClassName?: string
   contentClassName?: string
@@ -126,7 +128,7 @@ export const Input = forwardRef<HTMLInputElement, TInputProps>(
 
       internalRef.current?.focus()
 
-      if (!!internalRef.current && internalRef.current.type !== 'number') {
+      if (!!internalRef.current && SELECTABLE_INPUT_TYPES.includes(internalRef.current.type)) {
         internalRef.current.setSelectionRange(internalRef.current.value.length, internalRef.current.value.length)
       }
     }

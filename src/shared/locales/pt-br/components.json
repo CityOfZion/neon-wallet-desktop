@@ -51,16 +51,6 @@
   "chartCardList": {
     "title": "Preço dos tokens"
   },
-  "claimGasButton": {
-    "balanceLessFee": "Não é possível resgatar porque o saldo não cobrirá as taxas de rede!",
-    "buttonLabel": "Resgatar GAS",
-    "claimAmount": "{{amount}} {{symbol}}",
-    "errorToGetUnclaimed": "Não foi possível obter o valor não resgatado",
-    "feeToClaim": "Taxa para resgatar: {{fee}} {{symbol}}",
-    "unclaimedLessFee": "Resgate não disponível pois o valor resgatável não cobre a taxa de rede!",
-    "youDoNotHaveUnclaimed": "Você não tem {{symbol}} não resgatado!",
-    "youHaveUnclaimed": "Você tem {{symbol}} não resgatado!"
-  },
   "commonScreenActions": {
     "connectButtonLabel": "Conectar",
     "discordLinkLabel": "Entrar no Discord",
@@ -109,7 +99,12 @@
     "paste": "Colar"
   },
   "greyAccountSelect": {
+    "disconnectedHardwareWalletAccountSelectionMessage": "Sua carteira de hardware está desconectada, conecte-a primeiro",
     "empty": "Nenhuma conta",
+    "hardwareWalletIcon": {
+      "connectedLabel": "Carteira de hardware conectada",
+      "disconnectedLabel": "Carteira de hardware desconectada"
+    },
     "placeholder": "Selecione conta…"
   },
   "greyAmountInput": {
@@ -120,12 +115,27 @@
     "empty": "Nenhum token",
     "placeholder": "Selecione token…"
   },
+  "hardwareWalletBadge": {
+    "connectedLabel": "Carteira de hardware conectada",
+    "disconnectedLabel": "Carteira de hardware desconectada"
+  },
   "mnemonicOrKeyAccountSelection": {
     "accountsLength": "{{length}} endereço(s) encontrado(s)",
     "alreadyExists": "Já existe",
     "deselectAllButtonLabel": "Desmarcar todos",
     "noAccountsToImport": "Nenhuma conta encontrada ou já existe. Verifique sua entrada e tente novamente mais tarde.",
     "selectAllButtonLabel": "Selecionar todos"
+  },
+  "neo3ClaimGasBanner": {
+    "balanceLessFee": "Não é possível resgatar porque o saldo não cobrirá as taxas de rede!",
+    "buttonLabel": "Resgatar GAS",
+    "claimAmount": "{{amount}} {{symbol}}",
+    "connectHardwareWallet": "Conecte sua carteira de hardware para resgatar {{symbol}}.",
+    "errorToGetUnclaimed": "Não foi possível obter o valor não resgatado.",
+    "feeToClaim": "Taxa para resgatar: {{fee}} {{symbol}}.",
+    "unclaimedLessFee": "Resgate não disponível pois o valor resgatável não cobre a taxa de rede!",
+    "youDoNotHaveUnclaimed": "Você não tem {{symbol}} não resgatado!",
+    "youHaveUnclaimed": "Você tem {{symbol}} não resgatado!"
   },
   "neonMigrateSteps": {
     "inNeon": {
@@ -222,17 +232,18 @@
       },
       "copyAddressButtonLabel": "Copiar endereço",
       "copyTxIdLabel": "Copiar ID da tx",
-      "invocationCountLabel": "Invocações",
+      "invocationCountLabel": "Invocações: {{ invocationCount }}",
       "networkFeeAmountLabel": "Taxa de rede: {{ networkFeeAmount }}",
       "nftImageAltLabel": "Imagem NFT",
       "nftImageAltWithNameLabel": "Imagem NFT: {{ name }}",
       "nftLabel": "NFT",
-      "notificationCountLabel": "Notificações",
+      "notificationCountLabel": "Notificações: {{ notificationCount }}",
       "pendingDataLabel": "Processando…",
       "pendingTooltipLabel": "Esta transação está sendo processada, aguarde",
       "systemFeeAmountLabel": "Taxa do sistema: {{ systemFeeAmount }}",
       "totalAmountLabel": "Total: {{ totalAmount }}",
-      "txIdLabel": "ID da Tx"
+      "txIdLabel": "ID da Tx:",
+      "txIdTooltipLabel": "ID da Tx: {{ txId }}"
     },
     "notFoundDescription": "Faça uma transação e ela aparecerá aqui",
     "notFoundTitle": "Nenhuma transação para exibir"

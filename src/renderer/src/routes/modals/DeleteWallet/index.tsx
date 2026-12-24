@@ -7,6 +7,7 @@ import { Separator } from '@renderer/components/Separator'
 import { StringHelper } from '@renderer/helpers/StringHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 
+import { useCheckIsConnectedHardwareWallet } from '@renderer/hooks/useAccountSelector'
 import { useModalNavigate, useModalState } from '@renderer/hooks/useModalRouter'
 import { useDeleteWallet } from '@renderer/hooks/useWalletActions'
 import { useWalletsSelector } from '@renderer/hooks/useWalletSelector'
@@ -24,18 +25,23 @@ const DeleteWalletModal = () => {
   const { wallets } = useWalletsSelector()
   const { modalNavigateWrapper, modalErase } = useModalNavigate()
   const { deleteWallet } = useDeleteWallet()
+  const { checkIsConnectedHardwareWallet } = useCheckIsConnectedHardwareWallet()
 
   const handleDelete = async () => {
     const isLastWallet = wallets.length === 1 && wallets[0].id === wallet.id
+
     if (isLastWallet) {
       ToastHelper.error({ message: t('deleteLastWalletError') })
     } else {
-      const isHardwareWalletConnected =
-        wallet.type === 'hardware' && wallet.accounts.some(account => account.type === 'hardware')
+      const hasOtherConnectedHardwareWallet = wallets.some(
+        otherWallet => otherWallet.id !== wallet.id && checkIsConnectedHardwareWallet(otherWallet)
+      )
 
-      if (isHardwareWalletConnected) await window.api.sendAsync('hardwareWallet:disconnect')
+      if (checkIsConnectedHardwareWallet(wallet) && !hasOtherConnectedHardwareWallet) {
+        await window.api.sendAsync('hardwareWallet:disconnect')
+      }
 
-      deleteWallet(wallet)
+      await deleteWallet(wallet)
     }
 
     modalErase()
@@ -69,13 +75,15 @@ const DeleteWalletModal = () => {
               onClick={modalNavigateWrapper(-1)}
               colorSchema="gray"
             />
+
             <Button
-              flat
-              className="w-full"
-              variant="outlined"
               label={t('delete')}
-              leftIcon={<TbTrash aria-hidden />}
+              variant="outlined"
               colorSchema="error"
+              className="w-full"
+              flat
+              iconsOnEdge={false}
+              leftIcon={<TbTrash aria-hidden />}
               onClick={() => handleDelete()}
             />
           </div>

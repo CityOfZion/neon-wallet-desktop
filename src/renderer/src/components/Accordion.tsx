@@ -1,4 +1,4 @@
-import { ComponentPropsWithoutRef, ElementRef, forwardRef } from 'react'
+import { ComponentPropsWithoutRef, ComponentRef, forwardRef } from 'react'
 
 import * as AccordionPrimitive from '@radix-ui/react-accordion'
 
@@ -9,7 +9,7 @@ import MdExpandMore from '@renderer/assets/images/md-expand-more.svg?react'
 const Root = AccordionPrimitive.Root
 
 const Item = forwardRef<
-  ElementRef<typeof AccordionPrimitive.Item>,
+  ComponentRef<typeof AccordionPrimitive.Item>,
   ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
 >(({ className, ...props }, ref) => (
   <AccordionPrimitive.Item
@@ -21,7 +21,7 @@ const Item = forwardRef<
 
 type TTriggerProps = ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger> & { iconClassName?: string }
 
-const Trigger = forwardRef<ElementRef<typeof AccordionPrimitive.Trigger>, TTriggerProps>(
+const Trigger = forwardRef<ComponentRef<typeof AccordionPrimitive.Trigger>, TTriggerProps>(
   ({ className, iconClassName, children, ...props }, ref) => (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
@@ -37,7 +37,7 @@ const Trigger = forwardRef<ElementRef<typeof AccordionPrimitive.Trigger>, TTrigg
         <MdExpandMore
           aria-hidden
           className={StyleHelper.mergeStyles(
-            'h-6 w-6 shrink-0 text-gray-100 transition-transform duration-200',
+            'size-6 shrink-0 text-gray-100 transition-transform duration-200',
             iconClassName
           )}
         />
@@ -47,7 +47,7 @@ const Trigger = forwardRef<ElementRef<typeof AccordionPrimitive.Trigger>, TTrigg
 )
 
 const Content = forwardRef<
-  ElementRef<typeof AccordionPrimitive.Content>,
+  ComponentRef<typeof AccordionPrimitive.Content>,
   ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content

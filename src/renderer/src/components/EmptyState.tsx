@@ -6,9 +6,14 @@ import { match } from 'ts-pattern'
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
 import { ConstantsHelper } from '@renderer/helpers/ConstantsHelper'
 
+import {
+  useIsDisconnectedHardwareWalletAccountSelector,
+  useIsHardwareWalletSelector,
+} from '@renderer/hooks/useAccountSelector'
 import { useFaucetMutation } from '@renderer/hooks/useFaucet'
 import { useModalNavigate } from '@renderer/hooks/useModalRouter'
 import { useSelectedNetworkByBlockchainSelector } from '@renderer/hooks/useSettingsSelector'
+import { useWalletByIdSelector } from '@renderer/hooks/useWalletSelector'
 
 import TbDiamondOff from '@renderer/assets/images/tb-diamond-off.svg?react'
 import TbDropletDollar from '@renderer/assets/images/tb-droplet-dollar.svg?react'
@@ -28,6 +33,9 @@ export const EmptyState = ({ account }: TProps) => {
   const { t } = useTranslation('components', { keyPrefix: 'emptyState' })
   const { modalNavigateWrapper } = useModalNavigate()
   const { networkByBlockchain } = useSelectedNetworkByBlockchainSelector()
+  const { walletById } = useWalletByIdSelector(account?.idWallet)
+  const { isHardwareWallet } = useIsHardwareWalletSelector(walletById)
+  const { isDisconnectedHardwareWalletAccount } = useIsDisconnectedHardwareWalletAccountSelector(account)
   const navigate = useNavigate()
   const faucetMutation = useFaucetMutation()
 
@@ -35,9 +43,10 @@ export const EmptyState = ({ account }: TProps) => {
     ? BlockchainServiceHelper.bsAggregator.blockchainServicesByNameRecord[account.blockchain]
     : undefined
 
-  const hasAccountWalletConnect = !!account && !!service && hasWalletConnect(service)
+  const isWatchAccount = account?.type === 'watch' && !isHardwareWallet
+  const hasWalletConnectAccount = !!account && !!service && hasWalletConnect(service)
 
-  const hasAccountFaucet =
+  const hasFaucetAccount =
     !!account && !!service && hasFaucet(service) && networkByBlockchain[service.name].type === 'testnet'
 
   const handleFaucet = async () => {
@@ -56,8 +65,8 @@ export const EmptyState = ({ account }: TProps) => {
 
           <div className="bg-blue mx-5 size-2 rounded-full opacity-50" />
 
-          <div className="bg-asphalt flex h-24 w-24 items-center justify-center rounded-full">
-            <TbDiamondOff aria-hidden className="text-blue h-16 w-16" />
+          <div className="bg-asphalt flex size-24 items-center justify-center rounded-full">
+            <TbDiamondOff aria-hidden className="text-blue size-16" />
           </div>
 
           <div className="bg-blue mx-5 size-2 rounded-full opacity-50" />
@@ -67,9 +76,9 @@ export const EmptyState = ({ account }: TProps) => {
 
         <p className="flex justify-center text-center text-xl font-bold text-white">{t('title')}</p>
 
-        {account?.type !== 'watch' && (
+        {!isWatchAccount && (
           <p className="mt-2 max-w-96 text-center text-base text-gray-100">
-            {match({ account, hasAccountWalletConnect })
+            {match({ account, hasWalletConnectAccount })
               .with({ account: { blockchain: 'stellar' } }, () => (
                 <Trans t={t} i18nKey="stellarSubtitle">
                   start
@@ -83,41 +92,42 @@ export const EmptyState = ({ account }: TProps) => {
                   </a>
                 </Trans>
               ))
-              .with({ hasAccountWalletConnect: true }, () => t('subtitleNonWatch'))
+              .with({ hasWalletConnectAccount: true }, () => t('subtitleNonWatch'))
               .otherwise(() => t('subtitleNonWatchWithoutDapp'))}
           </p>
         )}
 
-        {account?.type !== 'watch' && (
-          <div className="mt-6 flex gap-3">
+        {!isWatchAccount && (
+          <div className="mt-6 flex gap-x-3">
             <Button
-              className="w-full"
               label={t('receiveTokensButtonLabel')}
               colorSchema="white"
+              className="w-full"
+              clickableProps={{ className: 'h-10 text-sm' }}
               leftIcon={<TbStepInto aria-hidden />}
               onClick={() => navigate('/receive', { state: { account } })}
-              clickableProps={{ className: 'h-10 text-sm' }}
             />
 
-            {match({ hasAccountFaucet, hasAccountWalletConnect })
-              .with({ hasAccountFaucet: true }, () => (
+            {match({ hasFaucetAccount, hasWalletConnectAccount })
+              .with({ hasFaucetAccount: true }, () => (
                 <Button
-                  className="w-full min-w-26"
                   label={t('faucetButtonLabel')}
                   colorSchema="blue"
-                  leftIcon={<TbDropletDollar aria-hidden />}
+                  className="w-full min-w-26"
                   loading={faucetMutation.isPending}
-                  onClick={handleFaucet}
                   clickableProps={{ className: 'h-10 text-sm' }}
+                  leftIcon={<TbDropletDollar aria-hidden />}
+                  onClick={handleFaucet}
                 />
               ))
-              .with({ hasAccountWalletConnect: true }, () => (
+              .with({ hasWalletConnectAccount: true }, () => (
                 <Button
-                  className="w-full"
                   label={t('connectDappButtonLabel')}
+                  className="w-full"
+                  disabled={isDisconnectedHardwareWalletAccount}
+                  clickableProps={{ className: 'h-10 text-sm' }}
                   leftIcon={<TbPlug aria-hidden />}
                   onClick={modalNavigateWrapper('dapp-connection', { state: { account: account! } })}
-                  clickableProps={{ className: 'h-10 text-sm' }}
                 />
               ))
               .otherwise(() => null)}

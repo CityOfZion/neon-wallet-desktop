@@ -68,7 +68,7 @@
   "synonyms": {
     "acquire": ["erhalten", "bekommen"],
     "add": ["anhängen", "einschließen", "erhöhen", "Summe"],
-    "buy": ["kaufen", "erwerben"],
+    "buy": ["kaufen", "erwerben", "on-ramp", "on ramp"],
     "connect": ["verknüpfen", "verbinden", "vereinen", "assoziieren"],
     "connection": ["Verbindung", "Assoziation", "Beziehung"],
     "create": ["produzieren", "bauen", "machen", "generieren"],
@@ -86,7 +86,7 @@
     "restore": ["wiederaufbauen", "regenerieren"],
     "save": ["bewahren", "behalten", "speichern", "sparen"],
     "secure": ["sicherstellen", "garantieren", "sicher", "unverletzlich", "furchtlos", "versichern", "schützen"],
-    "sell": ["vermarkten", "handeln"],
+    "sell": ["vermarkten", "handeln", "off-ramp", "off ramp"],
     "send": ["übertragen", "versenden", "liefern", "übergeben"],
     "swap": ["tauschen", "wechseln"],
     "trade": ["tauschen", "tauschen", "wechseln", "Ware", "Geschäft", "Geschäft"],
@@ -96,8 +96,8 @@
   "wallet": {
     "encryptedName": "Verschlüsseltes Wallet",
     "firstWalletName": "Mein erstes Wallet",
+    "hardwareWalletName": "{{blockchain}} Hardware-Wallet",
     "importedName": "Importiertes Wallet",
-    "ledgerName": "{{blockchain}} Ledger Wallet",
     "migratedAccountLabel": "Migriertes Konto",
     "migratedWalletName": "Migriertes Wallet",
     "mnemonicWalletName": "Mnemonic-Wallet",

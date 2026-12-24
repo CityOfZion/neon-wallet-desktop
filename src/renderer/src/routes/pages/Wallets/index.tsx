@@ -22,7 +22,11 @@ import { SkinHelper } from '@renderer/helpers/SkinHelper'
 import { StringHelper } from '@renderer/helpers/StringHelper'
 import { TestHelper } from '@renderer/helpers/TestHelper'
 
-import { useAccountsMapSelector, useHasHardwareAccountSelector } from '@renderer/hooks/useAccountSelector'
+import {
+  useAccountsMapSelector,
+  useIsDisconnectedHardwareWalletAccountSelector,
+  useIsHardwareWalletSelector,
+} from '@renderer/hooks/useAccountSelector'
 import { useLoginSessionSelector } from '@renderer/hooks/useAuthSelector'
 import { useBridgeNeo3NeoXValidations } from '@renderer/hooks/useBridgeNeo3NeoXValidations'
 import { useModalNavigate } from '@renderer/hooks/useModalRouter'
@@ -48,7 +52,7 @@ import { SharedAccountHelper } from '@shared/helpers/SharedAccountHelper'
 import { TAccount, TWallet } from '@shared/types/store'
 
 import { AccountList } from './AccountList'
-import { HardwareWalletConnectedBadge } from './HardwareWalletConnectedBadge'
+import { HardwareWalletBadge } from './HardwareWalletBadge'
 import { PanelTransition } from './PanelTransition'
 import { WalletsSelect } from './WalletsSelect'
 
@@ -60,28 +64,33 @@ const WalletsPage = () => {
   const { t } = useTranslation('pages', { keyPrefix: 'wallets' })
   const { t: tCommonBlockchain } = useTranslation('common', { keyPrefix: 'blockchain' })
   const { wallets } = useWalletsSelector()
-  const { hasHardwareAccount } = useHasHardwareAccountSelector()
   const { modalNavigate, modalNavigateWrapper } = useModalNavigate()
   const { loginSession } = useLoginSessionSelector()
   const { selectedWallet } = useSelectedWalletSelector()
   const { selectedAccount } = useSelectedAccountSelector()
+  const { isHardwareWallet } = useIsHardwareWalletSelector(selectedWallet)
+  const { isDisconnectedHardwareWalletAccount } = useIsDisconnectedHardwareWalletAccountSelector(selectedAccount)
+  const { canAccountBridge } = useBridgeNeo3NeoXValidations(selectedAccount)
   const { accountsMapRef } = useAccountsMapSelector()
   const { walletsMapRef } = useWalletsMapSelector()
   const navigate = useNavigate()
   const navigateReset = useNavigateReset()
   const dispatch = useAppDispatch()
   const location = useLocation() as Location<TLocationState>
-  const { canAccountBridge } = useBridgeNeo3NeoXValidations(selectedAccount)
   const outlet = useOutlet({ account: selectedAccount })
 
   const service = selectedAccount
     ? BlockchainServiceHelper.bsAggregator.blockchainServicesByName[selectedAccount.blockchain]
     : undefined
 
-  const isKeyLoginSession = loginSession?.type === 'key'
   const menuLayoutId = `wallets-menu-link-${selectedAccount?.id}`
-  const hasNftMenuItem = !!service && hasNft(service)
   const accountSkinColor = selectedAccount ? SkinHelper.getAccountSkinColor(selectedAccount) : undefined
+  const isKeyLoginSession = loginSession?.type === 'key'
+
+  const hasNftsMenuItem = !!service && hasNft(service)
+
+  const hasConnectionsMenuItem =
+    !!service && hasWalletConnect(service) && (selectedAccount?.type !== 'watch' || isHardwareWallet)
 
   const handleSelectAccount = (selected: TAccount) => {
     navigate(location.pathname, { state: { account: selected } })
@@ -182,17 +191,20 @@ const WalletsPage = () => {
   }, [wallets, location.state])
 
   useLayoutEffect(() => {
-    if (!hasNftMenuItem && location.pathname.startsWith('/wallets/nfts')) {
+    const shouldLeaveNfts = !hasNftsMenuItem && location.pathname.startsWith('/wallets/nfts')
+    const shouldLeaveConnections = !hasConnectionsMenuItem && location.pathname.startsWith('/wallets/connections')
+
+    if (shouldLeaveNfts || shouldLeaveConnections) {
       navigateReset('/wallets/overview', { state: { account: selectedAccount } })
     }
-  }, [hasNftMenuItem, navigateReset, location.pathname, selectedAccount])
+  }, [hasNftsMenuItem, hasConnectionsMenuItem, navigateReset, location.pathname, selectedAccount])
 
   return (
     <MainLayout
       heading={
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-x-2">
           <WalletsSelect wallets={wallets} value={selectedWallet} onSelect={handleSelectWallet} />
-          {hasHardwareAccount && <HardwareWalletConnectedBadge />}
+          <HardwareWalletBadge />
         </div>
       }
       rightComponent={
@@ -250,7 +262,7 @@ const WalletsPage = () => {
                 />
               </main>
 
-              {(selectedWallet.encryptedMnemonic || (selectedWallet.type === 'hardware' && hasHardwareAccount)) && (
+              {(selectedWallet.encryptedMnemonic || isHardwareWallet) && (
                 <footer className="flex flex-col gap-4 pb-5">
                   <Separator />
 
@@ -260,6 +272,7 @@ const WalletsPage = () => {
                       variant="outlined"
                       className="w-full"
                       flat
+                      disabled={isDisconnectedHardwareWalletAccount}
                       iconsOnEdge={false}
                       leftIcon={<MdAdd aria-hidden />}
                       onClick={modalNavigateWrapper('persist-account', { state: { wallet: selectedWallet } })}
@@ -330,8 +343,8 @@ const WalletsPage = () => {
                             onClick={modalNavigateWrapper('persist-account', { state: { account: selectedAccount } })}
                           />
 
-                          {selectedAccount.type !== 'watch' &&
-                            selectedAccount.type !== 'hardware' &&
+                          {selectedAccount.type === 'standard' &&
+                            !!selectedAccount.encryptedKey &&
                             !isKeyLoginSession && (
                               <ActionPopover.Item
                                 label={t('exportKeyButtonLabel')}
@@ -345,6 +358,7 @@ const WalletsPage = () => {
                             <ActionPopover.Item
                               label={t('neo3NeoXBridgeButtonLabel')}
                               colorSchema="white"
+                              disabled={isDisconnectedHardwareWalletAccount}
                               leftIcon={<TbReplace2 aria-hidden className="text-neon" />}
                               onClick={handleNeo3NeoXBridge}
                             />
@@ -361,7 +375,7 @@ const WalletsPage = () => {
 
                           {selectedAccount.blockchain === 'stellar' && (
                             <ActionPopover.Item
-                              label={t('stellarTrustlineButtonLabel')}
+                              label={t('stellarTrustlinesButtonLabel')}
                               colorSchema="white"
                               leftIcon={<TbShieldCheck aria-hidden className="text-neon" />}
                               onClick={handleGoToManageTrustlines}
@@ -373,7 +387,7 @@ const WalletsPage = () => {
                   </header>
 
                   <div className="flex h-full min-h-0 bg-gray-900/30">
-                    <ul className="w-full max-w-46.5 min-w-46.5 border-r border-gray-300/30">
+                    <ul className="w-46 max-w-46 min-w-46 border-r border-gray-300/30">
                       <li>
                         <MenuLink
                           layoutId={menuLayoutId}
@@ -398,7 +412,7 @@ const WalletsPage = () => {
                         </MenuLink>
                       </li>
 
-                      {hasNftMenuItem && (
+                      {hasNftsMenuItem && (
                         <li>
                           <Separator containerClassName="px-3" />
 
@@ -426,7 +440,7 @@ const WalletsPage = () => {
                         </MenuLink>
                       </li>
 
-                      {selectedAccount.type !== 'watch' && hasWalletConnect(service) && (
+                      {hasConnectionsMenuItem && (
                         <li>
                           <Separator containerClassName="px-3" />
 

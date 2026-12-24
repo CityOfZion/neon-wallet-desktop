@@ -51,16 +51,6 @@
   "chartCardList": {
     "title": "Token pricing"
   },
-  "claimGasButton": {
-    "balanceLessFee": "Can't claim because balance will not cover network fees!",
-    "buttonLabel": "Claim GAS",
-    "claimAmount": "{{amount}} {{symbol}}",
-    "errorToGetUnclaimed": "Can't get unclaimed amount",
-    "feeToClaim": "Fee to claim: {{fee}} {{symbol}}",
-    "unclaimedLessFee": "Claim is unavailable as claimable amount doesn't cover network fee!",
-    "youDoNotHaveUnclaimed": "You don't have unclaimed {{symbol}}!",
-    "youHaveUnclaimed": "You have unclaimed {{symbol}}!"
-  },
   "commonScreenActions": {
     "connectButtonLabel": "Connect",
     "discordLinkLabel": "Join our Discord",
@@ -109,7 +99,12 @@
     "paste": "Paste"
   },
   "greyAccountSelect": {
+    "disconnectedHardwareWalletAccountSelectionMessage": "Your hardware wallet is disconnected, connect it first",
     "empty": "No accounts",
+    "hardwareWalletIcon": {
+      "connectedLabel": "Hardware wallet connected",
+      "disconnectedLabel": "Hardware wallet disconnected"
+    },
     "placeholder": "Select account…"
   },
   "greyAmountInput": {
@@ -120,12 +115,27 @@
     "empty": "No tokens",
     "placeholder": "Select token…"
   },
+  "hardwareWalletBadge": {
+    "connectedLabel": "Hardware wallet connected",
+    "disconnectedLabel": "Hardware wallet disconnected"
+  },
   "mnemonicOrKeyAccountSelection": {
     "accountsLength": "{{length}} address(es) found",
     "alreadyExists": "Already exists",
     "deselectAllButtonLabel": "Deselect all",
     "noAccountsToImport": "No accounts found or already exist, check your input and try again later, please.",
     "selectAllButtonLabel": "Select all"
+  },
+  "neo3ClaimGasBanner": {
+    "balanceLessFee": "Can't claim because balance will not cover network fees!",
+    "buttonLabel": "Claim GAS",
+    "claimAmount": "{{amount}} {{symbol}}",
+    "connectHardwareWallet": "Connect your hardware wallet to claim {{symbol}}.",
+    "errorToGetUnclaimed": "Can't get unclaimed amount.",
+    "feeToClaim": "Fee to claim: {{fee}} {{symbol}}.",
+    "unclaimedLessFee": "Claim is unavailable as claimable amount doesn't cover network fee!",
+    "youDoNotHaveUnclaimed": "You don't have unclaimed {{symbol}}!",
+    "youHaveUnclaimed": "You have unclaimed {{symbol}}!"
   },
   "neonMigrateSteps": {
     "inNeon": {
@@ -222,17 +232,18 @@
       },
       "copyAddressButtonLabel": "Copy address",
       "copyTxIdLabel": "Copy tx ID",
-      "invocationCountLabel": "Invocations",
+      "invocationCountLabel": "Invocations: {{ invocationCount }}",
       "networkFeeAmountLabel": "Network fee: {{ networkFeeAmount }}",
       "nftImageAltLabel": "NFT image",
       "nftImageAltWithNameLabel": "NFT image: {{ name }}",
       "nftLabel": "NFT",
-      "notificationCountLabel": "Notifications",
+      "notificationCountLabel": "Notifications: {{ notificationCount }}",
       "pendingDataLabel": "Processing…",
       "pendingTooltipLabel": "This transaction is processing, please wait",
       "systemFeeAmountLabel": "System fee: {{ systemFeeAmount }}",
       "totalAmountLabel": "Total: {{ totalAmount }}",
-      "txIdLabel": "Tx ID"
+      "txIdLabel": "Tx ID:",
+      "txIdTooltipLabel": "Tx ID: {{ txId }}"
     },
     "notFoundDescription": "Make a transaction and it'll appear here",
     "notFoundTitle": "No transactions to display"

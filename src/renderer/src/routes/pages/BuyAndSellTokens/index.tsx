@@ -93,7 +93,7 @@ const BuyAndSellTokensPage = () => {
   }
 
   const handleChangeTab = (newTab: TParams['tab']) => {
-    navigate(`/buy-and-sell-tokens/${newTab}`, account ? { state: { account } } : undefined)
+    navigate(`/buy-and-sell-tokens/${newTab}`, { replace: true, state: { account } })
   }
 
   const handleRestart = () => {

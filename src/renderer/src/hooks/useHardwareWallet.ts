@@ -10,7 +10,7 @@ import { utilityReducerActions } from '@renderer/store/reducers/utility'
 import { SharedAccountHelper } from '@shared/helpers/SharedAccountHelper'
 import { AppError } from '@shared/helpers/SharedErrorHelper'
 import { TUseHardwareWalletByUsbStatus } from '@shared/types/hooks'
-import { TAccount, TWallet } from '@shared/types/store'
+import { TAccount, TLastIndexesByWallet, TWallet } from '@shared/types/store'
 
 import { useEditAccount, useImportAccount } from './useAccountActions'
 import { useAccountsWithWalletMapSelector } from './useAccountSelector'
@@ -18,6 +18,7 @@ import { useLoginSessionSelector } from './useAuthSelector'
 import { useAppDispatch } from './useRedux'
 import { useLastIndexesByWallet } from './useUtilitySelector'
 import { useCreateWallet, useEditWallet } from './useWalletActions'
+import { useWalletsSelector } from './useWalletSelector'
 
 const CONNECT_MAX_ATTEMPTS = 10
 
@@ -25,10 +26,40 @@ export const useHardwareWalletByUsb = () => {
   const { t } = useTranslation('common')
 
   const { lastIndexesByWalletRef } = useLastIndexesByWallet()
+  const { walletsRef } = useWalletsSelector()
 
   const [status, setStatus] = useState<TUseHardwareWalletByUsbStatus>('searching')
 
   const abortControllerRef = useRef<AbortController>(null)
+
+  const getLastIndexesByWallet = () => {
+    const lastIndexesByWallet: TLastIndexesByWallet = {}
+
+    Object.entries(lastIndexesByWalletRef.current).forEach(([blockchain, lastIndexes]) => {
+      lastIndexesByWallet[blockchain as TBSServiceName] = { ...lastIndexes }
+    })
+
+    walletsRef.current
+      .filter(wallet => wallet.type === 'hardware')
+      .forEach(wallet => {
+        const firstAccount = wallet.accounts.find(account => account.order === 0)
+
+        if (!firstAccount) return
+
+        const maxOrder = Math.max(
+          ...wallet.accounts.filter(account => account.blockchain === firstAccount.blockchain).map(({ order }) => order)
+        )
+
+        const lastIndexes = lastIndexesByWallet[firstAccount.blockchain] || {}
+        const lastIndex = lastIndexes[firstAccount.address]
+
+        if (lastIndex !== undefined && lastIndex >= maxOrder) return
+
+        lastIndexesByWallet[firstAccount.blockchain] = { ...lastIndexes, [firstAccount.address]: maxOrder }
+      })
+
+    return lastIndexesByWallet
+  }
 
   const connect = async () => {
     abortControllerRef.current = new AbortController()
@@ -51,7 +82,7 @@ export const useHardwareWalletByUsb = () => {
 
       try {
         const info = await window.api.sendAsync('hardwareWallet:connectByUsb', {
-          lastIndexesByWallet: lastIndexesByWalletRef.current,
+          lastIndexesByWallet: getLastIndexesByWallet(),
         })
 
         if (abortControllerRef.current.signal.aborted) {
@@ -60,6 +91,7 @@ export const useHardwareWalletByUsb = () => {
         }
 
         setStatus('connected')
+
         // Improve the UX
         await BSUtilsHelper.wait(1000)
 
@@ -131,14 +163,14 @@ export const useCreateHardwareWallet = () => {
 
         if (!existentWallet) {
           wallet = createWallet({
-            name: tCommon('wallet.ledgerName', { blockchain: tCommon(`blockchain.${blockchain}`) }),
+            name: tCommon('wallet.hardwareWalletName', { blockchain: tCommon(`blockchain.${blockchain}`) }),
             type: 'hardware',
           })
         } else {
           wallet = editWallet({
             wallet: existentWallet,
             data: {
-              name: tCommon('wallet.ledgerName', { blockchain: tCommon(`blockchain.${blockchain}`) }),
+              name: tCommon('wallet.hardwareWalletName', { blockchain: tCommon(`blockchain.${blockchain}`) }),
               type: 'hardware',
             },
           })
@@ -193,6 +225,7 @@ export const useAddAccountHardwareWallet = () => {
       if (wallet.type !== 'hardware') {
         throw new AppError(tCommon('hardwareWallet.errors.walletIsNotHardware'))
       }
+
       // When a wallet is hardware, all accounts are from the same blockchain
       const blockchain = wallet.accounts[0].blockchain
 
@@ -208,7 +241,7 @@ export const useAddAccountHardwareWallet = () => {
         type: 'hardware',
         wallet,
         order: accountOrder,
-        name: accountName || `Account ${accountOrder + 1}`,
+        name: accountName || tCommon('account.defaultName', { accountNumber: accountOrder + 1 }),
       })
 
       const firstAccount = await window.api.sendAsync('hardwareWallet:getAccount', { index: 0, blockchain })

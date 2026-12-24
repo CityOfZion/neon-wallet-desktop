@@ -68,7 +68,7 @@
   "synonyms": {
     "acquire": ["obtain", "get"],
     "add": ["append", "include", "increase", "sum"],
-    "buy": ["purchase", "acquire"],
+    "buy": ["purchase", "acquire", "on-ramp", "on ramp"],
     "connect": ["link", "join", "unite", "associate"],
     "connection": ["link", "association", "relation"],
     "create": ["produce", "build", "make", "generate"],
@@ -86,7 +86,7 @@
     "restore": ["rebuild", "regenerate"],
     "save": ["preserve", "keep", "store", "economize"],
     "secure": ["ensure", "guarantee", "safe", "inviolable", "unafraid", "insure", "protect"],
-    "sell": ["market", "deal"],
+    "sell": ["market", "deal", "off-ramp", "off ramp"],
     "send": ["transmit", "ship", "deliver", "commit"],
     "swap": ["exchange", "switch"],
     "trade": ["exchange", "barter", "switch", "merchandise", "business", "deal"],
@@ -94,14 +94,14 @@
     "view": ["see", "look at", "observe", "watch"]
   },
   "wallet": {
-    "encryptedName": "Encrypted Wallet",
-    "firstWalletName": "My First Wallet",
-    "importedName": "Imported Wallet",
-    "ledgerName": "{{blockchain}} Ledger Wallet",
+    "encryptedName": "Encrypted wallet",
+    "firstWalletName": "My first wallet",
+    "hardwareWalletName": "{{blockchain}} hardware wallet",
+    "importedName": "Imported wallet",
     "migratedAccountLabel": "Migrated account",
-    "migratedWalletName": "Migrated Wallet",
-    "mnemonicWalletName": "Mnemonic Wallet",
-    "watchAccount": "Watch Account"
+    "migratedWalletName": "Migrated wallet",
+    "mnemonicWalletName": "Mnemonic wallet",
+    "watchAccount": "Watch account"
   },
   "walletConnect": {
     "errorsByCode": {

@@ -49,6 +49,10 @@ export type TStringHelperCapitalizeOptions = {
   preserveRest?: boolean
 }
 
+export type TStringHelperFormatListOptions = Intl.ListFormatOptions & {
+  language: TLanguage
+}
+
 export type TDateHelperFormatLocalizedOptions = {
   format: string
   language: TLanguage

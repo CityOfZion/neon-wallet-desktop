@@ -164,13 +164,14 @@ const PersistAccountModal = () => {
             <span className="mt-2 text-xs text-white">{t('deleteAccountSubtext')}</span>
             <Button
               label={t('deleteAccountTitle')}
-              type="button"
-              leftIcon={<MdDeleteForever aria-hidden />}
-              className="mt-7"
               variant="outlined"
-              onClick={() => modalNavigate('delete-account', { state: { account: modalStateAccount } })}
               colorSchema="error"
+              type="button"
+              className="mt-7"
               flat
+              iconsOnEdge={false}
+              leftIcon={<MdDeleteForever aria-hidden />}
+              onClick={() => modalNavigate('delete-account', { state: { account: modalStateAccount } })}
             />
           </Fragment>
         </div>
