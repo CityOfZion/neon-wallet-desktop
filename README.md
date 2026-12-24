@@ -4,7 +4,7 @@
 
 ## Features
 
-- **Ethereum & NEO X Support**: Manage both Ethereum and NEO assets seamlessly within the same wallet.
+- **Multi-Blockchain Support**: Manage Neo 3, Neo X, Bitcoin, Solana, Stellar, Ethereum and EVM (Polygon, Base and Arbitrum) assets seamlessly within the same wallet. Neo Legacy is no longer supported.
 - **New Product Design**: Enjoy a fresh, modern design focused on usability and aesthetics.
 - **Common Platform Code**: Unified codebase across all supported platforms, ensuring consistent performance and faster updates.
 - **Multi-Wallet Architecture**: Easily manage multiple wallets from a single interface, perfect for users with diverse asset portfolios.

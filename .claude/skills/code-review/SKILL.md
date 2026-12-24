@@ -40,7 +40,7 @@ The review is a single general PR comment holding a checklist that developers us
 
 ### Bugs, logic and blocking code
 
-- The code does what the task/commit says, including edge cases: empty lists, `undefined`/`null`, loading and error states, hardware wallet (Ledger) logins, watch accounts, every supported blockchain (Neo 3, Neo Legacy, Neo X, Bitcoin, Solana, Ethereum/EVMs, Stellar) and network changes (mainnet/testnet).
+- The code does what the task/commit says, including edge cases: empty lists, `undefined`/`null`, loading and error states, hardware wallet (Ledger) logins, watch accounts, every supported blockchain (Neo 3, Neo X, Bitcoin, Solana, Ethereum/EVMs, Stellar) and network changes (mainnet/testnet).
 - Do not use `||` or truthiness checks when `0` or `''` are valid values (amounts, decimals, block `0`, indexes); use `??`, `typeof x === 'number'` or explicit checks. Use `!!` for booleans rendered in JSX conditions.
 - Compare accounts by blockchain and address (use `AccountHelper` / `SharedAccountHelper.buildAccountKey`), and token hashes normalized (`BSTokenHelper.normalizeHash`, `predicateByHash`).
 - Amount math must use `BSBigNumber`/`BSBigHumanAmount`/`BSBigUnitAmount` with the token decimals; never JS number math with crypto amounts.

@@ -82,7 +82,7 @@ test.describe('Edit contact', () => {
     await window.getByTestId('edit-contact-address-button').click()
 
     await window.getByTestId('contact-blockchain-select').click()
-    await window.getByTestId('contact-blockchain-select-item').filter({ hasText: 'Neo Legacy' }).click()
+    await window.getByTestId('contact-blockchain-select-item').filter({ hasText: 'Ethereum' }).click()
 
     await expect(window.getByTestId('address-or-domain-error-message')).toBeVisible()
 
