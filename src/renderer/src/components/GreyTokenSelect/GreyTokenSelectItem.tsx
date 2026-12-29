@@ -19,16 +19,17 @@ const defaultTokenImageUrl = `${ConstantsHelper.neonIconsUrl}/tokens/default-tok
 
 export const GreyTokenSelectItem = ({ token, blockchain }: TProps) => {
   const { t: tCommonBlockchain } = useTranslation('common', { keyPrefix: 'blockchain' })
-  const { network } = token
-  const blockchainName = blockchain ? tCommonBlockchain(blockchain) : network
-  const defaultImageUrl = `${ConstantsHelper.neonIconsUrl}/tokens/${blockchain || network}/${token.hash}.png`
+
+  const blockchainName = blockchain || token.network || token.chain
+  const blockchainLabel = blockchain ? tCommonBlockchain(blockchain, { defaultValue: blockchainName }) : blockchainName
+  const defaultImageUrl = `${ConstantsHelper.neonIconsUrl}/tokens/${blockchainName}/${token.hash}.png`
 
   const [imageUrl, setImageUrl] = useState(defaultImageUrl)
 
   const handleError = () => {
-    const tokenImageUrl = token.imageUrl
+    const nextImageUrl = token.imageUrl
 
-    setImageUrl(!!tokenImageUrl && tokenImageUrl !== imageUrl ? tokenImageUrl : defaultTokenImageUrl)
+    setImageUrl(!!nextImageUrl && nextImageUrl !== imageUrl ? nextImageUrl : defaultTokenImageUrl)
   }
 
   useEffect(() => {
@@ -37,15 +38,20 @@ export const GreyTokenSelectItem = ({ token, blockchain }: TProps) => {
 
   return (
     <Fragment>
-      <img src={imageUrl} className="size-4 rounded-full" onError={handleError} alt={token.symbol} />
+      <img
+        src={imageUrl}
+        alt={token.symbol}
+        className="max-size-4 min-size-4 size-4 rounded-full"
+        onError={handleError}
+      />
 
       <Tooltip
-        title={blockchainName ? `${token.symbol} | ${blockchainName}` : ''}
+        title={blockchainLabel ? `${token.symbol} | ${blockchainLabel}` : ''}
         contentProps={{ className: 'uppercase' }}
       >
-        <span className="flex w-fit min-w-0 items-center gap-1">
-          <span className="text-left text-sm text-white uppercase">{StringHelper.truncate(token.symbol, 4)}</span>
-          {blockchainName && <span className="truncate text-sm text-gray-100 uppercase">{` | ${blockchainName}`}</span>}
+        <span className="w-fit min-w-0 truncate text-left text-sm text-gray-100 uppercase">
+          <span className="text-white">{StringHelper.truncate(token.symbol, 4)}</span>
+          {blockchainLabel && ` | ${blockchainLabel}`}
         </span>
       </Tooltip>
 
