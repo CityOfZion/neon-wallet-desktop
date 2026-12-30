@@ -8,13 +8,13 @@ import { match } from 'ts-pattern'
 import { BlockchainIcon } from '@renderer/components/BlockchainIcon'
 import { Button } from '@renderer/components/Button'
 import { Loader } from '@renderer/components/Loader'
-import { Tooltip } from '@renderer/components/Tooltip'
+import { TruncatedBannerText } from '@renderer/components/TruncatedBannerText'
 
 import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 
+import { useIsDisconnectedHardwareWalletAccountSelector } from '@renderer/hooks/useAccountSelector'
 import { useBalance } from '@renderer/hooks/useBalances'
-import { useIsTruncated } from '@renderer/hooks/useIsTruncated'
 import { useUnclaimed, useUnclaimedMutation } from '@renderer/hooks/useUnclaimed'
 
 import TbTransform from '@renderer/assets/images/tb-transform.svg?react'
@@ -26,8 +26,9 @@ type TProps = {
   blockchainService: IBlockchainService<TBSServiceName> & IBSWithClaim<TBSServiceName>
 }
 
-export const ClaimGasBanner = ({ account, blockchainService }: TProps) => {
-  const { t } = useTranslation('components', { keyPrefix: 'claimGasButton' })
+export const Neo3ClaimGasBanner = ({ account, blockchainService }: TProps) => {
+  const { t } = useTranslation('components', { keyPrefix: 'neo3ClaimGasBanner' })
+  const { isDisconnectedHardwareWalletAccount } = useIsDisconnectedHardwareWalletAccountSelector(account)
 
   // Keep latest `t` in a ref so changing the language doesn't re-run the error effect
   const tRef = useRef(t)
@@ -56,13 +57,11 @@ export const ClaimGasBanner = ({ account, blockchainService }: TProps) => {
   const isWatchAccount = account.type === 'watch'
   const claimToken = blockchainService.claimService.claimToken
 
-  const { ref: messageRef, isTruncated: isMessageTruncated } = useIsTruncated<HTMLSpanElement>()
-
   useEffect(() => {
     if (!unclaimedQuery.error) return
 
     ToastHelper.error({ message: tRef.current('errorToGetUnclaimed') })
-    LoggerHelper.error(unclaimedQuery.error, { where: 'ClaimGasBanner', operation: 'getUnclaimed' })
+    LoggerHelper.error(unclaimedQuery.error, { where: 'Neo3ClaimGasBanner', operation: 'getUnclaimed' })
   }, [unclaimedQuery.error])
 
   return (
@@ -78,51 +77,21 @@ export const ClaimGasBanner = ({ account, blockchainService }: TProps) => {
             </div>
 
             {match({
+              isDisconnectedHardwareWalletAccount,
               feeIsLessThanBalance,
               feeIsLessThanUnclaimed,
               unclaimedNumber: unclaimedQuery.data?.unclaimedNumber,
             })
+              .with({ isDisconnectedHardwareWalletAccount: true }, () => (
+                <TruncatedBannerText title={t('connectHardwareWallet', { symbol: claimToken.symbol })} />
+              ))
               .with({ unclaimedNumber: 0 }, () => (
-                <Tooltip
-                  title={t('youDoNotHaveUnclaimed', { symbol: claimToken.symbol })}
-                  open={isMessageTruncated ? undefined : false}
-                  variant="black"
-                  delayDuration={0}
-                  contentProps={{ className: 'max-w-64' }}
-                >
-                  <span ref={messageRef} className="truncate text-gray-300">
-                    {t('youDoNotHaveUnclaimed', { symbol: claimToken.symbol })}
-                  </span>
-                </Tooltip>
+                <TruncatedBannerText title={t('youDoNotHaveUnclaimed', { symbol: claimToken.symbol })} />
               ))
-              .with({ feeIsLessThanUnclaimed: false }, () => (
-                <Tooltip
-                  title={t('unclaimedLessFee')}
-                  open={isMessageTruncated ? undefined : false}
-                  variant="black"
-                  delayDuration={0}
-                  contentProps={{ className: 'max-w-64' }}
-                >
-                  <span ref={messageRef} className="truncate text-gray-300">
-                    {t('unclaimedLessFee')}
-                  </span>
-                </Tooltip>
-              ))
-              .with({ feeIsLessThanBalance: false }, () => (
-                <Tooltip
-                  title={t('balanceLessFee')}
-                  open={isMessageTruncated ? undefined : false}
-                  variant="black"
-                  delayDuration={0}
-                  contentProps={{ className: 'max-w-64' }}
-                >
-                  <span ref={messageRef} className="truncate text-gray-300">
-                    {t('balanceLessFee')}
-                  </span>
-                </Tooltip>
-              ))
+              .with({ feeIsLessThanUnclaimed: false }, () => <TruncatedBannerText title={t('unclaimedLessFee')} />)
+              .with({ feeIsLessThanBalance: false }, () => <TruncatedBannerText title={t('balanceLessFee')} />)
               .with({ feeIsLessThanBalance: true }, () => (
-                <Tooltip
+                <TruncatedBannerText
                   title={
                     isWatchAccount
                       ? t('youHaveUnclaimed', { symbol: claimToken.symbol })
@@ -131,24 +100,18 @@ export const ClaimGasBanner = ({ account, blockchainService }: TProps) => {
                           symbol: claimToken.symbol,
                         })}`
                   }
-                  open={isMessageTruncated ? undefined : false}
-                  variant="black"
-                  delayDuration={0}
-                  contentProps={{ className: 'max-w-64' }}
                 >
-                  <span ref={messageRef} className="truncate text-gray-300">
-                    <span className="text-gray-100">{t('youHaveUnclaimed', { symbol: claimToken.symbol })}</span>
+                  <span className="text-gray-100">{t('youHaveUnclaimed', { symbol: claimToken.symbol })}</span>
 
-                    {!isWatchAccount && (
-                      <Fragment>
-                        {` ${t('feeToClaim', {
-                          fee: unclaimedQuery.data?.fee,
-                          symbol: claimToken.symbol,
-                        })}`}
-                      </Fragment>
-                    )}
-                  </span>
-                </Tooltip>
+                  {!isWatchAccount && (
+                    <Fragment>
+                      {` ${t('feeToClaim', {
+                        fee: unclaimedQuery.data?.fee,
+                        symbol: claimToken.symbol,
+                      })}`}
+                    </Fragment>
+                  )}
+                </TruncatedBannerText>
               ))
               .otherwise(() => (
                 <Fragment />
@@ -156,17 +119,18 @@ export const ClaimGasBanner = ({ account, blockchainService }: TProps) => {
           </div>
 
           <div className="flex shrink-0 items-center gap-x-5">
-            <span className="truncate">
-              {t('claimAmount', {
-                amount: unclaimedQuery.data?.unclaimed || 0,
-                symbol: claimToken.symbol,
-              })}
-            </span>
+            {!!unclaimedQuery.data?.unclaimed && unclaimedQuery.data.unclaimed !== '0' && (
+              <span className="truncate">
+                {t('claimAmount', {
+                  amount: unclaimedQuery.data.unclaimed,
+                  symbol: claimToken.symbol,
+                })}
+              </span>
+            )}
 
             <Button
               label={t('buttonLabel')}
-              className="w-28"
-              leftIcon={<TbTransform aria-hidden />}
+              className="w-28 max-w-28 min-w-28"
               disabled={
                 isWatchAccount ||
                 !feeIsLessThanBalance ||
@@ -176,6 +140,8 @@ export const ClaimGasBanner = ({ account, blockchainService }: TProps) => {
               }
               flat
               loading={unclaimedMutation.isPending}
+              iconsOnEdge={false}
+              leftIcon={<TbTransform aria-hidden />}
               onClick={() => unclaimedMutation.mutate(account)}
             />
           </div>

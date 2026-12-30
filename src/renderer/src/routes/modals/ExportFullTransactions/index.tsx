@@ -225,9 +225,10 @@ const ExportFullTransactionsModal = () => {
               onSelectDateTo={handleSelectDateTo}
             />
 
-            <div className="mt-7 flex items-end gap-2.5">
+            <div className="mt-7 mb-10 flex items-end gap-2.5">
               <Input
                 label={t('form.selectedFolderPathInputLabel')}
+                placeholder={t('form.selectedFolderPathInputPlaceholder')}
                 compacted
                 readOnly
                 value={actionData.selectedFolderPath || ''}

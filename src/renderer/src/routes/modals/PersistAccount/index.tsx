@@ -7,10 +7,13 @@ import { Button } from '@renderer/components/Button'
 import { Input } from '@renderer/components/Input'
 import { Separator } from '@renderer/components/Separator'
 
+import { LoggerHelper } from '@renderer/helpers/LoggerHelper'
 import { SkinHelper } from '@renderer/helpers/SkinHelper'
 import { StringHelper } from '@renderer/helpers/StringHelper'
+import { ToastHelper } from '@renderer/helpers/ToastHelper'
 
 import { useCreateStandardAccount } from '@renderer/hooks/useAccountActions'
+import { useAccountsSelector } from '@renderer/hooks/useAccountSelector'
 import { useActions } from '@renderer/hooks/useActions'
 import { useAddAccountHardwareWallet } from '@renderer/hooks/useHardwareWallet'
 import { useModalNavigate, useModalState } from '@renderer/hooks/useModalRouter'
@@ -23,6 +26,7 @@ import TbPencil from '@renderer/assets/images/tb-pencil.svg?react'
 import TbPlus from '@renderer/assets/images/tb-plus.svg?react'
 
 import { authReducerActions } from '@renderer/store/reducers/auth'
+import { AppError } from '@shared/helpers/SharedErrorHelper'
 import type { TModalState } from '@shared/types/modal'
 import { TSkin } from '@shared/types/store'
 
@@ -38,9 +42,10 @@ const MAX_NAME_LENGTH = 30
 const PersistAccountModal = () => {
   const { t } = useTranslation('modals', { keyPrefix: 'persistAccount' })
   const { modalNavigate, modalErase } = useModalNavigate()
-  const modalState = useModalState<TModalState<'persist-account'>>()
   const { createStandardAccount } = useCreateStandardAccount()
   const { addNewHardwareAccount } = useAddAccountHardwareWallet()
+  const { accountsRef } = useAccountsSelector()
+  const modalState = useModalState<TModalState<'persist-account'>>()
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
 
@@ -71,7 +76,14 @@ const PersistAccountModal = () => {
     }
 
     if (modalStateAccount) {
-      dispatch(authReducerActions.saveAccount({ ...modalStateAccount, name: nameValidation.trimmedValue, skin }))
+      const currentAccount = accountsRef.current.find(
+        ({ id, idWallet }) => id === modalStateAccount.id && idWallet === modalStateAccount.idWallet
+      )
+
+      if (currentAccount) {
+        dispatch(authReducerActions.saveAccount({ ...currentAccount, name: nameValidation.trimmedValue, skin }))
+      }
+
       modalNavigate(-1)
 
       return
@@ -102,10 +114,19 @@ const PersistAccountModal = () => {
       return
     }
 
-    const account = await addNewHardwareAccount(modalStateWallet, nameValidation.trimmedValue)
+    try {
+      const account = await addNewHardwareAccount(modalStateWallet, nameValidation.trimmedValue)
 
-    modalErase()
-    navigate('/wallets/overview', { state: { account } })
+      modalErase()
+      navigate('/wallets/overview', { state: { account } })
+    } catch (error) {
+      LoggerHelper.error(error, { where: 'PersistAccountModal', operation: 'addNewHardwareAccount' })
+
+      ToastHelper.error({
+        id: 'persist-account-add-hardware-account-error',
+        message: AppError.wrap(error).displayMessage,
+      })
+    }
   }
 
   return (
@@ -116,7 +137,7 @@ const PersistAccountModal = () => {
     >
       <form onSubmit={handleAct(handleSubmit)} className="flex h-full flex-col justify-between">
         <div>
-          <div className="mb-2.5 flex flex-col gap-6 text-xs text-gray-100">
+          <div className="mb-2 flex flex-col gap-6 text-xs text-gray-100">
             {!modalStateAccount && <p>{t('subtitleCreate')}</p>}
             <label htmlFor="name-input" className="font-bold uppercase">
               {t('inputLabel')}
@@ -134,9 +155,9 @@ const PersistAccountModal = () => {
             clearable
           />
 
-          <div className="flex flex-col gap-6 pt-4 pb-2">
-            {!modalStateAccount && <p className="text-xs text-gray-300 italic">{t('inputSubtitle')}</p>}
-            <Separator />
+          <div className="flex flex-col">
+            {!modalStateAccount && <p className="mt-2 text-xs text-gray-300 italic">{t('inputSubtitle')}</p>}
+            <Separator containerClassName="mt-6" />
           </div>
 
           <SkinSelector
@@ -164,13 +185,14 @@ const PersistAccountModal = () => {
             <span className="mt-2 text-xs text-white">{t('deleteAccountSubtext')}</span>
             <Button
               label={t('deleteAccountTitle')}
-              type="button"
-              leftIcon={<MdDeleteForever aria-hidden />}
-              className="mt-7"
               variant="outlined"
-              onClick={() => modalNavigate('delete-account', { state: { account: modalStateAccount } })}
               colorSchema="error"
+              type="button"
+              className="mt-7"
               flat
+              iconsOnEdge={false}
+              leftIcon={<MdDeleteForever aria-hidden />}
+              onClick={() => modalNavigate('delete-account', { state: { account: modalStateAccount } })}
             />
           </Fragment>
         </div>

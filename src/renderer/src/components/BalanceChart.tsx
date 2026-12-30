@@ -99,12 +99,10 @@ export const BalanceChart = ({ balances, sortedBalances, className }: TProps) =>
                 }}
               />
 
-              <div className="mt-3 flex min-w-0 items-start gap-2">
+              <div className="mt-3 flex min-w-0 items-start gap-x-1.5">
                 <div
-                  className="mt-1 h-2 w-2 min-w-2 rounded-full"
-                  style={{
-                    backgroundColor: bar.color,
-                  }}
+                  className="max-size-2 min-size-2 mt-1 size-2 rounded-full"
+                  style={{ backgroundColor: bar.color }}
                 />
 
                 <span className="min-w-0 truncate text-xs font-normal text-white">{bar.name}</span>

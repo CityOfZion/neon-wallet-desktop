@@ -5,14 +5,15 @@ import { useTranslation } from 'react-i18next'
 
 import { BlockchainIcon } from '@renderer/components/BlockchainIcon'
 import { Button } from '@renderer/components/Button'
-import { Tooltip } from '@renderer/components/Tooltip'
+import { TruncatedBannerText } from '@renderer/components/TruncatedBannerText'
 
 import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
 import { ConstantsHelper } from '@renderer/helpers/ConstantsHelper'
+import { StringHelper } from '@renderer/helpers/StringHelper'
 
-import { useIsTruncated } from '@renderer/hooks/useIsTruncated'
+import { useIsDisconnectedHardwareWalletAccountSelector } from '@renderer/hooks/useAccountSelector'
 import { useModalNavigate } from '@renderer/hooks/useModalRouter'
-import { useSelectedNetworkByBlockchainSelector } from '@renderer/hooks/useSettingsSelector'
+import { useLanguageSelector, useSelectedNetworkByBlockchainSelector } from '@renderer/hooks/useSettingsSelector'
 import { useStellarTrustlinesQuery } from '@renderer/hooks/useStellarTruslines'
 
 import TbShieldCheck from '@renderer/assets/images/tb-shield-check.svg?react'
@@ -23,16 +24,17 @@ type TProps = {
   account: TAccount<TBSStellarName>
 }
 
-export const StellarTrustlineBanner = ({ account }: TProps) => {
-  const { t, i18n } = useTranslation('pages', { keyPrefix: 'wallets.stellarTrustlineBanner' })
+export const StellarTrustlinesBanner = ({ account }: TProps) => {
+  const { t } = useTranslation('pages', { keyPrefix: 'wallets.stellarTrustlinesBanner' })
+  const { language } = useLanguageSelector()
   const { modalNavigateWrapper } = useModalNavigate()
+  const { isDisconnectedHardwareWalletAccount } = useIsDisconnectedHardwareWalletAccountSelector(account)
+
   const {
     networkByBlockchain: { stellar: stellarNetwork },
   } = useSelectedNetworkByBlockchainSelector()
 
   const trustlinesQuery = useStellarTrustlinesQuery(account)
-
-  const { ref: messageRef, isTruncated: isMessageTruncated } = useIsTruncated<HTMLSpanElement>()
 
   const missingTokens = useMemo(() => {
     const recommendedTokens = ConstantsHelper.stellarRecommendedTrustlineTokensByNetworkType[stellarNetwork.type]
@@ -49,27 +51,21 @@ export const StellarTrustlineBanner = ({ account }: TProps) => {
   if (missingTokens.length === 0) return null
 
   const isWatchAccount = account.type === 'watch'
-  const symbols = new Intl.ListFormat(i18n.language, { style: 'long', type: 'conjunction' }).format(
-    missingTokens.map(token => token.symbol)
+
+  const symbols = StringHelper.formatList(
+    missingTokens.map(token => token.symbol),
+    { language }
   )
-  const message = t('message', { symbols, count: missingTokens.length })
+
+  const message = isDisconnectedHardwareWalletAccount
+    ? t('connectHardwareWalletMessage', { symbols, count: missingTokens.length })
+    : t('message', { symbols, count: missingTokens.length })
 
   return (
     <div className="bg-asphalt mb-5 flex h-13.75 w-full items-center justify-between gap-x-4 rounded-sm px-4 text-sm">
       <div className="flex min-w-0 items-center gap-x-2">
         <BlockchainIcon className="text-yellow shrink-0" blockchain={account.blockchain} />
-
-        <Tooltip
-          title={message}
-          open={isMessageTruncated ? undefined : false}
-          variant="black"
-          delayDuration={0}
-          contentProps={{ className: 'max-w-64' }}
-        >
-          <span ref={messageRef} className="truncate text-gray-300">
-            {message}
-          </span>
-        </Tooltip>
+        <TruncatedBannerText title={message} />
       </div>
 
       <div className="flex shrink-0 items-center gap-x-2">
@@ -77,9 +73,10 @@ export const StellarTrustlineBanner = ({ account }: TProps) => {
           <Button
             key={token.hash}
             label={t('addButtonLabel', { symbol: token.symbol })}
-            leftIcon={<TbShieldCheck aria-hidden />}
             flat
             disabled={isWatchAccount}
+            iconsOnEdge={false}
+            leftIcon={<TbShieldCheck aria-hidden />}
             onClick={modalNavigateWrapper('stellar-persist-trustlines', { state: { stellarAccount: account, token } })}
           />
         ))}

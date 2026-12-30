@@ -19,14 +19,16 @@ const HardwareWalletManagerSetup = () => {
     walletsRef.current
       .filter(wallet => wallet.type === 'hardware')
       .forEach(wallet => {
-        wallet.accounts.forEach(account => {
-          editAccount({
-            account,
-            data: {
-              type: 'watch',
-            },
+        wallet.accounts
+          .filter(account => account.type === 'hardware')
+          .forEach(account => {
+            editAccount({
+              account,
+              data: {
+                type: 'watch',
+              },
+            })
           })
-        })
       })
   }, [editAccount, walletsRef])
 

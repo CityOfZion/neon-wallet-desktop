@@ -66,15 +66,15 @@ export const useColumns = (withAddress: boolean) => {
       columnHelper.accessor(row => row, {
         id: 'actions',
         header: undefined,
-        meta: { className: 'w-28' },
+        meta: { className: 'w-28 max-w-28 min-w-28' },
         cell: info => (
           <Button
-            leftIcon={<TbPlugX aria-hidden />}
-            flat
+            label={t('disconnect')}
             variant="text-slim"
             colorSchema="error"
+            flat
+            leftIcon={<TbPlugX aria-hidden />}
             onClick={() => modalNavigate('dapp-disconnection', { state: { sessions: [info.getValue()] } })}
-            label={t('disconnect')}
           />
         ),
       }),

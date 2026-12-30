@@ -269,7 +269,10 @@ test.describe('Temporary Login', () => {
     await expect(moreButton).toBeVisible()
     await moreButton.click()
 
-    await expect(window.getByTestId('new-wallet-button')).toBeDisabled()
+    await expect(window.getByTestId('connect-hardware-wallet-button')).toBeVisible()
+    await expect(window.getByTestId('new-wallet-button')).toHaveCount(0)
+
+    await window.keyboard.press('Escape')
 
     await window.getByTestId('sidebar-settings').click()
 

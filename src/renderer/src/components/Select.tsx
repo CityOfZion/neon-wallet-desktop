@@ -1,4 +1,4 @@
-import { ComponentPropsWithoutRef, ElementRef, forwardRef, Fragment } from 'react'
+import { ComponentPropsWithoutRef, ComponentRef, forwardRef, Fragment } from 'react'
 
 import * as SelectPrimitive from '@radix-ui/react-select'
 
@@ -15,7 +15,7 @@ const Value = SelectPrimitive.Value
 const RawTrigger = SelectPrimitive.Trigger
 
 const Trigger = forwardRef<
-  ElementRef<typeof SelectPrimitive.Trigger>,
+  ComponentRef<typeof SelectPrimitive.Trigger>,
   ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>
 >(({ className, children, disabled = false, ...props }, ref) => (
   <SelectPrimitive.Trigger
@@ -33,30 +33,28 @@ const Trigger = forwardRef<
   </SelectPrimitive.Trigger>
 ))
 
-const Icon = forwardRef<ElementRef<typeof SelectPrimitive.Icon>, ComponentPropsWithoutRef<typeof SelectPrimitive.Icon>>(
-  ({ className, ...props }, ref) => (
-    <SelectPrimitive.Icon
-      ref={ref}
-      className={StyleHelper.mergeStyles('max-h-6 min-h-6 max-w-6 min-w-6 text-white', className)}
-      {...props}
-    >
-      <Fragment>
-        <MdExpandMore aria-hidden className={StyleHelper.mergeStyles('h-full w-full group-aria-expanded:hidden')} />
+const Icon = forwardRef<
+  ComponentRef<typeof SelectPrimitive.Icon>,
+  ComponentPropsWithoutRef<typeof SelectPrimitive.Icon>
+>(({ className, ...props }, ref) => (
+  <SelectPrimitive.Icon
+    ref={ref}
+    className={StyleHelper.mergeStyles('max-h-6 min-h-6 max-w-6 min-w-6 text-white', className)}
+    {...props}
+  >
+    <Fragment>
+      <MdExpandMore aria-hidden className="size-full group-aria-expanded:hidden" />
 
-        <MdExpandLess
-          aria-hidden
-          className={StyleHelper.mergeStyles('hidden h-full w-full group-aria-expanded:block')}
-        />
-      </Fragment>
-    </SelectPrimitive.Icon>
-  )
-)
+      <MdExpandLess aria-hidden className="hidden size-full group-aria-expanded:block" />
+    </Fragment>
+  </SelectPrimitive.Icon>
+))
 
 type TContentProps = ComponentPropsWithoutRef<typeof SelectPrimitive.Content> & {
   isTriggerWidth?: boolean
 }
 
-const Content = forwardRef<ElementRef<typeof SelectPrimitive.Content>, TContentProps>(
+const Content = forwardRef<ComponentRef<typeof SelectPrimitive.Content>, TContentProps>(
   ({ className, children, position = 'popper', align = 'center', isTriggerWidth = true, ...props }, ref) => (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
@@ -86,23 +84,24 @@ const Content = forwardRef<ElementRef<typeof SelectPrimitive.Content>, TContentP
   )
 )
 
-const Item = forwardRef<ElementRef<typeof SelectPrimitive.Item>, ComponentPropsWithoutRef<typeof SelectPrimitive.Item>>(
-  ({ className, children, ...props }, ref) => (
-    <SelectPrimitive.Item
-      ref={ref}
-      className={StyleHelper.mergeStyles(
-        'relative flex w-full min-w-0 cursor-pointer items-center justify-between gap-4 rounded-xs px-3 py-2 text-xs outline-hidden transition-colors select-none hover:bg-gray-800 focus:bg-gray-800 aria-disabled:cursor-default data-disabled:pointer-events-none data-disabled:opacity-50 [&>span]:truncate',
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </SelectPrimitive.Item>
-  )
-)
+const Item = forwardRef<
+  ComponentRef<typeof SelectPrimitive.Item>,
+  ComponentPropsWithoutRef<typeof SelectPrimitive.Item>
+>(({ className, children, ...props }, ref) => (
+  <SelectPrimitive.Item
+    ref={ref}
+    className={StyleHelper.mergeStyles(
+      'relative flex w-full min-w-0 cursor-pointer items-center justify-between gap-4 rounded-xs px-3 py-2 text-xs outline-hidden transition-colors select-none hover:bg-gray-800 focus:bg-gray-800 aria-disabled:cursor-default data-disabled:pointer-events-none data-disabled:opacity-50 [&>span]:truncate',
+      className
+    )}
+    {...props}
+  >
+    {children}
+  </SelectPrimitive.Item>
+))
 
 const ItemIndicator = forwardRef<
-  ElementRef<typeof SelectPrimitive.ItemIndicator>,
+  ComponentRef<typeof SelectPrimitive.ItemIndicator>,
   ComponentPropsWithoutRef<typeof SelectPrimitive.ItemIndicator>
 >((props, ref) => (
   <SelectPrimitive.ItemIndicator ref={ref} asChild {...props}>
@@ -111,7 +110,7 @@ const ItemIndicator = forwardRef<
 ))
 
 const ItemRadialIndicator = forwardRef<
-  ElementRef<typeof SelectPrimitive.ItemIndicator>,
+  ComponentRef<typeof SelectPrimitive.ItemIndicator>,
   ComponentPropsWithoutRef<typeof SelectPrimitive.ItemIndicator>
 >((props, ref) => (
   <div className="group-data-[state=checked]:border-neon min-size-4 size-4 rounded-full border-2 bg-transparent outline-hidden group-data-[state=unchecked]:border-gray-300">
@@ -127,12 +126,12 @@ const ItemRadialIndicator = forwardRef<
 ))
 
 const ItemText = forwardRef<
-  ElementRef<typeof SelectPrimitive.ItemText>,
+  ComponentRef<typeof SelectPrimitive.ItemText>,
   ComponentPropsWithoutRef<typeof SelectPrimitive.ItemText>
 >((props, ref) => <SelectPrimitive.ItemText ref={ref} {...props} />)
 
 const Separator = forwardRef<
-  ElementRef<typeof SelectPrimitive.Separator>,
+  ComponentRef<typeof SelectPrimitive.Separator>,
   ComponentPropsWithoutRef<typeof SelectPrimitive.Separator>
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Separator

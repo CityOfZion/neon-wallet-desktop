@@ -11,9 +11,9 @@ import { useBalances } from '@renderer/hooks/useBalances'
 import { TAccount } from '@shared/types/store'
 
 import { AccountDetailsLayout } from '../AccountDetailsLayout'
-import { ClaimGasBanner } from '../ClaimGasBanner'
 import { CommonAccountActions } from '../CommonAccountActions'
-import { StellarTrustlineBanner } from '../StellarTrustlineBanner'
+import { Neo3ClaimGasBanner } from '../Neo3ClaimGasBanner'
+import { StellarTrustlinesBanner } from '../StellarTrustlinesBanner'
 
 type TOutletContext = {
   account: TAccount
@@ -33,8 +33,11 @@ const AccountOverview = () => {
     >
       <div className="flex w-full grow flex-col items-center justify-center">
         <OverviewCharts balances={balances} account={account}>
-          {isClaimable(blockchainService) && <ClaimGasBanner blockchainService={blockchainService} account={account} />}
-          {account.blockchain === 'stellar' && <StellarTrustlineBanner account={account} />}
+          {isClaimable(blockchainService) && (
+            <Neo3ClaimGasBanner blockchainService={blockchainService} account={account} />
+          )}
+
+          {account.blockchain === 'stellar' && <StellarTrustlinesBanner account={account} />}
         </OverviewCharts>
       </div>
     </AccountDetailsLayout>

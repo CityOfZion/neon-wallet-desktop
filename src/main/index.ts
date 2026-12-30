@@ -23,10 +23,10 @@ const isLinux = process.platform === 'linux'
 const isMac = process.platform === 'darwin'
 const devRendererUrl = is.dev ? process.env['ELECTRON_RENDERER_URL'] : undefined
 const allowedWebviewOrigins = [SharedConstantsHelper.BUY_AND_SELL_URL]
-
-let mainWindow: BrowserWindow | null = null
 const width = 1356
 const height = 800
+
+let mainWindow: BrowserWindow | null = null
 
 SharedEnvHelper.setup()
 MainSentryHelper.setup()

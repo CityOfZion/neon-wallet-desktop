@@ -17,6 +17,7 @@
   "addAddress": {
     "addressComplete": "地址已完成！",
     "addressOrDomain": "地址或NS域名",
+    "addressOrDomainPlaceholder": "输入地址或NS域名…",
     "blockchain": "区块链",
     "editTitle": "编辑地址",
     "errorNoBlockchainSelected": "未选择区块链",
@@ -33,6 +34,7 @@
       "profileNameIsTooLong": "配置文件名称过长"
     },
     "inputLabel": "配置文件名称",
+    "inputPlaceholder": "输入配置文件名称…",
     "title": "添加新网络配置文件"
   },
   "autoUpdate": {
@@ -107,7 +109,7 @@
   },
   "confirmPasswordExport": {
     "buttonContinueLabel": "继续",
-    "description": "为保护您的资产访问，请确认您的密码",
+    "description": "为保护您的资产访问，请确认您的密码。",
     "error": "密码不正确！",
     "inputLabel": "密码",
     "inputPlaceholder": "输入密码…"
@@ -124,7 +126,7 @@
   },
   "connectHardwareWallet": {
     "connectedMessage": "检测到您的硬件钱包！正在打开钱包…",
-    "description": "连接后，您的Ledger钱包将被添加到钱包列表中",
+    "description": "连接后，您的硬件钱包将被添加到钱包列表中。",
     "notConnectedMessage": "未找到硬件钱包！请检查连接并重新搜索",
     "searchAgainButtonLabel": "重新搜索",
     "searchingLabel": "正在搜索",
@@ -306,7 +308,7 @@
     "delete": "删除账户",
     "deleteAccount": "删除账户？",
     "deleteLastAccountError": "要移除钱包中的最后一个账户，您需要删除整个钱包",
-    "subtitle": "请确保您已将资产转移到新账户，以保证资产安全",
+    "subtitle": "请确保您已将资产转移到新账户，以保证资产安全。",
     "title": "编辑账户",
     "warning": "您确定要继续吗？"
   },
@@ -316,14 +318,14 @@
     "delete": "删除钱包",
     "deleteLastWalletError": "必须至少保留一个钱包",
     "deleteWallet": "删除钱包？",
-    "subtitle": "请确保您已将资产转移到新钱包，以保证资产安全",
+    "subtitle": "请确保您已将资产转移到新钱包，以保证资产安全。",
     "title": "编辑钱包",
     "warning": "您确定要继续吗？"
   },
   "editWallet": {
     "cancelButtonLabel": "取消",
     "deleteWalletButtonLabel": "删除钱包",
-    "deleteWalletSubtext": "这将移除您的钱包和所有交易记录",
+    "deleteWalletSubtext": "这将移除您的钱包和所有交易记录。",
     "deleteWalletTitle": "删除钱包",
     "errors": {
       "walletNameIsTooLong": "钱包名称最多需 {{amount}} 个字元",
@@ -350,7 +352,8 @@
       "errorMessage": "导出CSV时发生错误，请重试。",
       "exportButtonLabel": "导出CSV",
       "infoLabel": "要导出的账户",
-      "selectedFolderPathInputLabel": "请选择CSV文件的保存位置"
+      "selectedFolderPathInputLabel": "请选择CSV文件的保存位置",
+      "selectedFolderPathInputPlaceholder": "选择文件夹…"
     },
     "info": {
       "addressPlaceholder": "选择一个地址",
@@ -657,6 +660,19 @@
     "nextButtonLabel": "下一步",
     "saveButtonLabel": "保存",
     "selectBlockchainDescription": "请选择您想用于此账户的链。",
+    "skinSelector": {
+      "names": {
+        "blue": "蓝色",
+        "coz-face-december-2024": "COZ 头像（2024 年 12 月）",
+        "green": "绿色",
+        "lightBlue": "浅蓝色",
+        "magenta": "品红色",
+        "neo-christmas-2024": "Neo 圣诞节（2024）",
+        "orange": "橙色",
+        "purple": "紫色",
+        "yellow": "黄色"
+      }
+    },
     "skinSelectorLabel": "选择账户皮肤",
     "subtitleCreate": "创建账户很简单，只需给它起个名字并选择一个颜色即可！",
     "titleCreate": "创建新账户",
@@ -670,13 +686,13 @@
     "deleteAddress": {
       "buttonDeleteLabel": "删除此地址",
       "title": "删除地址",
-      "warningDescription": "此地址将与以下联系人解除关联",
+      "warningDescription": "此地址将与以下联系人解除关联：",
       "warningText": "删除此地址？"
     },
     "deleteContact": {
       "buttonDeleteLabel": "删除此联系人",
       "title": "删除联系人",
-      "warningDescription": "所有已保存的地址将与此联系人解除关联",
+      "warningDescription": "所有已保存的地址将与此联系人解除关联。",
       "warningText": "删除此联系人？"
     },
     "editContact": "编辑联系人",

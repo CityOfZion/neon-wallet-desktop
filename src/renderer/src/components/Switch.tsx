@@ -1,8 +1,8 @@
 import {
   ComponentProps,
   ComponentPropsWithoutRef,
+  ComponentRef,
   createContext,
-  ElementRef,
   forwardRef,
   useContext,
   useId,
@@ -28,7 +28,7 @@ const Root = ({ id, className, ...props }: TRootProps) => {
   )
 }
 
-const Control = forwardRef<ElementRef<typeof RadixSwitch.Root>, ComponentPropsWithoutRef<typeof RadixSwitch.Root>>(
+const Control = forwardRef<ComponentRef<typeof RadixSwitch.Root>, ComponentPropsWithoutRef<typeof RadixSwitch.Root>>(
   ({ className, ...props }, ref) => {
     const { id } = useContext(SwitchContext)
 
@@ -42,7 +42,7 @@ const Control = forwardRef<ElementRef<typeof RadixSwitch.Root>, ComponentPropsWi
           className
         )}
       >
-        <RadixSwitch.Thumb className="block h-4 w-4 translate-x-0 transform rounded-full bg-white shadow-lg transition-transform duration-100 will-change-transform data-[state=checked]:translate-x-5" />
+        <RadixSwitch.Thumb className="block size-4 translate-x-0 transform rounded-full bg-white shadow-lg transition-transform duration-100 will-change-transform data-[state=checked]:translate-x-5" />
       </RadixSwitch.Root>
     )
   }

@@ -1,4 +1,4 @@
-import { ComponentPropsWithoutRef, ElementRef, forwardRef } from 'react'
+import { ComponentPropsWithoutRef, ComponentRef, forwardRef } from 'react'
 
 import { Command as CommandPrimitive } from 'cmdk'
 
@@ -6,18 +6,18 @@ import { StyleHelper } from '@renderer/helpers/StyleHelper'
 
 import MdSearch from '@renderer/assets/images/md-search.svg?react'
 
-const Root = forwardRef<ElementRef<typeof CommandPrimitive>, ComponentPropsWithoutRef<typeof CommandPrimitive>>(
+const Root = forwardRef<ComponentRef<typeof CommandPrimitive>, ComponentPropsWithoutRef<typeof CommandPrimitive>>(
   ({ className, ...props }, ref) => (
     <CommandPrimitive
       ref={ref}
-      className={StyleHelper.mergeStyles('flex h-full w-full flex-col overflow-hidden text-white', className)}
+      className={StyleHelper.mergeStyles('flex size-full flex-col overflow-hidden text-white', className)}
       {...props}
     />
   )
 )
 
 const Input = forwardRef<
-  ElementRef<typeof CommandPrimitive.Input>,
+  ComponentRef<typeof CommandPrimitive.Input>,
   ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
 >(({ className, ...props }, ref) => (
   // eslint-disable-next-line react/no-unknown-property
@@ -26,7 +26,7 @@ const Input = forwardRef<
     <CommandPrimitive.Input
       ref={ref}
       className={StyleHelper.mergeStyles(
-        'flex h-full w-full bg-transparent text-sm outline-hidden placeholder:text-gray-300 disabled:cursor-not-allowed disabled:opacity-50',
+        'flex size-full bg-transparent text-sm outline-hidden placeholder:text-gray-300 disabled:cursor-not-allowed disabled:opacity-50',
         className
       )}
       {...props}
@@ -35,7 +35,7 @@ const Input = forwardRef<
 ))
 
 const List = forwardRef<
-  ElementRef<typeof CommandPrimitive.List>,
+  ComponentRef<typeof CommandPrimitive.List>,
   ComponentPropsWithoutRef<typeof CommandPrimitive.List>
 >(({ className, ...props }, ref) => (
   <CommandPrimitive.List
@@ -49,12 +49,12 @@ const List = forwardRef<
 ))
 
 const Empty = forwardRef<
-  ElementRef<typeof CommandPrimitive.Empty>,
+  ComponentRef<typeof CommandPrimitive.Empty>,
   ComponentPropsWithoutRef<typeof CommandPrimitive.Empty>
 >((props, ref) => <CommandPrimitive.Empty ref={ref} className="py-2.5 text-center text-xs text-gray-100" {...props} />)
 
 const Group = forwardRef<
-  ElementRef<typeof CommandPrimitive.Group>,
+  ComponentRef<typeof CommandPrimitive.Group>,
   ComponentPropsWithoutRef<typeof CommandPrimitive.Group>
 >(({ className, ...props }, ref) => (
   <CommandPrimitive.Group
@@ -68,7 +68,7 @@ const Group = forwardRef<
 ))
 
 const Item = forwardRef<
-  ElementRef<typeof CommandPrimitive.Item>,
+  ComponentRef<typeof CommandPrimitive.Item>,
   ComponentPropsWithoutRef<typeof CommandPrimitive.Item>
 >(({ className, ...props }, ref) => (
   <CommandPrimitive.Item

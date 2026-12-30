@@ -145,7 +145,7 @@ export const SendRecipient = ({
   }, [validatedAddress])
 
   return (
-    <div className="flex w-full flex-col items-center rounded-sm bg-gray-700/60 px-3.5">
+    <div className="flex w-full flex-col items-center rounded-sm bg-gray-700/60 px-4">
       <ActionStep className="px-0" title={t('title', { order })} leftIcon={<TbStepInto aria-hidden />}>
         {removable && (
           <Button
@@ -199,6 +199,7 @@ export const SendRecipient = ({
           <GreyAccountSelect
             blockchains={selectedAccount ? [selectedAccount.blockchain] : undefined}
             placement="dropdownEnd"
+            hideHardwareWalletInfo
             disabled={isDisabled}
             onSelect={handleSelectAccount}
           >

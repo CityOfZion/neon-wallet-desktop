@@ -46,7 +46,7 @@ export const ButtonDownloadPasswordQRCode = ({ label, variant, leftIcon, onDownl
   return (
     <Fragment>
       {decryptedPassword && (
-        <QRCodeSVG id="QRCode" size={172} value={decryptedPassword} includeMargin className="hidden" />
+        <QRCodeSVG id="QRCode" size={172} value={decryptedPassword} marginSize={4} className="hidden" />
       )}
       <Button
         label={label ? label : t('downloadQRCodePassword')}

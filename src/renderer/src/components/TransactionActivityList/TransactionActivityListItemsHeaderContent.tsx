@@ -51,7 +51,7 @@ export const TransactionActivityListItemsHeaderContent = ({ transaction, swapOrd
     ? service.neo3NeoXBridgeService.getTransactionData(transaction)
     : undefined
 
-  const netoworkFeeBn = new BSBigHumanAmount(transaction.networkFeeAmount)
+  const networkFeeBn = new BSBigHumanAmount(transaction.networkFeeAmount)
   const systemFeeBn = new BSBigHumanAmount(transaction.systemFeeAmount)
 
   const swapOrder = swapOrders.find(({ sourceTxHash }) => sourceTxHash && sourceTxHash === transaction.txId)
@@ -129,7 +129,7 @@ export const TransactionActivityListItemsHeaderContent = ({ transaction, swapOrd
         {typeof transaction.notificationCount === 'number' && (
           <TransactionActivityListItemsHeaderContentDetails
             className="hidden @2xl:flex"
-            label={t('notificationCountLabel')}
+            label={t('notificationCountLabel', { notificationCount: transaction.notificationCount })}
             data={transaction.notificationCount}
             icon={<TbBell aria-hidden />}
           />
@@ -138,7 +138,7 @@ export const TransactionActivityListItemsHeaderContent = ({ transaction, swapOrd
         {typeof transaction.invocationCount === 'number' && (
           <TransactionActivityListItemsHeaderContentDetails
             className="hidden @2xl:flex"
-            label={t('invocationCountLabel')}
+            label={t('invocationCountLabel', { invocationCount: transaction.invocationCount })}
             data={transaction.invocationCount}
             icon={<TbCodeCircle aria-hidden />}
           />
@@ -152,7 +152,7 @@ export const TransactionActivityListItemsHeaderContent = ({ transaction, swapOrd
           />
         )}
 
-        {netoworkFeeBn.isGreaterThan('0') && (
+        {networkFeeBn.isGreaterThan('0') && (
           <TransactionActivityListItemsHeaderContentDetails
             className="hidden @xl:flex"
             data={
@@ -227,7 +227,7 @@ export const TransactionActivityListItemsHeaderContent = ({ transaction, swapOrd
         )}
 
         <div className="flex items-center gap-x-1 text-gray-300" onClick={handleCancelBubbleEvent}>
-          <TransactionActivityListTooltip data={transaction.txId}>
+          <TransactionActivityListTooltip data={t('txIdTooltipLabel', { txId: transaction.txId })}>
             <span>
               {t('txIdLabel')} <span className="text-gray-100">{StringHelper.truncateStart(transaction.txId, 8)}</span>
             </span>
@@ -245,7 +245,7 @@ export const TransactionActivityListItemsHeaderContent = ({ transaction, swapOrd
         </div>
 
         {!!transaction.txIdUrl && (
-          <TbChevronRight aria-hidden className="text-neon -ml-1 h-4 max-h-4 min-h-4 w-4 max-w-4 min-w-4" />
+          <TbChevronRight aria-hidden className="text-neon max-size-4 min-size-4 -ml-1 size-4" />
         )}
       </div>
     </div>
