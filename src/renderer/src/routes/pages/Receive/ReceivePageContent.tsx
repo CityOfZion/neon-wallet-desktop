@@ -10,8 +10,12 @@ import { GreyAccountSelect } from '@renderer/components/GreyAccountSelect'
 import { Input } from '@renderer/components/Input'
 import { Separator } from '@renderer/components/Separator'
 
+import { BlockchainServiceHelper } from '@renderer/helpers/BlockchainServiceHelper'
+import { ConstantsHelper } from '@renderer/helpers/ConstantsHelper'
 import { StyleHelper } from '@renderer/helpers/StyleHelper'
 import { UtilsHelper } from '@renderer/helpers/UtilsHelper'
+
+import { useSelectedNetworkSelector } from '@renderer/hooks/useSettingsSelector'
 
 import TbCopy from '@renderer/assets/images/tb-copy.svg?react'
 import TbQrcode from '@renderer/assets/images/tb-qrcode.svg?react'
@@ -28,13 +32,22 @@ export const ReceivePageContent = ({ account }: TProps) => {
   const { t } = useTranslation('pages', { keyPrefix: 'receive' })
 
   const [selectedAccount, setSelectedAccount] = useState(account)
+  const { network: solanaNetwork } = useSelectedNetworkSelector('solana')
+
+  const solana = BlockchainServiceHelper.bsAggregator.blockchainServicesByName.solana
+  const canReceiveSol =
+    selectedAccount?.blockchain === 'solana' &&
+    (selectedAccount.type === 'standard' || selectedAccount.type === 'hardware') &&
+    solanaNetwork?.type === 'mainnet' &&
+    solanaNetwork.id === solana.defaultNetwork.id &&
+    solana.validateAddress(selectedAccount.address)
 
   const handleDownload = () => {
     UtilsHelper.downloadSVGToPng('QRCode', selectedAccount?.address)
   }
 
   return (
-    <section className="flex w-full grow flex-col items-center rounded-sm bg-gray-800 py-10 text-xs">
+    <section className="flex min-h-0 w-full grow flex-col items-center overflow-y-auto rounded-sm bg-gray-800 py-10 text-xs">
       <div className="flex w-full max-w-lg grow flex-col items-center">
         <ActionStep
           className="rounded-sm bg-gray-700/60 px-4"
@@ -98,6 +111,33 @@ export const ReceivePageContent = ({ account }: TProps) => {
             </div>
           </motion.div>
         </AnimatePresence>
+
+        {canReceiveSol && (
+          <details key={selectedAccount.id} className="my-3 w-full rounded-sm bg-gray-700/60 p-3">
+            <summary className="cursor-pointer font-bold hover:text-white focus-visible:underline active:opacity-80">
+              {t('solFunding.title')}
+            </summary>
+            <p className="mt-2 leading-relaxed text-gray-100">{t('solFunding.description')}</p>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+              <a
+                className="text-blue hover:text-blue/80 active:text-blue/70 underline focus-visible:text-white"
+                href={ConstantsHelper.solanaUsdcToSolUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('solFunding.swapLabel')}
+              </a>
+              <a
+                className="text-blue hover:text-blue/80 active:text-blue/70 underline focus-visible:text-white"
+                href={ConstantsHelper.baseUsdcToSolUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('solFunding.bridgeLabel')}
+              </a>
+            </div>
+          </details>
+        )}
       </div>
 
       <Button
