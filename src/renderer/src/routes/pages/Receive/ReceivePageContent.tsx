@@ -47,14 +47,14 @@ export const ReceivePageContent = ({ account }: TProps) => {
   }
 
   return (
-    <section className="flex min-h-0 w-full grow flex-col items-center overflow-y-auto rounded-sm bg-gray-800 py-10 text-xs">
-      <div className="flex w-full max-w-lg grow flex-col items-center">
+    <section className="flex min-h-0 w-full grow flex-col items-center overflow-y-auto rounded-sm bg-gray-800 py-10 text-sm">
+      <div className="mb-12 flex w-full max-w-lg grow flex-col items-center">
         <ActionStep
           className="rounded-sm bg-gray-700/60 px-4"
           title={t('receivingAccountTitle')}
           leftIcon={<TbStepInto aria-hidden />}
         >
-          <GreyAccountSelect onSelect={setSelectedAccount} selectedAccount={selectedAccount} />
+          <GreyAccountSelect hideHardwareWalletInfo selectedAccount={selectedAccount} onSelect={setSelectedAccount} />
         </ActionStep>
 
         <AnimatePresence mode="wait" initial={false}>
@@ -64,19 +64,15 @@ export const ReceivePageContent = ({ account }: TProps) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="mt-2 flex w-full flex-col items-center rounded-sm bg-gray-700/60 px-3"
+            className="mt-2 flex w-full flex-col items-center rounded-sm bg-gray-700/60 px-4"
           >
-            <div className="my-2.5 flex w-full justify-between">
-              <div className="flex items-center gap-3">
-                <TbStepInto aria-hidden className="text-blue size-5" />
-                <span className="font-bold">{t('yourReceivingAddress')}</span>
+            <div className="my-3 flex w-full justify-between">
+              <div className="flex items-center gap-x-2">
+                <TbStepInto aria-hidden className="text-blue max-size-6 min-size-6 size-6" />
+                <span>{t('yourReceivingAddress')}</span>
               </div>
 
-              {!selectedAccount && (
-                <div className="flex items-center">
-                  <span className="mr-3 text-gray-300">{t('selectAccountToGenerateCode')}</span>
-                </div>
-              )}
+              {!selectedAccount && <span className="text-xs text-gray-300">{t('selectAccountToGenerateCode')}</span>}
             </div>
 
             <Separator />
@@ -103,10 +99,10 @@ export const ReceivePageContent = ({ account }: TProps) => {
                   id="QRCode"
                   size={172}
                   value={selectedAccount.address}
-                  includeMargin
+                  marginSize={4}
                 />
               ) : (
-                <TbQrcode aria-hidden className="size-35 text-green-700" />
+                <TbQrcode aria-hidden className="max-size-35 min-size-35 size-35 text-green-700" />
               )}
             </div>
           </motion.div>
@@ -141,12 +137,12 @@ export const ReceivePageContent = ({ account }: TProps) => {
       </div>
 
       <Button
-        className="w-[16rem]"
         label={!selectedAccount?.address ? t('sendQRCode') : t('downloadQRCode')}
-        leftIcon={!selectedAccount?.address ? <TbSend aria-hidden /> : <TbCopy aria-hidden />}
+        className="w-64"
         disabled={!selectedAccount?.address}
-        onClick={handleDownload}
         iconsOnEdge={false}
+        leftIcon={!selectedAccount?.address ? <TbSend aria-hidden /> : <TbCopy aria-hidden />}
+        onClick={handleDownload}
       />
     </section>
   )

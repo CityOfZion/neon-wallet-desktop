@@ -11,6 +11,7 @@ import { StringHelper } from '@renderer/helpers/StringHelper'
 import { useActions } from '@renderer/hooks/useActions'
 import { useModalNavigate, useModalState } from '@renderer/hooks/useModalRouter'
 import { useAppDispatch } from '@renderer/hooks/useRedux'
+import { useWalletsSelector } from '@renderer/hooks/useWalletSelector'
 
 import { SideModalLayout } from '@renderer/layouts/SideModal'
 
@@ -28,6 +29,7 @@ const EditWalletModal = () => {
   const { t } = useTranslation('modals', { keyPrefix: 'editWallet' })
   const { modalNavigate, modalNavigateWrapper } = useModalNavigate()
   const { wallet } = useModalState<TModalState<'edit-wallet'>>()
+  const { walletsRef } = useWalletsSelector()
   const MAX_NAME_LENGTH = 30
 
   const dispatch = useAppDispatch()
@@ -54,7 +56,12 @@ const EditWalletModal = () => {
       return
     }
 
-    dispatch(authReducerActions.saveWallet({ ...wallet, name: nameValidation.trimmedValue }))
+    const currentWallet = walletsRef.current.find(({ id }) => id === wallet.id)
+
+    if (currentWallet) {
+      dispatch(authReducerActions.saveWallet({ ...currentWallet, name: nameValidation.trimmedValue }))
+    }
+
     modalNavigate(-1)
   }
 
@@ -72,7 +79,7 @@ const EditWalletModal = () => {
           compacted
         />
 
-        <Separator className="my-4" />
+        <Separator className="mt-4 mb-8" />
 
         <div className="mt-auto mb-4 flex gap-x-3">
           <Button

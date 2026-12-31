@@ -37,30 +37,31 @@ const CreateWalletStep1Modal = () => {
           <MdLooksOne aria-hidden className="text-blue size-4.5" />
           <h2 className="text-sm">{t('title')}</h2>
         </div>
-        <div className="text-blue text-sm">{t('step1of4')}</div>
+        <span className="text-blue text-sm">{t('step1of4')}</span>
       </header>
 
       <Separator className="mb-9 min-h-px" />
 
-      <div className="flex w-full grow flex-col items-center justify-between">
+      <div className="flex w-full grow flex-col items-center justify-between gap-y-6">
         <div className="flex w-full flex-col gap-6" ref={ref}>
           <div className="text-xs text-gray-100 print:hidden">{t('description')}</div>
-          <div className="bg-asphalt mx-5 flex min-h-24 flex-wrap justify-center gap-x-4 gap-y-2 rounded-sm px-10 py-5">
+
+          <ol className="bg-asphalt mx-5 flex min-h-24 flex-wrap justify-center gap-x-4 gap-y-2 rounded-sm px-10 py-5">
             {words.map((word, index) => (
-              <span key={`${word}-${index}`} className="text-lg text-white">
+              <li key={`${word}-${index}`} className="text-lg text-white">
                 {index + 1}. {word}
-              </span>
+              </li>
             ))}
-          </div>
+          </ol>
 
           <div className="flex justify-center gap-3 print:hidden">
             <Button
-              iconsOnEdge={false}
-              variant="text"
-              leftIcon={<MdContentCopy aria-hidden />}
               label={t('copyButtonLabel')}
-              onClick={ClipboardHelper.write.bind(null, mnemonic)}
+              variant="text"
+              iconsOnEdge={false}
               flat
+              leftIcon={<MdContentCopy aria-hidden />}
+              onClick={ClipboardHelper.write.bind(null, mnemonic)}
             />
 
             <Button
@@ -72,15 +73,16 @@ const CreateWalletStep1Modal = () => {
               onClick={() => handlePrint()}
             />
           </div>
+
           <Banner type="error" message={t('warning')} className="mx-10 print:hidden" />
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex items-center gap-x-2">
           <Button label={t('backButtonLabel')} colorSchema="gray" flat disabled wide />
 
           <Button
-            className="w-48 print:hidden"
             label={t('nextButtonLabel')}
+            className="w-48 print:hidden"
             flat
             onClick={() => modalNavigate('create-wallet-step-2', { state: { words } })}
           />

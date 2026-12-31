@@ -39,13 +39,13 @@
     {
       "id": "buy",
       "label": "Comprar tokens",
-      "nonVerbs": ["token", "compra", "cripto", "on ramp", "ramps"],
+      "nonVerbs": ["token", "compra", "cripto", "on ramp", "ramps", "on-ramp"],
       "verbs": ["comprar", "adquirir", "ramp", "cripto"]
     },
     {
       "id": "sell",
       "label": "Vender tokens",
-      "nonVerbs": ["token", "off ramp", "ramps", "cripto"],
+      "nonVerbs": ["token", "off ramp", "ramps", "cripto", "off-ramp"],
       "verbs": ["vender", "negociar", "liquidar", "receber", "ramp", "cripto"]
     },
     {

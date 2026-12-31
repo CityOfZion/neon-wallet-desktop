@@ -35,7 +35,7 @@ export const NetworkProfileActions = () => {
         </ActionPopover.Trigger>
       </Tooltip>
 
-      <ActionPopover.Content className="w-38 max-w-38 min-w-38">
+      <ActionPopover.Content className="w-38 max-w-38 min-w-38" sideOffset={-10}>
         <ActionPopover.Item
           label={t('createProfileButtonLabel')}
           leftIcon={<MdAdd aria-hidden />}

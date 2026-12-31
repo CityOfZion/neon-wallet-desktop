@@ -25,6 +25,7 @@ export type TSideModalLayoutProps = {
   headingIcon?: JSX.Element
   size?: TSideModalSize
   withErase?: boolean
+  withBack?: boolean
   eraseOnEsc?: boolean
   eraseOnClickOutside?: boolean
   onErase?: () => Promise<void> | void
@@ -49,6 +50,7 @@ export const SideModalLayout = ({
   headingIcon,
   size = 'sm',
   withErase = true,
+  withBack = true,
   eraseOnEsc = true,
   eraseOnClickOutside = true,
   onErase,
@@ -115,7 +117,7 @@ export const SideModalLayout = ({
         >
           <header className="flex flex-col px-4">
             <div className="flex items-center justify-between gap-x-4 py-2.5">
-              {groupIndex > 0 && (
+              {withBack && groupIndex > 0 && (
                 <Tooltip title={isBacking ? '' : tCommonGeneral('back')}>
                   <IconButton
                     aria-label={tCommonGeneral('back')}

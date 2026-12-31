@@ -22,6 +22,7 @@ import { NumberHelper } from '@renderer/helpers/NumberHelper'
 import { StringHelper } from '@renderer/helpers/StringHelper'
 import { ToastHelper } from '@renderer/helpers/ToastHelper'
 
+import { useAccountsSelector, useIsDisconnectedHardwareWalletAccountSelector } from '@renderer/hooks/useAccountSelector'
 import { useActions } from '@renderer/hooks/useActions'
 import { useLoginSessionSelector } from '@renderer/hooks/useAuthSelector'
 import { useBalance } from '@renderer/hooks/useBalances'
@@ -40,6 +41,7 @@ import TbStepOut from '@renderer/assets/images/tb-step-out.svg?react'
 import VscCircleFilled from '@renderer/assets/images/vsc-circle-filled.svg?react'
 
 import { thunks } from '@renderer/store/thunks'
+import { SharedAccountHelper } from '@shared/helpers/SharedAccountHelper'
 import { AppError } from '@shared/helpers/SharedErrorHelper'
 import type { TModalState } from '@shared/types/modal'
 import { TAccount } from '@shared/types/store'
@@ -49,6 +51,8 @@ import { SellTokensDepositSuccessContent } from './SellTokensDepositSuccessConte
 
 const SellTokensDepositModal = () => {
   const { t } = useTranslation('modals', { keyPrefix: 'sellTokensDeposit' })
+  const { t: tCommonHardwareWallet } = useTranslation('common', { keyPrefix: 'hardwareWallet' })
+  const { accounts } = useAccountsSelector()
   const { loginSessionRef } = useLoginSessionSelector()
   const { modalNavigate } = useModalNavigate()
   const { currency } = useCurrencySelector()
@@ -67,6 +71,13 @@ const SellTokensDepositModal = () => {
       isFeeLoading: false,
     }
   )
+
+  const selectedAccount = useMemo(
+    () => (actionData.account ? accounts.find(SharedAccountHelper.predicate(actionData.account)) : undefined),
+    [accounts, actionData.account]
+  )
+
+  const { isDisconnectedHardwareWalletAccount } = useIsDisconnectedHardwareWalletAccountSelector(selectedAccount)
 
   const { data: balanceData, isLoading: isBalanceLoading } = useBalance(actionData.account)
 
@@ -91,6 +102,7 @@ const SellTokensDepositModal = () => {
 
   const isDisabled =
     !balanceData ||
+    !selectedAccount ||
     actionState.isActing ||
     !actionState.isValid ||
     actionData.isFeeLoading ||
@@ -100,12 +112,12 @@ const SellTokensDepositModal = () => {
     (isServiceCalculableFee && !actionData.fee)
 
   const getServiceTransferParams = async () => {
-    const { account, address, isAmountLoading } = actionData
+    const { address, isAmountLoading } = actionData
     const token = actionData.token?.token
     const amount = actionData.amount
     const encryptedPassword = loginSessionRef.current?.encryptedPassword
 
-    if (!encryptedPassword || isInvalidForm || !account || isAmountLoading || !amount || !token) return
+    if (!encryptedPassword || isInvalidForm || !selectedAccount || isAmountLoading || !amount || !token) return
 
     const intent: TTransferIntent = {
       amount,
@@ -113,7 +125,7 @@ const SellTokensDepositModal = () => {
       token,
     }
 
-    const serviceAccount = await AccountHelper.getServiceAccount(account)
+    const serviceAccount = await AccountHelper.getServiceAccount(selectedAccount)
 
     return {
       serviceAccount,
@@ -174,10 +186,8 @@ const SellTokensDepositModal = () => {
     const transferParams = await getServiceTransferParams()
     if (!transferParams) return
 
-    const account = actionData.account!
-
     try {
-      await confirmAction({ account })
+      await confirmAction({ account: selectedAccount })
 
       const { serviceAccount, intent } = transferParams
 
@@ -311,7 +321,13 @@ const SellTokensDepositModal = () => {
         LoggerHelper.error(error, { where: 'SellTokensDeposit', operation: 'calculateDepositFee' })
 
         const appError = AppError.wrap(error, t('messages.feeError'))
-        ToastHelper.error({ message: appError.displayMessage })
+
+        ToastHelper.error({
+          id: 'sell-tokens-deposit-calculate-fee-error',
+          message: isDisconnectedHardwareWalletAccount
+            ? tCommonHardwareWallet('errors.hardwareWalletIsNotConnectOrUnlocked')
+            : appError.displayMessage,
+        })
 
         setError('fee', appError.displayMessage)
         setData({ fee: undefined })
@@ -324,7 +340,7 @@ const SellTokensDepositModal = () => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    actionData.account,
+    selectedAccount,
     actionData.amount,
     actionData.isAmountLoading,
     actionData.address,
@@ -357,7 +373,7 @@ const SellTokensDepositModal = () => {
         >
           <GreyAccountSelect
             selectedAccount={actionData.account}
-            triggerClassName="text-xs"
+            triggerClassName="text-sm"
             onSelect={handleChangeAccount}
           />
         </ActionStep>
@@ -366,7 +382,7 @@ const SellTokensDepositModal = () => {
 
         <div className="relative mt-2 flex w-full flex-col gap-3">
           <div className="w-full rounded-sm bg-gray-800">
-            <div className="flex w-full flex-col items-center rounded-sm bg-gray-700/60 px-3.5">
+            <div className="flex w-full flex-col items-center rounded-sm bg-gray-700/60 px-4">
               <ActionStep
                 title={t('form.receive.label')}
                 titleClassName="font-semibold"
@@ -378,7 +394,7 @@ const SellTokensDepositModal = () => {
               <ActionStep
                 title={t('form.token.label')}
                 titleClassName="text-xs"
-                leftIcon={<VscCircleFilled aria-hidden className="h-2 w-2 text-gray-300" />}
+                leftIcon={<VscCircleFilled aria-hidden className="size-2 text-gray-300" />}
               >
                 <GreyTokenSelect
                   selectedToken={actionData.token?.token}
@@ -396,7 +412,7 @@ const SellTokensDepositModal = () => {
                 title={t('form.address.label')}
                 className="whitespace-nowrap"
                 titleClassName="text-xs"
-                leftIcon={<VscCircleFilled aria-hidden className="h-2 w-2 text-gray-300" />}
+                leftIcon={<VscCircleFilled aria-hidden className="size-2 text-gray-300" />}
               >
                 <Input
                   aria-label={t('form.address.label')}
@@ -417,7 +433,7 @@ const SellTokensDepositModal = () => {
               <ActionStep
                 title={t('form.amount.label')}
                 titleClassName="text-xs"
-                leftIcon={<VscCircleFilled aria-hidden className="h-2 w-2 text-gray-300" />}
+                leftIcon={<VscCircleFilled aria-hidden className="size-2 text-gray-300" />}
                 footer={
                   <div className="flex w-full justify-between text-xs text-gray-100 italic">
                     <p>{t('labels.fiat', { currencyLabel: currency.label })}</p>
@@ -466,7 +482,7 @@ const SellTokensDepositModal = () => {
 
         <Button
           label={t('buttons.submit')}
-          className="mx-auto mt-12 w-full max-w-[18rem]"
+          className="mx-auto mt-12 w-full max-w-72"
           iconsOnEdge={false}
           flat
           type="submit"

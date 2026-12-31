@@ -1,4 +1,4 @@
-import { ComponentPropsWithoutRef, ElementRef, forwardRef } from 'react'
+import { ComponentPropsWithoutRef, ComponentRef, forwardRef } from 'react'
 
 import * as PopoverPrimitive from '@radix-ui/react-popover'
 
@@ -10,7 +10,7 @@ const Trigger = PopoverPrimitive.Trigger
 
 export type TPopoverContentProps = ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>
 
-const Content = forwardRef<ElementRef<typeof PopoverPrimitive.Content>, TPopoverContentProps>(
+const Content = forwardRef<ComponentRef<typeof PopoverPrimitive.Content>, TPopoverContentProps>(
   ({ className, align = 'center', sideOffset = 4, ...props }, ref) => (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content

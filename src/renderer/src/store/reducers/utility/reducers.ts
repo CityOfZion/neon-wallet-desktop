@@ -41,9 +41,11 @@ const saveLastIndexByWallet: CaseReducer<
 > = (state, action) => {
   const { firstAccountAddress, index, blockchain } = action.payload
 
+  const lastIndexesByFirstAccountAddress = state.data.lastIndexesByWallet[blockchain]
+
   state.data.lastIndexesByWallet[blockchain] = {
-    ...state.data.lastIndexesByWallet[blockchain],
-    [firstAccountAddress]: index,
+    ...lastIndexesByFirstAccountAddress,
+    [firstAccountAddress]: Math.max(lastIndexesByFirstAccountAddress?.[firstAccountAddress] ?? -1, index),
   }
 }
 

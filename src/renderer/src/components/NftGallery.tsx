@@ -4,6 +4,7 @@ import { TNftResponse } from '@cityofzion/blockchain-service'
 import { MasonryPhotoAlbum } from 'react-photo-album'
 
 import { StyleHelper } from '@renderer/helpers/StyleHelper'
+import { WindowHelper } from '@renderer/helpers/WindowHelper'
 
 import { TAccount } from '@shared/types/store'
 
@@ -31,7 +32,7 @@ export const NftGallery = ({ account, nfts }: TProps) => {
   )
 
   const handleClick = (explorerUrl: string) => {
-    window.open(explorerUrl, '_blank')
+    WindowHelper.open(explorerUrl)
   }
 
   return (

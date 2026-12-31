@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useMemo, useRef } from 'react'
 
 import { useTranslation } from 'react-i18next'
 import { useReactToPrint } from 'react-to-print'
@@ -30,18 +30,20 @@ const ExportMnemonic = () => {
 
   const ref = useRef<HTMLDivElement>(null)
 
+  const words = useMemo(() => {
+    if (!loginSession) {
+      throw new AppError(tCommon('errors.loginSessionIsNotDefined'))
+    }
+
+    return window.api.sendSync('encryption:decryptBasedEncryptedSecretSync', {
+      value: wallet.encryptedMnemonic || '',
+      encryptedSecret: loginSession.encryptedPassword,
+    })
+  }, [loginSession, tCommon, wallet.encryptedMnemonic])
+
   const handlePrint = useReactToPrint({
     contentRef: ref,
     bodyClass: 'print-agreement',
-  })
-
-  if (!loginSession) {
-    throw new AppError(tCommon('errors.loginSessionIsNotDefined'))
-  }
-
-  const words = window.api.sendSync('encryption:decryptBasedEncryptedSecretSync', {
-    value: wallet.encryptedMnemonic || '',
-    encryptedSecret: loginSession.encryptedPassword,
   })
 
   return (
@@ -53,44 +55,45 @@ const ExportMnemonic = () => {
     >
       <div className="flex h-[84%] w-full flex-col items-center justify-between">
         <div className="flex w-full flex-col gap-6" ref={ref}>
-          <div className="flex h-[34px] items-center justify-center rounded-sm bg-gray-600/15">{wallet.name}</div>
+          <div className="flex h-8.5 items-center justify-center rounded-sm bg-gray-600/15">{wallet.name}</div>
           <div className="text-center text-xs text-gray-100 print:hidden">{t('description')}</div>
           <div className="bg-asphalt flex min-h-24 flex-col rounded-sm p-2">
             <div className="mb-2 flex items-center gap-2">
-              <TbCircleKey aria-hidden className="text-blue h-5 w-5" />
+              <TbCircleKey aria-hidden className="text-blue max-size-5 min-size-5 size-5" />
               <span className="text-sm text-white">{t('yourMnemonic')}</span>
             </div>
 
             <Separator />
 
-            <div className="flex flex-wrap justify-center gap-2 px-10 py-5">
+            <ol className="flex flex-wrap justify-center gap-2 px-10 py-5">
               {words.split(' ').map((word, index) => (
-                <span className="text-lg text-white" key={`${word}-${index}`}>
+                <li className="text-lg text-white" key={`${word}-${index}`}>
                   {index + 1}. {word}
-                </span>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
           <div className="flex justify-center gap-3 print:hidden">
             <Button
-              iconsOnEdge={false}
-              variant="text"
-              leftIcon={<MdContentCopy />}
               label={t('copyButtonLabel')}
-              onClick={ClipboardHelper.write.bind(null, words)}
+              variant="text"
               flat
+              iconsOnEdge={false}
+              leftIcon={<MdContentCopy aria-hidden />}
+              onClick={ClipboardHelper.write.bind(null, words)}
             />
 
             <Button
-              iconsOnEdge={false}
-              variant="text"
-              leftIcon={<PiPrinter />}
               label={t('printButtonLabel')}
+              variant="text"
               flat
+              iconsOnEdge={false}
+              leftIcon={<PiPrinter aria-hidden />}
               onClick={() => handlePrint()}
             />
           </div>
-          <Banner type="error" message={t('warning')} className="print:hidden" />
+
+          <Banner type="error" message={t('warning')} className="mb-8 print:hidden" />
         </div>
       </div>
     </SideModalLayout>

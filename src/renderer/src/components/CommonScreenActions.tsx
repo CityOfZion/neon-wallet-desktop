@@ -1,4 +1,4 @@
-import { ComponentProps } from 'react'
+import { ComponentProps, Fragment } from 'react'
 
 import { useTranslation } from 'react-i18next'
 
@@ -38,12 +38,12 @@ export const CommonScreenActions = ({ children, className, ...props }: TProps) =
   return (
     <div className={StyleHelper.mergeStyles('flex h-full gap-x-2', className)} {...props}>
       <Button
-        variant="card"
-        leftIcon={<TbSearch aria-hidden />}
         label={t('searchButtonLabel')}
-        className="my-auto h-fit min-w-36"
+        variant="card"
         colorSchema="neon"
+        className="my-auto h-fit min-w-36"
         iconsOnEdge={false}
+        leftIcon={<TbSearch aria-hidden />}
         onClick={modalNavigateWrapper('search')}
         {...TestHelper.buildTestObject('search-button')}
       />
@@ -127,31 +127,33 @@ export const CommonScreenActions = ({ children, className, ...props }: TProps) =
             />
           </ActionPopover.Trigger>
 
-          <ActionPopover.Content className="w-32 max-w-32 min-w-32" side="bottom" sideOffset={-10} align="end">
+          <ActionPopover.Content className="w-36 max-w-36 min-w-36 pr-2" side="bottom" sideOffset={-10} align="end">
             {children}
 
-            <ActionPopover.Item
-              label={t('newWalletButtonLabel')}
-              colorSchema="white"
-              disabled={!isPasswordLogin}
-              actionPopoverItemType="button"
-              leftIcon={<TbPlus aria-hidden className="text-neon" />}
-              onClick={modalNavigateWrapper('create-wallet-step-1')}
-              {...TestHelper.buildTestObject('new-wallet-button')}
-            />
+            {isPasswordLogin && (
+              <Fragment>
+                <ActionPopover.Item
+                  label={t('newWalletButtonLabel')}
+                  colorSchema="white"
+                  actionPopoverItemType="button"
+                  leftIcon={<TbPlus aria-hidden className="text-neon" />}
+                  onClick={modalNavigateWrapper('create-wallet-step-1')}
+                  {...TestHelper.buildTestObject('new-wallet-button')}
+                />
 
-            <ActionPopover.Separator />
+                <ActionPopover.Separator />
 
-            <ActionPopover.Item
-              label={t('importButtonLabel')}
-              colorSchema="white"
-              disabled={!isPasswordLogin}
-              actionPopoverItemType="button"
-              leftIcon={<TbFileImport aria-hidden className="text-neon" />}
-              onClick={modalNavigateWrapper('import')}
-            />
+                <ActionPopover.Item
+                  label={t('importButtonLabel')}
+                  colorSchema="white"
+                  actionPopoverItemType="button"
+                  leftIcon={<TbFileImport aria-hidden className="text-neon" />}
+                  onClick={modalNavigateWrapper('import')}
+                />
 
-            <ActionPopover.Separator />
+                <ActionPopover.Separator />
+              </Fragment>
+            )}
 
             <ActionPopover.Item
               label={t('connectButtonLabel')}
