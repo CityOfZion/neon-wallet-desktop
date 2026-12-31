@@ -131,6 +131,22 @@ export const ReceivePageContent = ({ account }: TProps) => {
               >
                 {t('solFunding.bridgeLabel')}
               </a>
+              <a
+                className="text-blue hover:text-blue/80 active:text-blue/70 underline focus-visible:text-white"
+                href={ConstantsHelper.bnbUsdcToSolUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('solFunding.bnbBridgeLabel')}
+              </a>
+              <a
+                className="text-blue hover:text-blue/80 active:text-blue/70 underline focus-visible:text-white"
+                href={ConstantsHelper.arbitrumUsdcToSolUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('solFunding.arbitrumBridgeLabel')}
+              </a>
             </div>
           </details>
         )}

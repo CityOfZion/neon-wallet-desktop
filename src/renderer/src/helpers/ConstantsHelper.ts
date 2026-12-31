@@ -43,6 +43,8 @@ export class ConstantsHelper {
 
   static readonly solanaUsdcToSolUrl = 'https://www.bitpont.com/swap/usdc/sol/#swap-workspace'
   static readonly baseUsdcToSolUrl = 'https://www.bitpont.com/bridge/base/usdc/solana/sol/#bridgeTicket'
+  static readonly bnbUsdcToSolUrl = 'https://www.bitpont.com/bridge/evm-56/usdc/solana/sol/#bridgeTicket'
+  static readonly arbitrumUsdcToSolUrl = 'https://www.bitpont.com/bridge/arbitrum/usdc/solana/sol/#bridgeTicket'
 
   static readonly stellarCreateAccountDocumentationUrl =
     'https://developers.stellar.org/docs/build/guides/transactions/create-account#create-account'
