@@ -297,6 +297,14 @@
     "receivingAccountTitle": "Receiving account",
     "selectAccountToGenerateCode": "Select an account to generate a code!",
     "sendQRCode": "Send QR Code",
+    "solFunding": {
+      "bnbBridgeLabel": "Bridge Binance-Peg USDC from BNB Smart Chain to SOL",
+      "arbitrumBridgeLabel": "Bridge Arbitrum USDC to SOL",
+      "bridgeLabel": "Bridge Base USDC to SOL on Solana",
+      "description": "Bitpont opens in your browser and may earn fees. Keep SOL for a swap or ETH on Base or Arbitrum, or BNB on BNB Smart Chain for a bridge. Check the fees and the Solana address above. After a swap, send the SOL to this account separately.",
+      "swapLabel": "Swap USDC for SOL on Solana",
+      "title": "Get SOL with USDC in another wallet"
+    },
     "title": "Receive Tokens",
     "yourReceivingAddress": "Your receiving account"
   },
