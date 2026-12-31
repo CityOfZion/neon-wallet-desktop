@@ -56,7 +56,6 @@ export function getSettingsReducer() {
       bitcoin: BlockchainServiceHelper.bsAggregator.blockchainServicesByName.bitcoin.defaultNetwork,
       ethereum: BlockchainServiceHelper.bsAggregator.blockchainServicesByName.ethereum.defaultNetwork,
       neo3: BlockchainServiceHelper.bsAggregator.blockchainServicesByName.neo3.defaultNetwork,
-      neoLegacy: BlockchainServiceHelper.bsAggregator.blockchainServicesByName.neoLegacy.defaultNetwork,
       neox: BlockchainServiceHelper.bsAggregator.blockchainServicesByName.neox.defaultNetwork,
       polygon: BlockchainServiceHelper.bsAggregator.blockchainServicesByName.polygon.defaultNetwork,
       solana: BlockchainServiceHelper.bsAggregator.blockchainServicesByName.solana.defaultNetwork,
@@ -96,7 +95,6 @@ export function getSettingsReducer() {
         bitcoin: [],
         ethereum: [],
         neo3: [NetworkHelper.defaultCozNeo3CustomNetwork],
-        neoLegacy: [],
         neox: [],
         polygon: [],
         base: [],
@@ -115,7 +113,7 @@ export function getSettingsReducer() {
   const settingsReducerConfig: PersistConfig<TSettingsReducer> = {
     key: 'settingsReducer',
     storage,
-    version: 15,
+    version: 16,
     migrate: createMigrate(settingsMigrations),
     blacklist: ['memoryData'],
   }

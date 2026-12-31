@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Neon Wallet Desktop is a multi-blockchain cryptocurrency wallet built with Electron, React, and TypeScript. It supports Neo 3, Neo Legacy, Neo X, Bitcoin, Solana, Ethereum, and Stellar.
+Neon Wallet Desktop is a multi-blockchain cryptocurrency wallet built with Electron, React, and TypeScript. It supports Neo 3, Neo X, Bitcoin, Solana, Ethereum (and the EVMs Polygon, Base and Arbitrum), and Stellar.
 
 ## Common Commands
 

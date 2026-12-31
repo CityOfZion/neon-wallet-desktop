@@ -161,14 +161,12 @@ export function getSettingsMigrations(defaultProfile: TNetworkProfile, testProfi
           ...profile,
           networkByBlockchain: {
             ...profile.networkByBlockchain,
-            neoLegacy: BlockchainServiceHelper.bsAggregator.blockchainServicesByName.neoLegacy.defaultNetwork,
           },
         })),
         selectedNetworkProfile: {
           ...state.data.selectedNetworkProfile,
           networkByBlockchain: {
             ...state.data.selectedNetworkProfile.networkByBlockchain,
-            neoLegacy: BlockchainServiceHelper.bsAggregator.blockchainServicesByName.neoLegacy.defaultNetwork,
           },
         },
       },
@@ -319,5 +317,33 @@ export function getSettingsMigrations(defaultProfile: TNetworkProfile, testProfi
         },
       },
     }),
+    16: (state: any) => {
+      function removeNeoLegacyNetwork(profile: any) {
+        const { neoLegacy: _neoLegacy, ...networkByBlockchain } = profile?.networkByBlockchain || {}
+
+        return { ...profile, networkByBlockchain }
+      }
+
+      const { neoLegacy: _neoLegacy, ...customNetworks } = state.data.customNetworks || {}
+      const selectedWallet = state.data.selectedWallet
+      const selectedAccount = state.data.selectedAccount
+
+      return {
+        ...state,
+        data: {
+          ...state.data,
+          customNetworks,
+          networkProfiles: (state.data.networkProfiles || []).map(removeNeoLegacyNetwork),
+          selectedNetworkProfile: removeNeoLegacyNetwork(state.data.selectedNetworkProfile),
+          selectedWallet: selectedWallet
+            ? {
+                ...selectedWallet,
+                accounts: (selectedWallet.accounts || []).filter((account: any) => account.blockchain !== 'neoLegacy'),
+              }
+            : undefined,
+          selectedAccount: selectedAccount?.blockchain === 'neoLegacy' ? undefined : selectedAccount,
+        },
+      }
+    },
   }
 }
